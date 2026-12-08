@@ -9,7 +9,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/ashen-theme.css">
 
@@ -764,6 +764,7 @@
     </footer>
 
     <script src="assets/js/ashen-core.js"></script>
+    <script src="assets/js/ashen-i18n.js"></script>
     <script>
         (function () {
             'use strict';
@@ -773,11 +774,12 @@
 
             if (copyBtn) {
                 copyBtn.addEventListener('click', () => {
+                    const ui = window.AshenI18n ? window.AshenI18n.ui() : null;
                     navigator.clipboard.writeText('ashbonegames@gmail.com').then(() => {
-                        notice.innerHTML = '<i class="fas fa-check text-emerald"></i> Copied <strong>ashbonegames@gmail.com</strong> to clipboard.';
+                        notice.innerHTML = `<i class="fas fa-check text-emerald"></i> ${ui ? ui.copied : 'Copied <strong>ashbonegames@gmail.com</strong> to clipboard.'}`;
                         notice.classList.add('show');
                     }).catch(() => {
-                        notice.innerHTML = 'Official studio email: <strong>ashbonegames@gmail.com</strong>';
+                        notice.innerHTML = ui ? ui.emailFallback : 'Official studio email: <strong>ashbonegames@gmail.com</strong>';
                         notice.classList.add('show');
                     });
                 });
@@ -786,6 +788,7 @@
             if (form) {
                 form.addEventListener('submit', (e) => {
                     e.preventDefault();
+                    const ui = window.AshenI18n ? window.AshenI18n.ui() : null;
                     const name = document.getElementById('senderName').value.trim();
                     const email = document.getElementById('senderEmail').value.trim();
                     const cat = document.getElementById('inquiryType').value;
@@ -796,7 +799,7 @@
                     const mailBody = encodeURIComponent(`Name: ${name}\nReply Email: ${email}\nCategory: ${cat}\n\n${msg}`);
                     window.location.href = `mailto:ashbonegames@gmail.com?subject=${mailSubject}&body=${mailBody}`;
 
-                    notice.innerHTML = '<i class="fas fa-feather-pointed text-emerald"></i> Your email draft to <strong>ashbonegames@gmail.com</strong> is ready in your mail app. Thank you for reaching out!';
+                    notice.innerHTML = `<i class="fas fa-feather-pointed text-emerald"></i> ${ui ? ui.draftReady : 'Your email draft to <strong>ashbonegames@gmail.com</strong> is ready in your mail app. Thank you for reaching out!'}`;
                     notice.classList.add('show');
                 });
             }
