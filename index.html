@@ -3,1264 +3,777 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Ashen OZ - Grimdark Roguelite</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Fontes -->
-    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700&display=swap" rel="stylesheet">
+    <title>The Ashen OZ — Fast-Paced Action Grimdark Roguelite | Ashbone Games</title>
+    <meta name="description" content="The Oz you knew is gone. The Ashen OZ is a fast-paced 2D grimdark action roguelite by Ashbone Games, reimagining L. Frank Baum's Oz through memory, despair, and fluid chained combat.">
+    <link rel="icon" type="image/png" href="assets/images/galery/dorothy/icon.png">
+
+    <!-- Fonts matching the official artwork & grimoire aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/ashen-theme.css">
+
     <style>
-        /* ===== VARIÁVEIS E CONFIGURAÇÕES GLOBAIS ===== */
-        :root {
-            /* Sistema de cores do jogo */
-            --ashen-black: #0A0A0A;
-            --ashen-gray-dark: #1A1A1A;
-            --ashen-gray-light: #3A3A3A;
-            --ashen-crimson: #8B0000;
-            --ashen-amber: #DAA520;
-            --ashen-emerald: #006400;
-            --ashen-purple: #4B0082;
-            --ashen-storm: #1E3A5F;
-            
-            /* Sistema de fontes */
-            --font-title: 'Black Ops One', cursive;
-            --font-subtitle: 'Orbitron', sans-serif;
-            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 80px;
-        }
-
-        body {
-            font-family: var(--font-body);
-            background-color: var(--ashen-black);
-            color: white;
-            line-height: 1.6;
-            overflow-x: hidden;
-            position: relative;
-            margin: 0;
-            padding: 0;
-        }
-
-        /* ===== SISTEMA DE FONTES ===== */
-        .font-ashen-title {
-            font-family: var(--font-title);
-            font-weight: 400;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            line-height: 1.2;
-        }
-
-        .font-ashen-subtitle {
-            font-family: var(--font-subtitle);
-            font-weight: 500;
-            letter-spacing: 1px;
-        }
-
-        .font-ashen-body {
-            font-family: var(--font-body);
-            font-weight: 400;
-            line-height: 1.7;
-            letter-spacing: 0.2px;
-        }
-
-        .logo-style {
-            font-family: var(--font-title);
-            font-size: clamp(2.5rem, 8vw, 4rem);
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            color: #ffffff;
-            text-shadow: 
-                0 0 10px rgba(218, 165, 32, 0.7),
-                0 0 20px rgba(139, 0, 0, 0.5),
-                0 0 30px rgba(139, 0, 0, 0.3);
-            line-height: 1;
-        }
-
-        /* ===== NAVEGAÇÃO ===== */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            background: rgba(26, 26, 26, 0.95);
-            backdrop-filter: blur(12px) saturate(180%);
-            -webkit-backdrop-filter: blur(12px) saturate(180%);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            z-index: 1000;
-            padding: 1rem 2rem;
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
+        /* ===== INDEX-SPECIFIC LAYOUTS ===== */
+        .hero-section {
+            min-height: calc(100vh - var(--nav-height));
             display: flex;
-            justify-content: space-between;
+            align-items: center;
+            padding: 4.5rem 1.5rem 5rem;
+            border-top: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 3rem;
             align-items: center;
         }
 
-        .nav-links {
-            display: flex;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-            justify-content: center;
+        .hero-content {
+            max-width: 680px;
         }
 
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            font-family: var(--font-subtitle);
-            font-weight: 600;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            font-size: 0.8rem;
-            transition: all 0.3s ease;
-            padding: 0.5rem 0;
-            position: relative;
+        .hero-epigraph {
+            font-family: var(--font-quote);
+            font-style: italic;
+            font-size: clamp(1.3rem, 2.3vw, 1.75rem);
+            color: var(--parchment);
+            margin: 0 0 0.75rem;
+            letter-spacing: 0.03em;
+            text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
         }
 
-        .nav-links a:hover {
-            color: var(--ashen-amber);
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.8rem, 6.4vw, 5.2rem);
+            line-height: 1.04;
+            margin: 0 0 0.85rem;
+            color: var(--parchment);
+            text-shadow:
+                0 6px 32px rgba(0, 0, 0, 0.95),
+                0 0 36px rgba(38, 212, 149, 0.16);
         }
 
-        .nav-links a.active {
-            color: var(--ashen-amber);
-        }
-
-        .nav-links a.active::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background: var(--ashen-amber);
-            border-radius: 2px;
-        }
-
-        /* ===== SEÇÕES ===== */
-        section {
-            min-height: 100vh;
-            padding: 6rem 1rem 2rem;
-            position: relative;
-            display: flex;
-            align-items: center;
-            overflow: hidden;
-        }
-
-        .section-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            width: 100%;
-            position: relative;
-            z-index: 1;
-        }
-
-        .section-title {
-            font-family: var(--font-title);
-            font-size: 3rem;
-            text-align: center;
-            margin-bottom: 3rem;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-        }
-
-        .bg-dark {
-            background: rgba(26, 26, 26, 0.9);
-            backdrop-filter: blur(10px);
-        }
-        
-        .border-gradient {
-            border: 2px solid transparent;
-            background: 
-                linear-gradient(var(--ashen-black), var(--ashen-black)) padding-box,
-                linear-gradient(135deg, var(--ashen-crimson), var(--ashen-amber)) border-box;
-            border-radius: 12px;
-            padding: 2rem;
-        }
-
-        /* ===== HOME SECTION ===== */
-        #home {
-            background: var(--ashen-black);
-            position: relative;
-            justify-content: center;
-            align-items: center;
-        }
-
-        #home::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: url('assets/images/galery/1.png');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            opacity: 0.7;
-            z-index: 0;
-        }
-
-        #home .section-container {
-            text-align: center;
-            z-index: 2;
-            background: rgba(10, 10, 10, 0.7);
-            padding: 3rem;
-            border-radius: 12px;
-            backdrop-filter: blur(5px);
-        }
-
-        /* ===== BOTÕES ===== */
-        .view-details-btn {
-            background: linear-gradient(135deg, rgba(139, 0, 0, 0.9), rgba(218, 165, 32, 0.7));
-            color: white;
-            border: none;
-            padding: 0.75rem 1.5rem;
-            border-radius: 6px;
-            cursor: pointer;
-            font-family: var(--font-subtitle);
-            font-weight: 600;
-            letter-spacing: 1px;
-            transition: all 0.3s ease;
+        .hero-tagline {
             display: inline-flex;
             align-items: center;
-            margin-top: 1rem;
-            position: relative;
-            overflow: hidden;
-            text-decoration: none;
+            gap: 0.75rem;
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            letter-spacing: 0.2em;
+            color: var(--emerald);
+            margin-bottom: 1.5rem;
         }
 
-        .view-details-btn::before {
+        .hero-tagline::before,
+        .hero-tagline::after {
+            content: '—';
+            color: var(--gold);
+        }
+
+        .hero-lead {
+            font-size: 1.2rem;
+            color: var(--parchment-soft);
+            margin: 0 0 2rem;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+        }
+
+        .hero-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+            margin-bottom: 2.25rem;
+        }
+
+        .hero-studio-mark {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid rgba(236, 228, 207, 0.18);
+        }
+
+        .hero-studio-mark img {
+            height: 30px;
+            width: auto;
+            opacity: 0.88;
+        }
+
+        .hero-studio-mark span {
+            font-family: var(--font-heading);
+            font-size: 0.72rem;
+            letter-spacing: 0.16em;
+            color: var(--ash-muted);
+        }
+
+        .hero-status-card {
+            background: linear-gradient(180deg, rgba(10, 17, 15, 0.88), rgba(6, 10, 9, 0.94));
+            border: 1px solid var(--border-ornate);
+            border-radius: var(--radius-md);
+            padding: 1.6rem;
+            backdrop-filter: blur(12px);
+            box-shadow: var(--shadow-deep);
+        }
+
+        .hero-status-card .status-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .live-dot {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--font-heading);
+            font-size: 0.72rem;
+            letter-spacing: 0.15em;
+            color: var(--emerald);
+        }
+
+        .live-dot::before {
             content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-            transition: left 0.5s ease;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--emerald);
+            box-shadow: 0 0 12px var(--emerald);
+            animation: pulseDot 2s infinite;
         }
 
-        .view-details-btn:hover::before {
-            left: 100%;
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(1.25); }
         }
 
-        .view-details-btn:hover {
-            background: linear-gradient(135deg, rgba(218, 165, 32, 0.9), rgba(139, 0, 0, 0.7));
-            transform: translateY(-2px) scale(1.05);
-            box-shadow: 0 5px 20px rgba(139, 0, 0, 0.4);
-        }
-
-        /* ===== OVERVIEW SECTION ===== */
-        #overview {
-            background: rgba(15, 15, 15, 0.98);
-            display: block;
-            min-height: auto;
-            padding: 4rem 1rem;
-        }
-
-        .overview-banner {
-            margin-bottom: 4rem;
-        }
-
-        .key-visual-container {
+        .hero-video-wrap {
             position: relative;
-            max-width: 900px;
-            margin: 0 auto;
+            border-radius: var(--radius-sm);
             overflow: hidden;
-            border-radius: 12px;
-            border: 3px solid var(--ashen-amber);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--border-subtle);
+            background: #000;
+            margin-bottom: 1rem;
         }
 
-        .key-visual-img {
+        .hero-video-wrap video {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+        }
+
+        .hero-stat-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-subtle);
+            text-align: center;
+        }
+
+        .hero-stat-num {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            color: var(--emerald);
+            line-height: 1.1;
+        }
+
+        .hero-stat-lbl {
+            font-family: var(--font-heading);
+            font-size: 0.65rem;
+            letter-spacing: 0.12em;
+            color: var(--ash-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* Community Spotlight (Discord + Thank You + Video) */
+        .community-split {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 1.75rem;
+            margin-top: 2rem;
+            align-items: stretch;
+        }
+
+        .video-showcase-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-ornate);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .video-showcase-card video {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #000;
+            object-fit: cover;
+        }
+
+        .community-art-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .discord-promo-card {
+            background: linear-gradient(135deg, rgba(12, 24, 20, 0.94), rgba(8, 12, 11, 0.96));
+            border: 1px solid var(--border-emerald);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .discord-promo-card img {
             width: 100%;
             height: auto;
-            display: block;
+            object-fit: cover;
             cursor: pointer;
         }
 
-        .key-visual-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(to top, rgba(10, 10, 10, 0.95), transparent);
-            padding: 2rem;
-            transition: all 0.5s ease;
+        .discord-promo-body {
+            padding: 1.25rem 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
         }
 
-        .key-visual-overlay:hover {
-            background: linear-gradient(to top, rgba(10, 10, 10, 0.98), rgba(10, 10, 10, 0.7));
-        }
-
-        .key-visual-overlay:hover .key-visual-text {
-            transform: translateY(-5px);
-        }
-
-        .key-visual-text {
-            max-width: 600px;
-            transition: transform 0.3s ease;
-        }
-
-        .key-visual-overlay:hover h3 {
-            text-shadow: 0 0 10px rgba(218, 165, 32, 0.5);
-        }
-
-        .key-visual-overlay:hover p {
-            color: #e2e8f0;
-        }
-
-        /* Branding Section */
-        .branding-section {
-            background: rgba(20, 20, 20, 0.9);
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .branding-list {
-            list-style: none;
-            padding-left: 0;
-            margin-top: 1.5rem;
-        }
-
-        .branding-list li {
-            padding: 0.75rem 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .branding-list li:last-child {
-            border-bottom: none;
-        }
-
-        /* Key Messages */
-        .key-messages-grid {
+        /* Overview Symbolism & Pillars */
+        .key-visual-feature {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: 1.25fr 1fr;
             gap: 2rem;
-            margin-top: 2rem;
-            max-width: 900px;
-            margin: 2rem auto;
+            align-items: stretch;
+            margin-bottom: 3.5rem;
         }
 
-        .key-message-card {
-            background: rgba(20, 20, 20, 0.8);
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid var(--ashen-gray-light);
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-
-        .key-message-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--ashen-amber);
-            box-shadow: 0 10px 30px rgba(139, 0, 0, 0.2);
-        }
-
-        .message-image-container {
+        .key-visual-frame {
             position: relative;
-            width: 100%;
-            height: 200px;
+            border-radius: var(--radius-md);
             overflow: hidden;
+            border: 1.5px solid var(--gold);
+            box-shadow: var(--shadow-deep);
+            cursor: pointer;
+            min-height: 320px;
         }
 
-        .message-image-container img {
+        .key-visual-frame img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.5s ease;
-            cursor: pointer;
+            transition: transform 0.65s ease;
         }
 
-        .key-message-card:hover .message-image-container img {
-            transform: scale(1.05);
+        .key-visual-frame:hover img {
+            transform: scale(1.04);
         }
 
-        .message-number {
-            position: absolute;
-            top: 1rem;
-            left: 1rem;
-            background: rgba(0, 0, 0, 0.8);
-            color: var(--ashen-amber);
-            font-family: var(--font-title);
-            font-size: 1.25rem;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
+        .symbol-list {
+            list-style: none;
+            padding: 0;
+            margin: 1.25rem 0 0;
             display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 2px solid var(--ashen-amber);
+            flex-direction: column;
+            gap: 0.95rem;
         }
 
-        .message-content {
-            padding: 1.5rem;
+        .symbol-list li {
+            padding-left: 1.35rem;
+            position: relative;
+            color: var(--ash-text);
+            font-size: 1.02rem;
         }
 
-        /* Project Information */
-        .project-info-section {
-            background: rgba(15, 15, 15, 0.9);
-            padding: 2rem;
-            border-radius: 12px;
-            border: 2px solid var(--ashen-gray-light);
-            max-width: 900px;
-            margin: 2rem auto;
+        .symbol-list li::before {
+            content: '❖';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--emerald);
+            font-size: 0.78rem;
         }
 
-        .project-header {
+        .cards-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.65rem;
+        }
+
+        .cards-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.75rem;
+        }
+
+        .thesis-banner {
+            background: linear-gradient(135deg, rgba(16, 30, 25, 0.92), rgba(26, 11, 13, 0.9));
+            border: 1px solid var(--border-ornate);
+            border-radius: var(--radius-md);
+            padding: 2.25rem;
             text-align: center;
-            margin-bottom: 2rem;
+            margin: 3rem 0 2rem;
+            position: relative;
         }
 
-        .project-logo {
-            max-width: 300px;
-            margin: 0 auto 2rem;
+        .thesis-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3vw, 2.25rem);
+            color: var(--parchment);
+            margin: 0.5rem 0;
         }
 
-        .project-logo-img {
-            width: 100%;
-            height: auto;
-            filter: drop-shadow(0 0 10px rgba(218, 165, 32, 0.3));
-            cursor: pointer;
+        /* Dossier Table */
+        .dossier-grid {
+            display: grid;
+            grid-template-columns: 0.72fr 1.28fr;
+            gap: 2.25rem;
+            align-items: center;
+            margin-top: 3.5rem;
         }
 
-        .project-table-container {
-            background: rgba(20, 20, 20, 0.9);
-        }
-
-        .project-table {
+        .dossier-table {
             width: 100%;
             border-collapse: collapse;
         }
 
-        .project-table tr {
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        .dossier-table tr {
+            border-bottom: 1px solid var(--border-subtle);
         }
 
-        .project-table tr:last-child {
+        .dossier-table tr:last-child {
             border-bottom: none;
         }
 
-        .table-category {
-            padding: 1rem;
+        .dossier-table th {
+            text-align: left;
+            font-family: var(--font-heading);
+            font-size: 0.78rem;
+            letter-spacing: 0.14em;
+            color: var(--emerald);
+            padding: 0.9rem 1rem 0.9rem 0;
             width: 30%;
             vertical-align: top;
-            font-size: 1.1rem;
         }
 
-        .table-details {
-            padding: 1rem;
-            width: 70%;
-            vertical-align: top;
-            font-size: 1rem;
+        .dossier-table td {
+            padding: 0.9rem 0;
+            color: var(--parchment-soft);
+            font-size: 1.04rem;
         }
 
-        /* Gameplay Pillars */
-        .gameplay-pillars-section {
-            max-width: 900px;
-            margin: 3rem auto;
-        }
-
-        .pillars-intro {
-            background: rgba(20, 20, 20, 0.9);
-            padding: 2rem;
-            border-radius: 12px;
-            margin-bottom: 2rem;
-        }
-
-        .concept-highlight {
-            background: rgba(26, 26, 26, 0.8);
-            padding: 2rem;
-            border-radius: 8px;
-            border-left: 4px solid var(--ashen-amber);
-            margin-top: 2rem;
-        }
-
-        .pillars-grid {
+        /* Story Chapters */
+        .story-chapter {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .pillar-card {
-            background: rgba(20, 20, 20, 0.8);
-            border-radius: 12px;
-            overflow: hidden;
-            border: 2px solid var(--ashen-gray-light);
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-
-        .pillar-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--ashen-amber);
-            box-shadow: 0 10px 30px rgba(139, 0, 0, 0.3);
-        }
-
-        .pillar-header {
-            padding: 1.5rem 1.5rem 1rem;
-            display: flex;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.25rem;
             align-items: center;
-            gap: 1rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 3rem;
         }
 
-        .pillar-number {
-            font-family: var(--font-title);
-            font-size: 1.5rem;
-            min-width: 40px;
-            color: var(--ashen-amber);
+        .story-chapter.reverse .story-art {
+            order: -1;
         }
 
-        .pillar-image-container {
+        .story-art {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--border-ornate);
+            box-shadow: var(--shadow-card);
+            cursor: pointer;
             position: relative;
+        }
+
+        .story-art img {
             width: 100%;
-            height: 200px;
-            overflow: hidden;
-        }
-
-        .pillar-image-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-            cursor: pointer;
-        }
-
-        .pillar-card:hover .pillar-image-container img {
-            transform: scale(1.05);
-        }
-
-        .pillar-image-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.3);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .pillar-image-container:hover .pillar-image-overlay {
-            opacity: 1;
-        }
-
-        .expand-pillar-btn {
-            background: rgba(0, 0, 0, 0.8);
-            color: var(--ashen-amber);
-            border: 2px solid var(--ashen-amber);
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-size: 1.25rem;
-            transition: all 0.3s ease;
-        }
-
-        .expand-pillar-btn:hover {
-            background: var(--ashen-amber);
-            color: black;
-            transform: scale(1.1);
-        }
-
-        .pillar-content {
-            padding: 1.5rem;
-        }
-
-        .pillar-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .tag {
-            background: rgba(139, 0, 0, 0.2);
-            color: var(--ashen-amber);
-            padding: 0.25rem 0.75rem;
-            border-radius: 4px;
-            font-size: 0.85rem;
-            border: 1px solid rgba(218, 165, 32, 0.3);
-        }
-
-        /* ===== STORY SECTION ===== */
-        #story {
-            background: rgba(20, 20, 20, 0.98);
+            height: auto;
             display: block;
-            min-height: auto;
-            padding: 4rem 1rem;
+            transition: transform 0.6s ease;
         }
 
-        .story-section {
-            max-width: 900px;
-            margin: 0 auto 3rem;
-            background: rgba(25, 25, 25, 0.9);
-            border-radius: 12px;
-            padding: 2rem;
-            border-left: 4px solid var(--ashen-amber);
+        .story-art:hover img {
+            transform: scale(1.03);
         }
 
-        .story-text-container {
-            margin-bottom: 2rem;
-        }
-
-        .story-images-container {
+        .act-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-            margin-top: 2rem;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.15rem;
+            margin-top: 1.75rem;
         }
 
-        .story-image-thumbnail {
-            position: relative;
-            width: 100%;
-            height: 180px;
-            overflow: hidden;
-            border-radius: 8px;
-            border: 2px solid var(--ashen-gray-light);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            background: rgba(26, 26, 26, 0.8);
+        .act-card {
+            background: rgba(9, 14, 13, 0.9);
+            border: 1px solid var(--border-subtle);
+            border-top: 2px solid var(--gold);
+            border-radius: var(--radius-sm);
+            padding: 1.25rem;
+            transition: border-color var(--transition), transform var(--transition);
         }
 
-        .story-image-thumbnail:hover {
+        .act-card:hover {
+            border-color: var(--emerald);
             transform: translateY(-3px);
-            border-color: var(--ashen-amber);
-            box-shadow: 0 10px 25px rgba(139, 0, 0, 0.3);
         }
 
-        .story-image-thumbnail img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
+        .act-num {
+            font-family: var(--font-heading);
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
+            color: var(--emerald);
         }
 
-        .story-image-thumbnail:hover img {
-            transform: scale(1.05);
+        .act-card h4 {
+            font-family: var(--font-display);
+            font-size: 1.12rem;
+            color: var(--parchment);
+            margin: 0.35rem 0 0.5rem;
         }
 
-        /* Overlay dos thumbnails */
-        .thumbnail-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(
-                to bottom,
-                rgba(0, 0, 0, 0.4) 0%,
-                rgba(0, 0, 0, 0.1) 30%,
-                rgba(0, 0, 0, 0.05) 60%,
-                rgba(0, 0, 0, 0) 100%
-            );
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            padding: 0.75rem;
-            opacity: 0;
-            transition: opacity 0.3s ease;
+        .act-card p {
+            margin: 0;
+            font-size: 0.94rem;
+            color: var(--ash-text);
         }
 
-        .story-image-thumbnail:hover .thumbnail-overlay {
-            opacity: 1;
-        }
-
-        .thumbnail-number {
-            background: rgba(0, 0, 0, 0.7);
-            color: var(--ashen-amber);
-            font-family: var(--font-subtitle);
-            font-weight: bold;
-            font-size: 0.85rem;
-            padding: 0.25rem 0.5rem;
-            border-radius: 4px;
-            border: 1px solid var(--ashen-gray-light);
-        }
-
-        .thumbnail-expand-btn {
-            background: rgba(0, 0, 0, 0.7);
-            color: var(--ashen-amber);
-            border: none;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .thumbnail-expand-btn:hover {
-            background: rgba(139, 0, 0, 0.8);
-            color: white;
-            transform: scale(1.1);
-        }
-
-        /* Tabela de temas */
-        .themes-table {
-            display: flex;
-            flex-direction: column;
+        .themes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 1rem;
             margin-top: 1.5rem;
         }
 
-        .theme-row {
-            display: flex;
-            gap: 1.5rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        .theme-item {
+            background: rgba(8, 13, 12, 0.85);
+            border: 1px solid var(--border-subtle);
+            border-left: 2.5px solid var(--gold);
+            border-radius: var(--radius-sm);
+            padding: 1rem 1.2rem;
         }
 
-        .theme-row:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
-
-        .theme-keyword {
-            flex: 1;
-            min-width: 150px;
-            font-size: 0.95rem;
-        }
-
-        .theme-meaning {
-            flex: 2;
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-
-        /* Summary section */
-        .summary-section {
-            background: rgba(20, 20, 20, 0.9);
-            backdrop-filter: blur(10px);
-            max-width: 900px;
-            margin: 3rem auto 0;
-        }
-
-        /* ===== MODAIS ===== */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 2000;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.98);
-            justify-content: center;
-            align-items: center;
-            padding: 2rem;
-        }
-
-        .modal-content {
-            position: relative;
-            max-width: 90%;
-            max-height: 90%;
-            background: var(--ashen-black);
-            border-radius: 16px;
-            overflow: hidden;
-            border: 3px solid var(--ashen-amber);
-            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9);
-        }
-
-        .modal-content img {
-            width: 100%;
-            max-height: 80vh;
-            object-fit: contain;
+        .theme-item strong {
             display: block;
-            padding: 2rem;
+            font-family: var(--font-heading);
+            font-size: 0.84rem;
+            letter-spacing: 0.1em;
+            color: var(--emerald);
+            margin-bottom: 0.35rem;
         }
 
-        .modal-close {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            color: white;
-            font-size: 2.5rem;
-            font-weight: bold;
-            cursor: pointer;
-            z-index: 2001;
-            background: rgba(0, 0, 0, 0.7);
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
+        .theme-item span {
+            font-size: 0.96rem;
+            color: var(--ash-text);
         }
 
-        .modal-close:hover {
-            background: rgba(139, 0, 0, 0.9);
-            transform: scale(1.1);
-        }
-
-        .modal-info {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: rgba(10, 10, 10, 0.9);
-            padding: 1rem;
-            display: flex;
-            justify-content: space-between;
-            color: white;
-            font-family: var(--font-subtitle);
-        }
-
-        /* Modal para Overview */
-        .overview-modal-content {
-            max-width: 1200px;
-        }
-
-        .overview-modal-body {
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-            max-height: 80vh;
-        }
-
-        @media (min-width: 992px) {
-            .overview-modal-body {
-                flex-direction: row;
-            }
-        }
-
-        .overview-modal-image {
-            flex: 2;
-            overflow: hidden;
-        }
-
-        .overview-modal-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            padding: 2rem;
-        }
-
-        .overview-modal-text {
-            flex: 1;
-            padding: 2rem;
-            background: rgba(20, 20, 20, 0.95);
-            overflow-y: auto;
-            min-width: 300px;
-        }
-
-        /* ===== UTILITÁRIOS ===== */
-        .text-center { text-align: center; }
-        .mb-2 { margin-bottom: 0.5rem; }
-        .mb-3 { margin-bottom: 0.75rem; }
-        .mb-4 { margin-bottom: 1rem; }
-        .mb-6 { margin-bottom: 1.5rem; }
-        .mt-2 { margin-top: 0.5rem; }
-        .mt-3 { margin-top: 0.75rem; }
-        .mt-4 { margin-top: 1rem; }
-        .mt-6 { margin-top: 1.5rem; }
-        .mt-8 { margin-top: 2rem; }
-        
-        .text-amber { color: var(--ashen-amber); }
-        .text-crimson { color: var(--ashen-crimson); }
-        .text-gray-300 { color: #d1d5db; }
-        .text-gray-400 { color: #9ca3af; }
-        
-        .crimson-glow {
-            text-shadow: 
-                0 0 10px rgba(139, 0, 0, 0.7),
-                0 0 20px rgba(139, 0, 0, 0.5);
-        }
-
-        /* ===== FOOTER ===== */
-        footer {
-            background: rgba(0, 0, 0, 0.8);
-            border-top: 1px solid #374151;
-            padding: 3rem 0 2rem;
-            text-align: center;
-            margin-top: 4rem;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin: 1.5rem 0;
-            flex-wrap: wrap;
-        }
-
-        .footer-links a {
-            color: var(--ashen-amber);
-            text-decoration: none;
-            font-family: var(--font-subtitle);
-            font-weight: 500;
-            transition: color 0.3s ease;
-        }
-
-        .footer-links a:hover {
-            color: white;
-        }
-
-        /* ===== RESPONSIVIDADE ===== */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            
-            .section-title {
-                font-size: 2rem;
-            }
-            
-            section {
-                padding: 5rem 1rem 2rem;
-            }
-            
-            .key-visual-overlay {
-                padding: 1.5rem;
-            }
-            
-            .key-messages-grid,
-            .pillars-grid {
+        @media (max-width: 1024px) {
+            .hero-grid,
+            .key-visual-feature,
+            .dossier-grid,
+            .story-chapter,
+            .community-split {
                 grid-template-columns: 1fr;
             }
-            
-            .story-images-container {
-                grid-template-columns: 1fr;
+            .story-chapter.reverse .story-art {
+                order: 0;
             }
-            
-            .modal-content {
-                max-width: 95%;
+            .cards-3 {
+                grid-template-columns: repeat(2, 1fr);
             }
-            
-            .modal-content img {
-                padding: 1rem;
-            }
-            
-            .theme-row {
-                flex-direction: column;
-                gap: 0.5rem;
-            }
-            
-            .theme-keyword {
-                min-width: auto;
-            }
-            
-            .overview-modal-body {
-                flex-direction: column;
+            .act-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
         }
 
-        @media (max-width: 480px) {
-            .section-title {
-                font-size: 1.75rem;
-            }
-            
-            .key-visual-text h3 {
-                font-size: 1.25rem;
-            }
-            
-            .pillar-header {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0.5rem;
-            }
-            
-            .footer-links {
-                flex-direction: column;
-                gap: 1rem;
+        @media (max-width: 640px) {
+            .cards-3,
+            .cards-2,
+            .act-grid {
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 <body>
-    <!-- Navegação -->
-    <nav>
-        <div class="nav-container">
-            <div class="logo-style" style="font-size: 1.8rem;">
-                <a href="index.html" style="color: inherit; text-decoration: none;">The Ashen OZ</a>
-            </div>
+    <canvas id="ash-canvas" aria-hidden="true"></canvas>
+
+    <!-- Official X / Playtest Announcement Ribbon -->
+    <div class="dispatch-ribbon">
+        <span class="ribbon-badge"><i class="fas fa-tornado"></i> 1st Closed Playtest</span>
+        <span>
+            All <strong>1,500 spots</strong> claimed (Dec 7–21, 2026) — First Hotfix live!
+            Claim your key on <a href="https://discord.gg/5bvgyKB48U" target="_blank" rel="noopener">Discord</a>
+            or <a href="https://store.steampowered.com/app/4375420/" target="_blank" rel="noopener">Wishlist on Steam</a>.
+        </span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-brand">
+                <img src="assets/images/galery/dorothy/icon.png" alt="Dorothy Ashborne" class="nav-brand-icon">
+                <div class="nav-brand-text">
+                    <span class="nav-brand-title">The Ashen OZ</span>
+                    <span class="nav-brand-sub">Ashbone Games</span>
+                </div>
+            </a>
+
             <div class="nav-links">
                 <a href="index.html" class="active">Home</a>
-                <a href="characters.html">Characters</a>
+                <a href="#dispatches">Dispatches</a>
+                <a href="#overview">Overview</a>
+                <a href="#story">Lore &amp; Story</a>
+                <a href="characters.html">Characters &amp; Combat</a>
                 <a href="galery.html">Gallery</a>
-                <a href="team-contact.html">Team & Contact</a>
+                <a href="team-contact.html">Team &amp; Contact</a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="https://store.steampowered.com/app/4375420/" target="_blank" rel="noopener" class="btn btn-primary btn-sm btn-steam-nav">
+                    <i class="fab fa-steam"></i> Wishlist
+                </a>
+                <button id="navToggle" class="nav-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false">
+                    <i class="fas fa-bars"></i>
+                </button>
             </div>
         </div>
     </nav>
-    
-    <!-- Conteúdo Principal -->
+
+    <!-- Mobile Drawer -->
+    <div id="mobileDrawer" class="mobile-drawer">
+        <a href="index.html" class="active">Home</a>
+        <a href="#dispatches">Official Dispatches</a>
+        <a href="#overview">Game Overview</a>
+        <a href="#story">Lore &amp; Story</a>
+        <a href="characters.html">Characters, Combat &amp; Bestiary</a>
+        <a href="galery.html">Art &amp; Media Gallery</a>
+        <a href="team-contact.html">Team &amp; Contact</a>
+        <a href="https://store.steampowered.com/app/4375420/" target="_blank" rel="noopener" style="color: var(--emerald);">
+            <i class="fab fa-steam"></i> Wishlist on Steam
+        </a>
+    </div>
+
     <main>
-        <!-- Na seção Home do index.html -->
-        <section id="home">
-            <div class="section-container">
-                <div class="logo-style">The Ashen OZ</div>
-                <p class="text-center text-gray-300 mt-4" style="font-size: 1.2rem;">
-                    A grimdark action roguelite where Dorothy's journey through a despair-ridden Oz begins
-                </p>
-                
-                <!-- Adicionar links de navegação rápida -->
-                <div class="quick-nav mt-6" style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-                    <a href="#home" class="view-details-btn">
-                        <i class="fas fa-home mr-2"></i> Home
-                    </a>
-                    <a href="#overview" class="view-details-btn">
-                        <i class="fas fa-eye mr-2"></i> View Overview
-                    </a>
-                    <a href="#story" class="view-details-btn">
-                        <i class="fas fa-book mr-2"></i> Read Story
-                    </a>
+        <!-- ==================== HERO SECTION ==================== -->
+        <section id="home" class="themed-section hero-section">
+            <div class="section-bg bg-hero" style="background-image: url('assets/images/galery/blackground%20oficial.png');"></div>
+            <div class="section-vignette vignette-hero"></div>
+
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-content">
+                        <p class="hero-epigraph">“The Oz you knew is gone.”</p>
+                        <h1 class="hero-title">The Ashen OZ</h1>
+                        <div class="hero-tagline">Fast-Paced Action Grimdark Roguelite</div>
+                        <p class="hero-lead">
+                            Swept from a 1917 Kansas orphanage by an ashen die’s hurricane, Dorothy Ashborne awakens in a ruined, nightmare-warped Oz drawn from all fourteen of L. Frank Baum’s original books. Wield the Witch’s Umbrella, bind Soul Pacts, and carve your truth through a relentless loop of memory and despair.
+                        </p>
+
+                        <div class="hero-cta-row">
+                            <a href="https://store.steampowered.com/app/4375420/" target="_blank" rel="noopener" class="btn btn-primary">
+                                <i class="fab fa-steam"></i> Wishlist on Steam
+                            </a>
+                            <a href="https://discord.gg/5bvgyKB48U" target="_blank" rel="noopener" class="btn btn-crimson">
+                                <i class="fab fa-discord"></i> Join Ozians Discord
+                            </a>
+                            <a href="#story" class="btn btn-ghost">
+                                <i class="fas fa-book-open"></i> Read the Prologue
+                            </a>
+                        </div>
+
+                        <div class="hero-studio-mark">
+                            <img src="assets/images/galery/logo.webp" alt="Ashbone Games Logo">
+                            <span>Developed by Ashbone Games &bull; Unity 6 &bull; PC (Steam)</span>
+                        </div>
+                    </div>
+
+                    <!-- Official Presentation Showcase Card -->
+                    <div class="hero-status-card">
+                        <div class="status-top">
+                            <span class="live-dot">Official Presentation</span>
+                            <span class="room-tag">Dec 2026 Build</span>
+                        </div>
+
+                        <div class="hero-video-wrap">
+                            <video controls playsinline preload="metadata" poster="assets/images/galery/blackground%20oficial.png">
+                                <source src="assets/images/galery/apresenta%C3%A7%C3%A3o.mp4" type="video/mp4">
+                                Your browser does not support HTML5 video.
+                            </video>
+                        </div>
+
+                        <p class="text-ash" style="font-size: 0.95rem; margin: 0;">
+                            Watch Dorothy descend into Munchkin Undercity—blending chained umbrella combat, high-risk parries, and the six facets of the Ashen Dice.
+                        </p>
+
+                        <div class="hero-stat-strip">
+                            <div>
+                                <div class="hero-stat-num">1,500</div>
+                                <div class="hero-stat-lbl">Playtesters</div>
+                            </div>
+                            <div>
+                                <div class="hero-stat-num">4 Acts</div>
+                                <div class="hero-stat-lbl">Ruined Realms</div>
+                            </div>
+                            <div>
+                                <div class="hero-stat-num">6 Facets</div>
+                                <div class="hero-stat-lbl">Ashen Dice</div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Seção Overview -->
-        <section id="overview" class="bg-dark">
-            <div class="section-container">
-                <h2 class="section-title crimson-glow">Overview</h2>
-                
-                <!-- Banner Principal com Key Visual -->
-                <div class="overview-banner">
-                    <div class="key-visual-container">
-                        <img src="assets/images/galery/1.png" alt="Key Visual - The Ashen OZ" class="key-visual-img expandable-img" data-index="0">
-                        <div class="key-visual-overlay">
-                            <div class="key-visual-text">
-                                <h3 class="font-ashen-subtitle text-amber">Key Visual / Main Poster</h3>
-                                <p class="text-gray-300 mt-2">
-                                    This is the main key visual that captures the core atmosphere of the game.
-                                    A high-quality hand-drawn illustration visualizing Dorothy's desperate journey through a fallen world.
-                                </p>
-                                <button class="view-details-btn" data-index="0">
-                                    <i class="fas fa-expand-alt mr-2"></i> View Details
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Texto de Branding -->
-                    <div class="branding-section border-gradient mt-6">
-                        <h3 class="font-ashen-subtitle text-amber mb-4">A) Branding</h3>
-                        <div class="branding-content">
-                            <p class="text-gray-300 mb-3">
-                                A grimdark action roguelite depicting a journey through a despair-ridden Oz,
-                                a girl who has lost her memories,
-                                and her inevitable confrontation with the cruelest truth of all.
-                            </p>
-                            <p class="text-gray-300 mb-3">
-                                This poster visually compresses Dorothy's <strong>"two worlds"</strong> into a single image.
-                            </p>
-                            <ul class="branding-list text-gray-300">
-                                <li><strong class="text-amber">The Ashen Dice</strong> → A symbol of the inescapable loop she is trapped in</li>
-                                <li><strong class="text-amber">Black rain & twisted branches</strong> → Despair and the distortion of memory</li>
-                                <li><strong class="text-amber">Emerald umbrella</strong> → Dorothy's sole means of survival and a key to her identity</li>
-                                <li><strong class="text-amber">Hollow yet fearless gaze</strong> → Fear of facing the past, and the resolve to grow beyond it</li>
-                            </ul>
-                        </div>
-                    </div>
+        <!-- ==================== OFFICIAL DISPATCHES (@OzAshborne) ==================== -->
+        <section id="dispatches" class="themed-section">
+            <div class="section-bg" style="background-image: url('assets/images/galery/cenas/4.png');"></div>
+            <div class="section-vignette"></div>
+
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">Official Chronicles &amp; Developer Dispatches</span>
+                    <h2 class="section-title">Words from the Creator</h2>
+                    <p class="section-subtitle">
+                        Direct messages from <strong>@OzAshborne</strong> — from the spark that gave birth to Ashbone Games to the arrival of the First Closed Playtest.
+                    </p>
                 </div>
 
-                <!-- Key Messages Section -->
-                <div class="key-messages-section mt-8">
-                    <h3 class="font-ashen-subtitle text-center text-amber mb-6">B) Key Messages (Core Values)</h3>
-                    
-                    <div class="key-messages-grid">
-                        <!-- Message 1 -->
-                        <div class="key-message-card expandable-img" data-index="14">
-                            <div class="message-image-container">
-                                <img src="assets/images/galery/15.png" alt="Ruined Oz">
-                                <div class="message-number">01</div>
+                <div class="dispatch-grid reveal">
+                    <!-- Post 1: Origin Manifesto (User-referenced X post) -->
+                    <article class="dispatch-card" style="border-color: var(--gold);">
+                        <div>
+                            <div class="dispatch-meta">
+                                <div class="dispatch-author">
+                                    <img src="assets/images/galery/dorothy/icon.png" alt="@OzAshborne">
+                                    <div>
+                                        <div class="dispatch-handle">Ash | @OzAshborne</div>
+                                        <div class="dispatch-date">Dec 30, 2025 &bull; Where It Began</div>
+                                    </div>
+                                </div>
+                                <span class="ashen-tag gold">Origin</span>
                             </div>
-                            <div class="message-content">
-                                <h4 class="font-ashen-subtitle text-amber mb-3">1. A dark, dreamlike atmosphere set in a ruined land of Oz</h4>
-                                <p class="text-gray-300">
-                                    A fairytale × nightmare world shaped by erased memories and endlessly repeating despair.
-                                </p>
-                            </div>
+                            <blockquote class="dispatch-text" style="margin-top: 1rem;">
+                                “I’ve always been an old fan of <em>American McGee’s Alice</em>, and I kept wishing there was a darker, twisted take on Oz someday.<br><br>
+                                After leaving my job, I casually thought: ‘Maybe I could try making it myself.’<br><br>
+                                That small idea somehow turned into a real team. This is where it begins :)”
+                            </blockquote>
                         </div>
-                        
-                        <!-- Message 2 -->
-                        <div class="key-message-card expandable-img" data-index="15">
-                            <div class="message-image-container">
-                                <img src="assets/images/galery/16.png" alt="Combat System">
-                                <div class="message-number">02</div>
-                            </div>
-                            <div class="message-content">
-                                <h4 class="font-ashen-subtitle text-amber mb-3">2. Fast-paced chained action and ever-changing deckbuilding each run</h4>
-                                <p class="text-gray-300">
-                                    A combat structure that blends combo-driven, high-speed action with meaningful strategic choices.
-                                </p>
-                            </div>
+                        <div class="dispatch-footer">
+                            <span><i class="fab fa-x-twitter"></i> Founding Post</span>
+                            <a href="https://x.com/OzAshborne/status/2005974794899177913" target="_blank" rel="noopener">
+                                View Original Post <i class="fas fa-arrow-up-right-from-square"></i>
+                            </a>
                         </div>
-                        
-                        <!-- Message 3 -->
-                        <div class="key-message-card expandable-img" data-index="11">
-                            <div class="message-image-container">
-                                <img src="assets/images/galery/12.png" alt="Storytelling">
-                                <div class="message-number">03</div>
+                    </article>
+
+                    <!-- Post 2: The Tornado Has Arrived -->
+                    <article class="dispatch-card">
+                        <div>
+                            <div class="dispatch-meta">
+                                <div class="dispatch-author">
+                                    <img src="assets/images/galery/dorothy/icon.png" alt="@OzAshborne">
+                                    <div>
+                                        <div class="dispatch-handle">The Ashen OZ | @OzAshborne</div>
+                                        <div class="dispatch-date">Dec 7, 2026 &bull; Playtest Launch</div>
+                                    </div>
+                                </div>
+                                <span class="ashen-tag">Playtest</span>
                             </div>
-                            <div class="message-content">
-                                <h4 class="font-ashen-subtitle text-amber mb-3">3. Emotion-driven storytelling following Dorothy's identity and scars</h4>
-                                <p class="text-gray-300">
-                                    An orphanage, experiments, lost memories—
-                                    a journey toward the truth by piecing together fragmented recollections.
-                                </p>
-                            </div>
+                            <blockquote class="dispatch-text" style="margin-top: 1rem;">
+                                “THE TORNADO HAS ARRIVED!<br><br>
+                                The Ashen OZ’s very first Closed Playtest is NOW LIVE! One year in the making, and the gates to OZ are finally open.<br><br>
+                                See u on the Yellow Brick Road.”
+                            </blockquote>
                         </div>
-                    </div>
+                        <div class="dispatch-footer">
+                            <span>#TheAshenOZ &bull; #灰色のオズ &bull; #잿빛의오즈</span>
+                            <a href="https://x.com/OzAshborne/status/2129849748278608091" target="_blank" rel="noopener">
+                                Read on X <i class="fas fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Post 3: 1,500 Ozians & Hotfix -->
+                    <article class="dispatch-card">
+                        <div>
+                            <div class="dispatch-meta">
+                                <div class="dispatch-author">
+                                    <img src="assets/images/galery/dorothy/icon.png" alt="@OzAshborne">
+                                    <div>
+                                        <div class="dispatch-handle">The Ashen OZ | @OzAshborne</div>
+                                        <div class="dispatch-date">Dec 7–8, 2026 &bull; Milestone &amp; Hotfix</div>
+                                    </div>
+                                </div>
+                                <span class="ashen-tag crimson">1,500 Ozians</span>
+                            </div>
+                            <blockquote class="dispatch-text" style="margin-top: 1rem;">
+                                “Thank you, Ozians! All <strong>1,500 spots</strong> for the First Closed Playtest have been filled—including the 300 and 200 extra spots we added.<br><br>
+                                Countless players have ventured into OZ, showering us with praise… and just as many bug reports! Our First Hotfix is already live with QoL improvements.”
+                            </blockquote>
+                        </div>
+                        <div class="dispatch-footer">
+                            <span>Dec 7–21, 2026</span>
+                            <a href="https://x.com/OzAshborne" target="_blank" rel="noopener">
+                                Follow @OzAshborne <i class="fas fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </article>
                 </div>
 
-                <!-- Project Information Table -->
-                <div class="project-info-section">
-                    <div class="project-header">
-                        <div class="project-logo">
-                            <img data-index="1" src="assets/images/galery/2.png" alt="Ashen OZ Logo" class="project-logo-img expandable-img" >
-                        </div>
-                        <h3 class="font-ashen-subtitle text-center text-amber mb-6">Project Information</h3>
-                    </div>
-                    
-                    <div class="project-table-container border-gradient">
-                        <table class="project-table">
-                            <tbody>
-                                <tr>
-                                    <td class="table-category text-amber"><strong>Genre</strong></td>
-                                    <td class="table-details text-gray-300">2D Grimdark / Roguelike / Stylized Action</td>
-                                </tr>
-                                <tr>
-                                    <td class="table-category text-amber"><strong>Platform</strong></td>
-                                    <td class="table-details text-gray-300">Steam (PC) / Console – Multi-platform</td>
-                                </tr>
-                                <tr>
-                                    <td class="table-category text-amber"><strong>Engine</strong></td>
-                                    <td class="table-details text-gray-300">Unity 6</td>
-                                </tr>
-                                <tr>
-                                    <td class="table-category text-amber"><strong>Core Gameplay</strong></td>
-                                    <td class="table-details text-gray-300">Precise boss encounters + Hack-and-slash rhythm + Loop-based progression</td>
-                                </tr>
-                                <tr>
-                                    <td class="table-category text-amber"><strong>Concept Keywords</strong></td>
-                                    <td class="table-details text-gray-300"><em>Dark Oz</em> – A grotesque yet enchanting reinterpretation of dark fantasy</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Core Gameplay Pillars -->
-                <div class="gameplay-pillars-section">
-                    <h3 class="font-ashen-subtitle text-center text-amber mb-6">Core Gameplay Pillars</h3>
-                    
-                    <div class="pillars-intro border-gradient mb-6">
-                        <p class="text-gray-300 text-center text-lg mb-4">
-                            <strong>1. Fast-Paced Combat</strong> seamlessly chained without interruption — <strong class="text-amber">high-tempo "field combat"</strong> +
-                        </p>
-                        <p class="text-gray-300 text-center text-lg mb-4">
-                            <strong>2. Precisely Designed Bosses</strong> demanding deliberate, calculated moves — <strong class="text-amber">boss fights with precise and varied patterns</strong> +
-                        </p>
-                        <p class="text-gray-300 text-center text-lg">
-                            <strong>3. The Drive to Repeat</strong> where even failure pushes growth and story forward — <strong class="text-amber">a meta-roguelite built around a progression loop</strong>
-                        </p>
-                        <p class="text-gray-300 text-center mt-6">
-                            By focusing on these <strong class="text-amber">Top 3 Core Gameplay Pillars</strong>,
-                        </p>
-                        
-                        <div class="concept-highlight mt-6">
-                            <h4 class="font-ashen-subtitle text-center text-amber mb-3">"Hades Knight"</h4>
-                            <p class="text-gray-300 text-center italic">
-                                (Hades + Hollow Knight)
+                <!-- Community Spotlight: Video Showcase + Discord QR + Thank You Ozians -->
+                <div class="community-split reveal">
+                    <div class="video-showcase-card">
+                        <video controls playsinline preload="metadata" poster="assets/images/galery/agradecimento.png">
+                            <source src="assets/images/galery/conquista.mp4" type="video/mp4">
+                            Your browser does not support HTML5 video.
+                        </video>
+                        <div class="media-body">
+                            <span class="room-tag" style="margin-bottom: 0.75rem; align-self: flex-start;">Community Milestone Reel</span>
+                            <h3>One Year in the Making — Thank You, Ozians</h3>
+                            <p>
+                                From a solo dream inspired by dark fairy tales to 1,500 playtesters stepping onto the fractured Yellow Brick Road. Join our Discord server to share feedback, claim playtest keys, and witness every devlog before launch.
                             </p>
-                            <p class="text-gray-300 text-center mt-4">
-                                <strong>Fast-Paced Action Roguelite / Metroidvania Hybrid</strong><br>
-                                Fast, chained combat inspired by <em>Hades</em>, refined through <em>Hollow Knight's</em>
-                                boss design — a descent into despair where every run leads to growth.
-                            </p>
+                            <div style="margin-top: 1.1rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                                <a href="https://discord.gg/5bvgyKB48U" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                                    <i class="fab fa-discord"></i> discord.gg/5bvgyKB48U
+                                </a>
+                                <a href="https://store.steampowered.com/app/4375420/" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">
+                                    <i class="fab fa-steam"></i> Steam News Hub
+                                </a>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Individual Pillars -->
-                    <div class="pillars-grid">
-                        <!-- Pillar 1: Fast-Paced Combat -->
-                        <div class="pillar-card expandable-img" data-index="6">
-                            <div class="pillar-header">
-                                <span class="pillar-number text-amber">01</span>
-                                <h4 class="font-ashen-subtitle text-amber">Fast-Paced Combat</h4>
-                            </div>
-                            <div class="pillar-image-container">
-                                <img src="assets/images/galery/7.png" alt="Combat System">
-                                <div class="pillar-image-overlay">
-                                    <button class="expand-pillar-btn">
-                                        <i class="fas fa-expand-alt"></i>
-                                    </button>
+                    <div class="community-art-stack">
+                        <div class="discord-promo-card">
+                            <img src="assets/images/galery/disc.avif" alt="1st Closed Playtest on Discord"
+                                 data-lightbox="assets/images/galery/disc.avif"
+                                 data-lightbox-group="community"
+                                 data-title="1st Closed Playtest on Discord"
+                                 data-desc="Scan the official QR code or join discord.gg/5bvgyKB48U for playtest keys, devlogs, and community rewards.">
+                            <div class="discord-promo-body">
+                                <div>
+                                    <strong class="font-heading" style="font-size: 0.92rem; color: var(--emerald);">Official Ozians Discord</strong>
+                                    <p class="text-ash" style="margin: 0.2rem 0 0; font-size: 0.92rem;">Scan the QR or join directly for updates &amp; rewards.</p>
                                 </div>
-                            </div>
-                            <div class="pillar-content">
-                                <p class="text-gray-300">
-                                    Chain Attack Combo System with directional inputs, creating fluid and responsive combat.
-                                    Space → X → X → X → Link into A (Ultimate) mechanics.
-                                </p>
-                                <div class="pillar-tags mt-3">
-                                    <span class="tag">Chain Combos</span>
-                                    <span class="tag">Directional Attacks</span>
-                                    <span class="tag">Dash Canceling</span>
-                                </div>
+                                <a href="https://discord.gg/5bvgyKB48U" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Join Now</a>
                             </div>
                         </div>
 
-                        <!-- Pillar 2: Precisely Designed Bosses -->
-                        <div class="pillar-card expandable-img" data-index="24">
-                            <div class="pillar-header">
-                                <span class="pillar-number text-amber">02</span>
-                                <h4 class="font-ashen-subtitle text-amber">Precisely Designed Bosses</h4>
-                            </div>
-                            <div class="pillar-image-container">
-                                <img src="assets/images/galery/25.png" alt="Boss Design">
-                                <div class="pillar-image-overlay">
-                                    <button class="expand-pillar-btn">
-                                        <i class="fas fa-expand-alt"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="pillar-content">
-                                <p class="text-gray-300">
-                                    Each Act features carefully crafted bosses with unique phases and patterns.
-                                    Bosses with Super Armor require precise timing and strategic approach.
-                                </p>
-                                <div class="pillar-tags mt-3">
-                                    <span class="tag">Pattern Recognition</span>
-                                    <span class="tag">Phase Transitions</span>
-                                    <span class="tag">Super Armor</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Pillar 3: The Drive to Repeat -->
-                        <div class="pillar-card expandable-img" data-index="22">
-                            <div class="pillar-header">
-                                <span class="pillar-number text-amber">03</span>
-                                <h4 class="font-ashen-subtitle text-amber">The Drive to Repeat</h4>
-                            </div>
-                            <div class="pillar-image-container">
-                                <img src="assets/images/galery/23.png" alt="Progression Loop">
-                                <div class="pillar-image-overlay">
-                                    <button class="expand-pillar-btn">
-                                        <i class="fas fa-expand-alt"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="pillar-content">
-                                <p class="text-gray-300">
-                                    Soul Pact system with companion summons and EX skills.
-                                    Each run progresses the story and unlocks new abilities, creating meaningful progression.
-                                </p>
-                                <div class="pillar-tags mt-3">
-                                    <span class="tag">Soul Pact</span>
-                                    <span class="tag">Meta Progression</span>
-                                    <span class="tag">Story Unlocks</span>
+                        <div class="media-card" style="flex: 1;">
+                            <div class="media-thumb"
+                                 data-lightbox="assets/images/galery/agradecimento.png"
+                                 data-lightbox-group="community"
+                                 data-title="Thank You, Ozians!"
+                                 data-desc="Official thank-you illustration by Ashbone Games celebrating our growing community of Ozians.">
+                                <img src="assets/images/galery/agradecimento.png" alt="Thank You Ozians">
+                                <div class="media-thumb-overlay">
+                                    <span class="expand-pill"><i class="fas fa-expand"></i> View Artwork</span>
                                 </div>
                             </div>
                         </div>
@@ -1269,348 +782,497 @@
             </div>
         </section>
 
-        <!-- Seção Story -->
-        <section id="story" class="bg-dark">
-            <div class="section-container">
-                <h2 class="section-title crimson-glow">Story</h2>
-                
-                <!-- Overview Section -->
-                <div class="story-section">
-                    <div class="story-text-container">
-                        <h3 class="font-ashen-subtitle text-amber mb-4">A) Overview</h3>
-                        <div class="story-content">
-                            <p class="text-gray-300 mb-3">
-                                <strong>The Ashen OZ</strong> tells the story of a young girl whose journey begins in an orphanage in <strong>early-1900s Kansas, USA</strong>.
-                            </p>
-                            <p class="text-gray-300 mb-3">
-                                It follows the <strong>inner collapse and search for salvation</strong> of <strong>Dorothy Ashborne</strong>, and presents a <strong>grimdark fantasy narrative built around a repeating loop</strong>.
-                            </p>
-                            <p class="text-gray-300 mb-3">
-                                The "Oz" of this story is no longer a land of magic. It is an <strong>ashen world</strong>, shaped and manifested from Dorothy's <strong>wounds, despair, and fragmented memories</strong>.
-                            </p>
-                            <p class="text-gray-300 mb-3">
-                                By chance, she comes into possession of a witch's umbrella and a pair of enchanted shoes, imbued with eerie and formidable power.
-                            </p>
-                            <p class="text-gray-300">
-                                Through her journey, and through her encounters with the Scarecrow, the Tin Girl, the Lion, and Toto, she begins to piece together her forgotten memories. And at the end of her journey, every story the girl once believed in becomes entangled—revealing an unexpected and shocking truth.
-                            </p>
+        <!-- ==================== OVERVIEW & GAMEPLAY PILLARS ==================== -->
+        <section id="overview" class="themed-section">
+            <div class="section-bg" style="background-image: url('assets/images/galery/jogabilidade/combo.png');"></div>
+            <div class="section-vignette"></div>
+
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">Game Overview &amp; Vision</span>
+                    <h2 class="section-title">A Twisted Fairy Tale of Ash &amp; Steel</h2>
+                    <p class="section-subtitle">
+                        Where the hand-drawn melancholy of a dark storybook collides with razor-sharp, combo-chained roguelite action.
+                    </p>
+                </div>
+
+                <!-- Key Visual & Symbolism -->
+                <div class="key-visual-feature reveal">
+                    <div class="key-visual-frame"
+                         data-lightbox="assets/images/galery/blackground%20oficial.png"
+                         data-lightbox-group="overview"
+                         data-title="Official Key Visual — The Ashen OZ"
+                         data-desc="Hand-drawn key artwork visualizing Dorothy's two worlds—memory and nightmare—compressed into one frame.">
+                        <img src="assets/images/galery/blackground%20oficial.png" alt="The Ashen OZ Official Key Visual">
+                        <div class="media-thumb-overlay">
+                            <span class="expand-pill"><i class="fas fa-expand"></i> Inspect Key Visual</span>
                         </div>
                     </div>
-                    <div class="story-images-container">
-                        <div class="story-image-thumbnail expandable-img" data-index="2">
-                            <img src="assets/images/galery/3.png" alt="The Orphanage">
-                            <div class="thumbnail-overlay">
-                                <span class="thumbnail-number">3</span>
-                                <button class="thumbnail-expand-btn">
-                                    <i class="fas fa-expand-alt"></i>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="story-image-thumbnail expandable-img" data-index="5">
-                            <img src="assets/images/galery/6.png" alt="Whispersong Grove">
-                            <div class="thumbnail-overlay">
-                                <span class="thumbnail-number">6</span>
-                                <button class="thumbnail-expand-btn">
-                                    <i class="fas fa-expand-alt"></i>
-                                </button>
-                            </div>
-                        </div>
+
+                    <div class="grimoire-panel">
+                        <span class="room-tag">Visual Symbolism</span>
+                        <h3 class="font-display" style="font-size: 1.55rem; margin: 1rem 0 0.75rem;">Two Worlds in a Single Frame</h3>
+                        <p class="text-ash" style="margin: 0;">
+                            Every stroke of the official poster compresses Dorothy’s fractured reality—the 1917 Kansas orphanage she fled and the ashen Oz waiting below:
+                        </p>
+                        <ul class="symbol-list">
+                            <li><strong>The Ashen Dice</strong> — The cursed relic binding her to an inescapable loop of death, fate, and rebirth.</li>
+                            <li><strong>Black Rain &amp; Twisted Roots</strong> — Grief taking physical shape, warping familiar fairy-tale icons into living horrors.</li>
+                            <li><strong>The Witch’s Emerald Umbrella</strong> — Dorothy’s first weapon, shield, and grappling anchor—the thread holding her identity together.</li>
+                            <li><strong>Hollow Yet Fearless Gaze</strong> — A child stripped of her past, walking straight into the cruelest truth of all.</li>
+                        </ul>
                     </div>
                 </div>
 
-                <!-- Premise Section -->
-                <div class="story-section">
-                    <div class="story-text-container">
-                        <h3 class="font-ashen-subtitle text-amber mb-4">B) Premise</h3>
-                        <div class="story-content">
-                            <p class="text-gray-300 mb-3">
-                                On a stormy night, Dorothy discovers a strange, ashen die hidden away in the attic of her orphanage.
-                            </p>
-                            <p class="text-gray-300 mb-3">
-                                In that very moment, a hurricane engulfs the building, and Dorothy is transported into <strong>Ashen OZ</strong>.
-                            </p>
-                            <p class="text-gray-300">
-                                Within Oz, she embarks on a grotesque yet mysterious journey, seeking to uncover her <strong>lost memories</strong>—and the <strong>secrets buried within them</strong>.
-                            </p>
+                <!-- 3 Core Values -->
+                <div class="cards-3 reveal">
+                    <article class="media-card">
+                        <div class="media-thumb"
+                             data-lightbox="assets/images/galery/cenas/1.png"
+                             data-lightbox-group="overview"
+                             data-title="Munchkin Country — Awakening"
+                             data-desc="Dorothy awakens along a fractured Golden Road far from the orphanage, beside the Witch's Umbrella.">
+                            <img src="assets/images/galery/cenas/1.png" alt="Munchkin Country">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
+                        </div>
+                        <div class="media-body">
+                            <span class="ashen-tag" style="align-self: flex-start; margin-bottom: 0.65rem;">01 &bull; Atmosphere</span>
+                            <h3>A Ruined, Dreamlike Oz</h3>
+                            <p>Drawing deep from all 14 of L. Frank Baum’s original books, Oz becomes a haunting hand-drawn labyrinth of erased memories and grotesque beauty.</p>
+                        </div>
+                    </article>
+
+                    <article class="media-card">
+                        <div class="media-thumb"
+                             data-lightbox="assets/images/galery/jogabilidade/16.png"
+                             data-lightbox-group="overview"
+                             data-title="Chain Attack Combo System"
+                             data-desc="Space (Chain) → X (Horizontal) → X (Diagonal) → X (Overhead Smash) → Link into Ultimate (A), Chain (Space), or Dash Cancel (C).">
+                            <img src="assets/images/galery/jogabilidade/16.png" alt="Chain Attack Combo System">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
+                        </div>
+                        <div class="media-body">
+                            <span class="ashen-tag" style="align-self: flex-start; margin-bottom: 0.65rem;">02 &bull; Combat Flow</span>
+                            <h3>Chained Action &amp; Shifting Builds</h3>
+                            <p>Seamless combos, Dreamcatcher grappling, umbrella parries, and the six facets of the Ashen Dice reinvent your fighting style on every descent.</p>
+                        </div>
+                    </article>
+
+                    <article class="media-card">
+                        <div class="media-thumb"
+                             data-lightbox="assets/images/galery/historia.png"
+                             data-lightbox-group="overview"
+                             data-title="Dorothy’s Hollow Memories"
+                             data-desc="An emotional narrative following abandonment, trauma, and the hidden cost of every Soul Rite choice.">
+                            <img src="assets/images/galery/historia.png" alt="Dorothy's Story">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
+                        </div>
+                        <div class="media-body">
+                            <span class="ashen-tag crimson" style="align-self: flex-start; margin-bottom: 0.65rem;">03 &bull; Narrative</span>
+                            <h3>Emotion-Driven Storytelling</h3>
+                            <p>An orphanage, forbidden experiments, and companions broken by the same curse—piece together Dorothy’s past and choose salvation or ruin.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Core Gameplay Thesis ("Hades Knight") -->
+                <div class="thesis-banner reveal">
+                    <span class="section-kicker" style="margin-bottom: 0.35rem;">Design Philosophy</span>
+                    <h3 class="thesis-title">“Hades Knight” — Action Roguevania Hybrid</h3>
+                    <p class="font-quote" style="font-size: 1.32rem; color: var(--parchment); max-width: 780px; margin: 0.6rem auto 0;">
+                        Relentless, build-driven momentum inspired by <em>Hades</em>, honed with the razor-precise boss choreography of <em>Hollow Knight</em> and the dark fairy-tale soul of <em>American McGee’s Alice</em>.
+                    </p>
+                </div>
+
+                <!-- 3 Core Gameplay Pillars -->
+                <div class="cards-3 reveal">
+                    <article class="media-card">
+                        <div class="media-thumb"
+                             data-lightbox="assets/images/galery/jogabilidade/7.png"
+                             data-lightbox-group="pillars"
+                             data-title="Combat Philosophy — Directional 3-Hit Combo"
+                             data-desc="One beat too slow, you're devoured. One beat too fast, you tear them apart.">
+                            <img src="assets/images/galery/jogabilidade/7.png" alt="Fast-Paced Combat">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
+                        </div>
+                        <div class="media-body">
+                            <h3>I. Fast-Paced Field Combat</h3>
+                            <p class="font-quote" style="color: var(--parchment); margin-bottom: 0.45rem;">“One beat too slow, you’re devoured. One beat too fast, you tear them apart.”</p>
+                            <p>Directional slashes, high-speed dashes (15 m/s), umbrella parries into lethal Ripostes, and zero-friction Chain canceling.</p>
+                            <div class="tag-row">
+                                <span class="ashen-tag">Chain Combos</span>
+                                <span class="ashen-tag">Parry &amp; Riposte</span>
+                                <span class="ashen-tag">Dash Cancel</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="media-card">
+                        <div class="media-thumb"
+                             data-lightbox="assets/images/galery/spoilers%20extras/24.png"
+                             data-lightbox-group="pillars"
+                             data-title="Act Boss — The Forgotten Chef, 'Yob'"
+                             data-desc="With up to three shifting phases, each battle demands adaptation. Victory requires learning through repeated defeat.">
+                            <img src="assets/images/galery/spoilers%20extras/24.png" alt="The Forgotten Chef Yob">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
+                        </div>
+                        <div class="media-body">
+                            <h3>II. Precisely Designed Bosses</h3>
+                            <p class="font-quote" style="color: var(--parchment); margin-bottom: 0.45rem;">“Soft flesh, bones for the broth! Time to awaken your appetite!”</p>
+                            <p>Multi-phase Act Bosses and Mid-Bosses armed with Super Armor, environmental hazards, and weak-point Chain Finishers.</p>
+                            <div class="tag-row">
+                                <span class="ashen-tag crimson">3-Phase Fights</span>
+                                <span class="ashen-tag crimson">Super Armor</span>
+                                <span class="ashen-tag crimson">Weak-Point Finish</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="media-card">
+                        <div class="media-thumb"
+                             data-lightbox="assets/images/galery/jogabilidade/56.png"
+                             data-lightbox-group="pillars"
+                             data-title="Soul Rite — Die of Fate (Revival)"
+                             data-desc="The die appears, offering six chances to defy death: choose Soul Stitching to press on, or Soul Retrieval to return to the Orphanage with your fragments.">
+                            <img src="assets/images/galery/jogabilidade/56.png" alt="Die of Fate Revival">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
+                        </div>
+                        <div class="media-body">
+                            <h3>III. The Drive to Repeat</h3>
+                            <p class="font-quote" style="color: var(--parchment); margin-bottom: 0.45rem;">“The die appears, offering six chances to defy death.”</p>
+                            <p>Even defeat advances the truth. Forge Soul Pacts with Toto, Scarecrow, Tin Girl, and Lion, upgrade your Assembly Kit, and roll again.</p>
+                            <div class="tag-row">
+                                <span class="ashen-tag gold">Die of Fate</span>
+                                <span class="ashen-tag gold">Soul Pacts</span>
+                                <span class="ashen-tag gold">Assembly Kit</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Project Dossier Table -->
+                <div class="grimoire-panel dossier-grid reveal">
+                    <div class="text-center">
+                        <img src="assets/images/galery/logo.webp" alt="Ashbone Games" style="max-width: 260px; margin: 0 auto 1.25rem;">
+                        <p class="font-quote" style="font-size: 1.2rem; color: var(--parchment-soft); margin: 0 0 1.25rem;">
+                            Project Dossier &bull; Steam App #4375420
+                        </p>
+                        <div style="display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap;">
+                            <a href="characters.html" class="btn btn-primary btn-sm">Combat &amp; Bestiary</a>
+                            <a href="galery.html" class="btn btn-ghost btn-sm">Full Art Archive</a>
                         </div>
                     </div>
-                    <div class="story-images-container">
-                        <div class="story-image-thumbnail expandable-img" data-index="12">
-                            <img src="assets/images/galery/13.png" alt="Murkvale">
-                            <div class="thumbnail-overlay">
-                                <span class="thumbnail-number">13</span>
-                                <button class="thumbnail-expand-btn">
-                                    <i class="fas fa-expand-alt"></i>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="story-image-thumbnail expandable-img" data-index="13">
-                            <img src="assets/images/galery/14.png" alt="Arrival Point">
-                            <div class="thumbnail-overlay">
-                                <span class="thumbnail-number">14</span>
-                                <button class="thumbnail-expand-btn">
-                                    <i class="fas fa-expand-alt"></i>
-                                </button>
-                            </div>
-                        </div>
+
+                    <table class="dossier-table">
+                        <tbody>
+                            <tr>
+                                <th>Title</th>
+                                <td><strong>The Ashen OZ</strong> (灰色のオズ / 잿빛의 오즈)</td>
+                            </tr>
+                            <tr>
+                                <th>Developer</th>
+                                <td>Ashbone Games (<a href="https://x.com/OzAshborne" target="_blank" rel="noopener">@OzAshborne</a>)</td>
+                            </tr>
+                            <tr>
+                                <th>Genre</th>
+                                <td>2D Grimdark Action Roguelite / Roguevania</td>
+                            </tr>
+                            <tr>
+                                <th>Platforms</th>
+                                <td>PC via <a href="https://store.steampowered.com/app/4375420/" target="_blank" rel="noopener">Steam</a> (Multi-platform planned)</td>
+                            </tr>
+                            <tr>
+                                <th>Engine</th>
+                                <td>Unity 6 — Hand-drawn 2D skeletal &amp; frame-crafted animation</td>
+                            </tr>
+                            <tr>
+                                <th>Core Systems</th>
+                                <td>Chained Umbrella Combat &bull; 6-Facet Ashen Dice &bull; Assembly Kit &bull; Soul Pacts &bull; Purify / Absorb Endings</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STORY, PROLOGUE & THE FOUR ACTS ==================== -->
+        <section id="story" class="themed-section">
+            <div class="section-bg" style="background-image: url('assets/images/galery/cenas/1.png');"></div>
+            <div class="section-vignette"></div>
+
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">Lore &amp; Narrative Archive</span>
+                    <h2 class="section-title">Memories Torn Hollow</h2>
+                    <p class="section-subtitle">
+                        “An orphaned girl named Dorothy is swept away by a hurricane into an ashen world—a grimdark fantasy shaped by memory, loss, and repetition.”
+                    </p>
+                </div>
+
+                <!-- Chapter I: Dorothy's Past (historia.png) -->
+                <div class="story-chapter reveal">
+                    <div class="grimoire-panel">
+                        <span class="room-tag">Chapter I &bull; 1917 Kansas Orphanage</span>
+                        <h3 class="font-display" style="font-size: 1.65rem; margin: 1rem 0 0.75rem;">“...Why... did everyone leave me...?”</h3>
+                        <p class="text-ash">
+                            Dorothy Ashborne still has memories—but the oldest ones are missing, as if torn away and left hollow. Within those empty spaces, only three things remain: a cold, creaking bed; the orphanage headmaster’s footsteps each night; and a whispered question—<em>“Why did you leave me… Mom… Dad…”</em>
+                        </p>
+                        <p class="text-ash">
+                            Most of the children avoided her. Not because she was strange, but because the headmaster openly despised her, punishing her over trivial mistakes and branding her a “problem.” Dorothy does not know what she did wrong. She knows only one cruel certainty: <strong>“I am a child… abandoned by someone.”</strong>
+                        </p>
+                    </div>
+
+                    <div class="story-art"
+                         data-lightbox="assets/images/galery/historia.png"
+                         data-lightbox-group="story"
+                         data-title="Dorothy’s Hollow Memories"
+                         data-desc="Official narrative card introducing Dorothy Ashborne's life in the 1917 Kansas orphanage.">
+                        <img src="assets/images/galery/historia.png" alt="Dorothy's Memories — The Ashen OZ">
+                        <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Read Full Card</span></div>
                     </div>
                 </div>
 
-                <!-- Core Themes Section -->
-                <div class="story-section">
-                    <div class="story-text-container">
-                        <h3 class="font-ashen-subtitle text-amber mb-4">C) Core Themes</h3>
-                        <div class="story-content">
-                            <div class="themes-table">
-                                <div class="theme-row">
-                                    <div class="theme-keyword text-amber"><strong>Void & Memory</strong></div>
-                                    <div class="theme-meaning text-gray-300">Oz is a world where Dorothy's shattered memories are reconstructed</div>
-                                </div>
-                                <div class="theme-row">
-                                    <div class="theme-keyword text-amber"><strong>Purification & Absorption</strong></div>
-                                    <div class="theme-meaning text-gray-300">Will you offer salvation, or bring ruin? — Multiple endings shaped by player choice</div>
-                                </div>
-                                <div class="theme-row">
-                                    <div class="theme-keyword text-amber"><strong>The Dice</strong></div>
-                                    <div class="theme-meaning text-gray-300">A symbol of fate, choice, and repetition; the central device of the main narrative</div>
-                                </div>
-                                <div class="theme-row">
-                                    <div class="theme-keyword text-amber"><strong>The Four Witches</strong></div>
-                                    <div class="theme-meaning text-gray-300">Personified manifestations of Dorothy's emotions</div>
-                                </div>
-                                <div class="theme-row">
-                                    <div class="theme-keyword text-amber"><strong>Umbrella & Shoes</strong></div>
-                                    <div class="theme-meaning text-gray-300">Dorothy's first weapon and equipment, and the core mechanics of combat</div>
-                                </div>
-                                <div class="theme-row">
-                                    <div class="theme-keyword text-amber"><strong>Companions</strong></div>
-                                    <div class="theme-meaning text-gray-300">Powerful abilities unlocked through pacts with Toto, the Scarecrow, the Tin Girl, and the Lion</div>
-                                </div>
-                                <div class="theme-row">
-                                    <div class="theme-keyword text-amber"><strong>The Memory Loop</strong></div>
-                                    <div class="theme-meaning text-gray-300">Upon death, the die's power rewinds the journey and forces a new beginning</div>
-                                </div>
-                            </div>
-                        </div>
+                <!-- Chapter II: Prologue — The Ashen Die (prologo.png) -->
+                <div class="story-chapter reverse reveal">
+                    <div class="grimoire-panel">
+                        <span class="room-tag">Prologue &bull; The Ashen Die</span>
+                        <h3 class="font-display" style="font-size: 1.65rem; margin: 1rem 0 0.75rem;">The Seams of the World Split Apart</h3>
+                        <p class="text-ash">
+                            Hiding in the orphanage attic on a stormy night, Dorothy discovers a strange, weathered die. The moment she takes it into her hand, the markings etched across its surface ignite—symbols of <strong>hurricane, ember, ruin, and omen</strong>.
+                        </p>
+                        <p class="text-ash">
+                            Startled, she drops it. The die spins across the floorboards and halts upon the mark of the <strong>Hurricane</strong>. Thunder roars. A colossal vortex engulfs the orphanage, shattering every window and tearing the building from its roots into the sky—casting Dorothy onto a path with no return, into the ruins called <strong>Oz</strong>.
+                        </p>
                     </div>
-                    <div class="story-images-container">
-                        <div class="story-image-thumbnail expandable-img" data-index="47">
-                            <img src="assets/images/galery/48.png" alt="Act Structure">
-                            <div class="thumbnail-overlay">
-                                <span class="thumbnail-number">48</span>
-                                <button class="thumbnail-expand-btn">
-                                    <i class="fas fa-expand-alt"></i>
-                                </button>
-                            </div>
-                        </div>
+
+                    <div class="story-art"
+                         data-lightbox="assets/images/galery/prologo.png"
+                         data-lightbox-group="story"
+                         data-title="Prologue: The Ashen Die"
+                         data-desc="The storm that tore the Kansas orphanage from its roots and cast Dorothy into Ashen OZ.">
+                        <img src="assets/images/galery/prologo.png" alt="Prologue: The Ashen Die">
+                        <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Read Full Card</span></div>
                     </div>
                 </div>
 
-                <!-- One-Sentence Summary -->
-                <div class="summary-section border-gradient">
-                    <h3 class="font-ashen-subtitle text-center text-amber mb-4">One-Sentence Summary</h3>
-                    <blockquote class="text-center text-gray-300 italic text-lg">
-                        "An orphaned girl named Dorothy is swept away by a hurricane into an ashen world, where she endures a grotesque yet mystical journey through a despair-ridden Oz—a grimdark fantasy shaped by memory, loss, and repetition."
-                    </blockquote>
+                <!-- Chapter III: Gale's Notes — Whispersong Grove (spoilers extras/6.png) -->
+                <div class="story-chapter reveal">
+                    <div class="grimoire-panel">
+                        <span class="room-tag">† Gale’s Notes † &bull; Field Entry</span>
+                        <h3 class="font-display" style="font-size: 1.65rem; margin: 1rem 0 0.75rem;">Whispersong Grove</h3>
+                        <div class="gale-note" style="margin-top: 0.75rem;">
+                            <div class="gale-note-header"><i class="fas fa-feather-pointed"></i> † Gale’s Notes †</div>
+                            <p class="gale-note-quote">“Do you hear it?.. it is crying.”</p>
+                            <p>
+                                Along the Golden Road to Munchkin Village lies a small grove few dare to enter. By day, it seems ordinary. But at dusk, mouths split open along the trunks, and voices begin to leak out—part song, part sob.
+                            </p>
+                            <p>
+                                Once, this was a peaceful forest. Then a great accident buried many alive during the Golden Road’s construction. Their grief took root within the bark, turning the grove into a graveyard of singing trees.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="story-art"
+                         data-lightbox="assets/images/galery/spoilers%20extras/6.png"
+                         data-lightbox-group="story"
+                         data-title="Whispersong Grove — † Gale’s Notes †"
+                         data-desc="A graveyard of singing trees along the Golden Road leading to Munchkin Village.">
+                        <img src="assets/images/galery/spoilers%20extras/6.png" alt="Whispersong Grove">
+                        <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect Note</span></div>
+                    </div>
+                </div>
+
+                <div class="ashen-divider"><span>❖</span></div>
+
+                <!-- Chapter IV: ACT Structure — 4 Acts Total (cenas/mapa.png) -->
+                <div class="grimoire-panel reveal" style="margin-bottom: 2.5rem;">
+                    <div class="section-header" style="margin-bottom: 2rem;">
+                        <span class="section-kicker">World Structure</span>
+                        <h3 class="font-display" style="font-size: clamp(1.65rem, 3.2vw, 2.35rem); margin: 0 0 0.75rem;">ACT Structure: 4 Acts Total</h3>
+                        <p class="section-subtitle">
+                            “From Dorothy’s fall into Oz, each region takes shape from the emotions she carries within. The companions she meets and the horrors she faces become mirrors, reflecting truths long buried inside her fractured heart.”
+                        </p>
+                    </div>
+
+                    <div class="story-art" style="max-width: 920px; margin: 0 auto;"
+                         data-lightbox="assets/images/galery/cenas/mapa.png"
+                         data-lightbox-group="world"
+                         data-title="ACT Structure: 4 Acts Total"
+                         data-desc="Munchkin Undercity → Winkie Wasteland → Crimson Lake → Emerald City.">
+                        <img src="assets/images/galery/cenas/mapa.png" alt="ACT Structure: 4 Acts Total">
+                        <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect World Map</span></div>
+                    </div>
+
+                    <div class="act-grid">
+                        <div class="act-card">
+                            <span class="act-num">Act I</span>
+                            <h4>Munchkin Undercity</h4>
+                            <p>The sunken ruins beneath Murkvale—where Dorothy awakens, encounters Tip at the fallen orphanage, and faces the Forgotten Chef.</p>
+                        </div>
+                        <div class="act-card">
+                            <span class="act-num">Act II</span>
+                            <h4>Winkie Wasteland</h4>
+                            <p>Barren, storm-scoured expanses haunted by rusted remnants, scavengers, and fractured oaths from the West.</p>
+                        </div>
+                        <div class="act-card">
+                            <span class="act-num">Act III</span>
+                            <h4>Crimson Lake</h4>
+                            <p>Deep blood-red waters where dormant predators like the Crimson Stalker awaken to the pulse of living warmth.</p>
+                        </div>
+                        <div class="act-card">
+                            <span class="act-num">Act IV</span>
+                            <h4>Emerald City</h4>
+                            <p>The final spire of illusion—where every memory converges and the secrets hidden inside Dorothy’s heart reveal themselves.</p>
+                        </div>
+                    </div>
+
+                    <!-- World Encounters Strip (cenas 2, 3, 5) -->
+                    <div class="cards-3" style="margin-top: 2rem;">
+                        <article class="media-card">
+                            <div class="media-thumb"
+                                 data-lightbox="assets/images/galery/cenas/2.png"
+                                 data-lightbox-group="world"
+                                 data-title="The Fallen Orphanage & Mysterious Boy 'Tip'"
+                                 data-desc="Arriving at the shattered orphanage, Dorothy meets Tip—a masked stranger who claims to know her from before.">
+                                <img src="assets/images/galery/cenas/2.png" alt="Tip at the Orphanage">
+                                <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
+                            </div>
+                            <div class="media-body">
+                                <h4>The Fallen Orphanage &amp; “Tip”</h4>
+                                <p>Perched atop the wrecked roof, a masked boy greets Dorothy like an old friend—even though she cannot recall his face.</p>
+                            </div>
+                        </article>
+
+                        <article class="media-card">
+                            <div class="media-thumb"
+                                 data-lightbox="assets/images/galery/cenas/3.png"
+                                 data-lightbox-group="world"
+                                 data-title="Vertical Exploration Rooms"
+                                 data-desc="Metroidvania-style vertical shafts with rising toxic sludge, healing wells, secret shops, and hidden relics.">
+                                <img src="assets/images/galery/cenas/3.png" alt="Exploration Rooms">
+                                <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
+                            </div>
+                            <div class="media-body">
+                                <h4>Vertical Exploration Shafts</h4>
+                                <p>Randomized Metroidvania rooms hiding secret shops, healing springs, and relics above rising pools of toxic waste.</p>
+                            </div>
+                        </article>
+
+                        <article class="media-card">
+                            <div class="media-thumb"
+                                 data-lightbox="assets/images/galery/cenas/5.png"
+                                 data-lightbox-group="world"
+                                 data-title="Fixed Narrative Event Rooms"
+                                 data-desc="Strange inhabitants offer story quests, eerie bargains, and high-stakes gambles amid floating wreckage.">
+                                <img src="assets/images/galery/cenas/5.png" alt="Event Rooms">
+                                <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
+                            </div>
+                            <div class="media-body">
+                                <h4>Fixed Narrative Event Rooms</h4>
+                                <p>Eerie figures linger among floating ruins, offering side quests, forbidden buffs, and perilous bargains in exchange for relics.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Rite of Choice & Core Themes -->
+                <div class="story-chapter reveal" style="margin-bottom: 0;">
+                    <div class="grimoire-panel">
+                        <span class="room-tag">Soul Rite &bull; Rite of Choice</span>
+                        <h3 class="font-display" style="font-size: 1.6rem; margin: 1rem 0 0.75rem;">Purify or Absorb — Three Ending Paths</h3>
+                        <p class="text-ash">
+                            Defeating an Act Boss is never the end of the judgment. Standing over the fallen, Dorothy must perform the <strong>Rite of Choice</strong>: offer mercy to <strong>Purify</strong> their tormented soul, or <strong>Absorb</strong> their corruption for ruthless power—shaping your fate toward the <strong>Normal</strong>, <strong>True</strong>, or <strong>Corrupted Ending</strong>.
+                        </p>
+
+                        <div class="themes-grid">
+                            <div class="theme-item">
+                                <strong>Void &amp; Memory</strong>
+                                <span>Oz is a mirror reconstructing Dorothy’s shattered recollections.</span>
+                            </div>
+                            <div class="theme-item">
+                                <strong>The Four Witches</strong>
+                                <span>Personified incarnations of grief, obsession, and buried wrath.</span>
+                            </div>
+                            <div class="theme-item">
+                                <strong>Soul Pact Companions</strong>
+                                <span>Toto, Scarecrow, Tin Girl &amp; Lion lend EX skills and switchable weapons.</span>
+                            </div>
+                            <div class="theme-item">
+                                <strong>The Memory Loop</strong>
+                                <span>Upon death, the Ashen Die rewinds the path—carrying every scar forward.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="story-art"
+                         data-lightbox="assets/images/galery/variedades/escolhas%20.png"
+                         data-lightbox-group="story"
+                         data-title="Soul Rite — Rite of Choice (Purify vs Absorb)"
+                         data-desc="Your post-boss decisions branch Dorothy's journey into Normal, True, and Corrupted Endings.">
+                        <img src="assets/images/galery/variedades/escolhas%20.png" alt="Rite of Choice — Purify or Absorb">
+                        <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect Ending Paths</span></div>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
-    <!-- Modal para Expandir Imagens -->
-    <div id="imageModal" class="modal">
-        <div class="modal-content">
-            <span class="modal-close">&times;</span>
-            <img id="modalImage" src="" alt="Expanded Image">
-            <div class="modal-info">
-                <span id="modalTitle"></span>
-                <span id="modalNumber"></span>
+
+    <!-- ==================== FOOTER WITH OFFICIAL BANNER ==================== -->
+    <footer class="site-footer">
+        <div class="footer-banner">
+            <div class="footer-banner-cta">
+                <p class="footer-banner-quote">“Whether she finds hope within the endless darkness, or sinks deeper into it… depends on you.”</p>
+                <div style="display: flex; gap: 0.85rem; flex-wrap: wrap; justify-content: center;">
+                    <a href="https://store.steampowered.com/app/4375420/" target="_blank" rel="noopener" class="btn btn-primary">
+                        <i class="fab fa-steam"></i> Wishlist on Steam
+                    </a>
+                    <a href="https://discord.gg/5bvgyKB48U" target="_blank" rel="noopener" class="btn btn-ghost">
+                        <i class="fab fa-discord"></i> Join Discord
+                    </a>
+                </div>
             </div>
         </div>
-    </div>
-    
-    <!-- Footer -->
-    <footer>
-        <div class="section-container">
-            <div class="logo-style" style="font-size: 1.5rem;">The Ashen OZ</div>
-            <p class="text-gray-400 text-sm mt-2">© 2026 Ashbone Games. All rights reserved.</p>
-            <p class="text-gray-500 text-xs mt-2">Official email: ashbonegames@gmail.com</p>
-            
-            <div class="footer-links mt-4">
-                <a href="index.html#home">Home</a>
-                <a href="characters.html">Characters</a>
-                <a href="team-contact.html">Team & Contact</a>
+
+        <div class="footer-body">
+            <div class="footer-col">
+                <img src="assets/images/galery/logo.webp" alt="Ashbone Games" class="footer-logo-img">
+                <p class="text-ash" style="font-size: 0.96rem; margin: 0;">
+                    <em>The Ashen OZ</em> is a dark fairy-tale 2D action roguelite crafted by Ashbone Games. Follow development updates, playtest invitations, and behind-the-scenes art across our official channels.
+                </p>
+                <div class="footer-socials">
+                    <a class="social-pill" href="https://x.com/OzAshborne" target="_blank" rel="noopener"><i class="fab fa-x-twitter"></i> @OzAshborne</a>
+                    <a class="social-pill" href="https://discord.gg/5bvgyKB48U" target="_blank" rel="noopener"><i class="fab fa-discord"></i> Discord</a>
+                    <a class="social-pill" href="https://store.steampowered.com/app/4375420/" target="_blank" rel="noopener"><i class="fab fa-steam"></i> Steam</a>
+                </div>
             </div>
+
+            <div class="footer-col">
+                <h4>Explore Oz</h4>
+                <ul>
+                    <li><a href="index.html">Home &amp; Story Prologue</a></li>
+                    <li><a href="characters.html">Dorothy, Toto &amp; Companions</a></li>
+                    <li><a href="characters.html#combat">Combat, Chained System &amp; Dice</a></li>
+                    <li><a href="characters.html#bosses">Bosses &amp; Ashkin Bestiary</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Archive &amp; Studio</h4>
+                <ul>
+                    <li><a href="galery.html">Organized Art &amp; Media Gallery</a></li>
+                    <li><a href="team-contact.html">Ashbone Games Team</a></li>
+                    <li><a href="team-contact.html#contact">Press &amp; Collaborations</a></li>
+                    <li><a href="mailto:ashbonegames@gmail.com">ashbonegames@gmail.com</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 Ashbone Games. All rights reserved.</span>
+            <span>The Ashen OZ &bull; “The Oz you knew is gone.”</span>
         </div>
     </footer>
 
-    <!-- Modal para Expandir Imagem -->
-    <div id="imageModal" class="modal">
-        <div class="modal-content">
-            <span class="modal-close">&times;</span>
-            <img id="modalImage" src="" alt="Expanded Image">
-            <div class="modal-info">
-                <span id="modalTitle"></span>
-                <span id="modalNumber"></span>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        // Dados das imagens do index.html
-        const indexImagesData = [
-        { id: 1, title: "Key Visual - Main Poster", category: "concept", imageUrl: "assets/images/galery/1.png" },
-                { id: 2, title: "Dorothy in Orphanage", category: "character", imageUrl: "assets/images/galery/2.png" },
-                { id: 3, title: "Whispering Forest", category: "environment", imageUrl: "assets/images/galery/3.png" },
-                { id: 4, title: "Emerald City Ruins", category: "environment", imageUrl: "assets/images/galery/4.png" },
-                { id: 5, title: "Chained Attack Combo", category: "gameplay", imageUrl: "assets/images/galery/5.png" },
-                { id: 6, title: "Boss Encounter - Phase 1", category: "gameplay", imageUrl: "assets/images/galery/6.png" },
-                { id: 7, title: "Ashen Dice - Phantom Face", category: "concept", imageUrl: "assets/images/galery/7.png" },
-                { id: 8, title: "Combat Room Layout", category: "gameplay", imageUrl: "assets/images/galery/8.png" },
-                { id: 9, title: "Exploration Room", category: "environment", imageUrl: "assets/images/galery/9.png" },
-                { id: 10, title: "Event Room Dialogue", category: "ui", imageUrl: "assets/images/galery/10.png" },
-                { id: 11, title: "Mini-Boss Room - Design", category: "environment", imageUrl: "assets/images/galery/11.png" },
-                { id: 12, title: "Boss Room - Entrance", category: "gameplay", imageUrl: "assets/images/galery/12.png" },
-                { id: 13, title: "Combat Mechanics - Basic Attack", category: "gameplay", imageUrl: "assets/images/galery/13.png" },
-                { id: 14, title: "Chained Move - Dreamcatcher", category: "gameplay", imageUrl: "assets/images/galery/14.png" },
-                { id: 15, title: "Region Entry", category: "environment", imageUrl: "assets/images/galery/15.png" },
-                { id: 16, title: "Dorothy Age 7 Concept", category: "character", imageUrl: "assets/images/galery/16.png" },
-                { id: 17, title: "The Seat - Rest Area", category: "environment", imageUrl: "assets/images/galery/17.png" },
-                { id: 18, title: "Witch's Umbrella Design", category: "concept", imageUrl: "assets/images/galery/18.png" },
-                { id: 19, title: "Blood Shoes Movement", category: "gameplay", imageUrl: "assets/images/galery/19.png" },
-                { id: 20, title: "Weapon Switching UI", category:"ui", imageUrl:"assets/images/galery/20.png" },
-                { id: 21, title: "Scarecrow's Scythe", category: "concept", imageUrl: "assets/images/galery/21.png" },
-                { id: 22, title: "Tin Man's Hammer", category: "concept", imageUrl: "assets/images/galery/22.png" },
-                { id: 23, title: "Lion's Claws", category: "concept", imageUrl: "assets/images/galery/23.png" },
-                { id: 24, title: "Hurricane Dice Face", category: "concept", imageUrl: "assets/images/galery/24.png" },
-                { id: 25, title: "Ashfire Dice Face", category: "concept", imageUrl: "assets/images/galery/25.png" },
-                { id: 26, title: "Frostveil Dice Face", category: "concept", imageUrl: "assets/images/galery/26.png" },
-                { id: 27, title: "Null Dice Face", category: "concept", imageUrl: "assets/images/galery/27.png" },
-                { id: 28, title: "Phantom Dice Face", category: "concept", imageUrl: "assets/images/galery/28.png" },
-                { id: 29, title: "Thunderveil Dice Face", category: "concept", imageUrl: "assets/images/galery/29.png" },
-                { id: 30, title: "Combat Flow Visual", category: "gameplay", imageUrl: "assets/images/galery/30.png" },
-                { id: 31, title: "Map Exploration", category: "gameplay", imageUrl: "assets/images/galery/31.png" },
-                { id: 32, title: "Enemy Designs - Set 1", category: "concept", imageUrl: "assets/images/galery/32.png" },
-                { id: 33, title: "Enemy Designs - Set 2", category: "concept", imageUrl: "assets/images/galery/33.png" },
-                { id: 34, title: "Boss Design - Concept", category: "concept", imageUrl: "assets/images/galery/34.png" },
-                { id: 35, title: "UI Layout - Combat", category: "ui", imageUrl: "assets/images/galery/35.png" },
-                { id: 36, title: "UI Layout - Inventory", category: "ui", imageUrl: "assets/images/galery/36.png" },
-                { id: 37, title: "Particle Effects - Combat", category: "gameplay", imageUrl: "assets/images/galery/37.png" },
-                { id: 38, title: "Lighting Studies", category: "concept", imageUrl:"assets/images/galery/38.png" },
-                { id: 39, title: "Color Palette", category: "concept", imageUrl: "assets/images/galery/39.png" },
-                { id: 40, title: "Character Expressions", category: "character", imageUrl: "assets/images/galery/40.png" },
-                { id: 41, title: "Environment Mood - Rain", category: "environment", imageUrl: "assets/images/galery/41.png" },
-                { id: 42, title: "Environment Mood - Storm", category: "environment", imageUrl: "assets/images/galery/42.png" },
-                { id: 43, title: "Environment Mood - Ruins", category: "environment", imageUrl: "assets/images/galery/43.png" },
-                { id: 44, title: "Promotional Art 1", category: "concept", imageUrl: "assets/images/galery/44.png" },
-                { id: 45, title: "Promotional Art 2", category: "concept", imageUrl: "assets/images/galery/45.png" },
-                { id: 46, title: "Development Progress", category: "concept", imageUrl:"assets/images/galery/46.png" },
-                { id: 47, title: "Title Screen Concept", category: "ui", imageUrl:"assets/images/galery/47.png" },
-                {id: 48, title: "Character Interaction UI", category: "ui", imageUrl:"assets/images/galery/48.png" },
-                { id: 49, title: "Environment - Swamp Area", category: "environment", imageUrl:"assets/images/galery/49.png" },
-                { id: 50, title: "Environment - Deserted Village", category: "environment", imageUrl:"assets/images/galery/50.png" },
-                {id: 51, title: "Character - Mysterious Stranger", category: "character", imageUrl:"assets/images/galery/51.png" },
-                { id: 52, title: "Character - Village Elder", category: "character", imageUrl:"assets/images/galery/52.png" },
-                { id: 53, title: "Gameplay - Stealth Mechanics", category: "gameplay", imageUrl:"assets/images/galery/53.png" },
-                { id: 54, title: "Gameplay - Puzzle Room", category: "gameplay", imageUrl:"assets/images/galery/54.png" },
-                { id: 55, title: "Concept - Dark Forest Path", category: "concept", imageUrl:"assets/images/galery/55.png" },
-                { id: 56, title: "Concept - Abandoned Castle", category: "concept", imageUrl:"assets/images/galery/56.png" },
-                { id: 57, title: "UI - Skill Tree", category: "ui", imageUrl:"assets/images/galery/57.png" }
-            ];
-
-        // Elementos DOM
-    const modal = document.getElementById('imageModal');
-    const modalImg = document.getElementById('modalImage');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalNumber = document.getElementById('modalNumber');
-    const closeBtn = document.querySelector('.modal-close');
-    
-    // Abrir modal
-    function openModal(index) {
-        // Encontra a imagem correspondente no array
-        const imageData = indexImagesData[index];
-        if (imageData) {
-            modalImg.src = imageData.imageUrl;
-            modalTitle.textContent = imageData.title;
-            modalNumber.textContent = `#${imageData.id} • ${imageData.category}`;
-            modal.style.display = 'flex';
-            document.body.style.overflow = 'hidden';
-        }
-    }
-    
-    // Event listeners para imagens expansíveis
-    document.querySelectorAll('.expandable-img').forEach(element => {
-        element.addEventListener('click', function(e) {
-            e.stopPropagation();
-            const index = parseInt(this.getAttribute('data-index'));
-            if (!isNaN(index)) {
-                openModal(index);
-            }
-        });
-    });
-    
-    // Fechar modal
-    closeBtn.addEventListener('click', function() {
-        modal.style.display = 'none';
-        document.body.style.overflow = 'auto';
-    });
-    
-    // Fechar ao clicar fora
-    modal.addEventListener('click', function(e) {
-        if (e.target === modal) {
-            modal.style.display = 'none';
-            document.body.style.overflow = 'auto';
-        }
-    });
-    
-    // Fechar com ESC
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && modal.style.display === 'flex') {
-            modal.style.display = 'none';
-            document.body.style.overflow = 'auto';
-        }
-    });
-
-    // Navegação ativa
-    document.addEventListener('DOMContentLoaded', function() {
-        console.log('Index page loaded');
-        
-        // Ativar link ativo na navegação
-        const currentPage = window.location.pathname.split('/').pop();
-        const navLinks = document.querySelectorAll('.nav-links a');
-        
-        navLinks.forEach(link => {
-            const href = link.getAttribute('href');
-            if (href.includes(currentPage) || (currentPage === 'index.html' && href.includes('index.html'))) {
-                link.classList.add('active');
-            } else {
-                link.classList.remove('active');
-            }
-        });
-
-        // Navegação suave para âncoras
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                const href = this.getAttribute('href');
-                if (href !== '#' && href.startsWith('#')) {
-                    e.preventDefault();
-                    const targetElement = document.querySelector(href);
-                    if (targetElement) {
-                        window.scrollTo({
-                            top: targetElement.offsetTop - 80,
-                            behavior: 'smooth'
-                        });
-                        
-                        // Atualizar navegação ativa
-                        navLinks.forEach(link => link.classList.remove('active'));
-                        const correspondingNavLink = document.querySelector(`.nav-links a[href="${href}"]`);
-                        if (correspondingNavLink) {
-                            correspondingNavLink.classList.add('active');
-                        }
-                    }
-                }
-            });
-        });
-    });
-</script>
+    <script src="assets/js/ashen-core.js"></script>
 </body>
 </html>

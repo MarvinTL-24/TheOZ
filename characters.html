@@ -3,1877 +3,1293 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Characters - The Ashen OZ</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Fontes -->
-    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700&display=swap" rel="stylesheet">
+    <title>Characters, Combat &amp; Bestiary — The Ashen OZ</title>
+    <meta name="description" content="Explore Dorothy Ashborne, Toto, the Chained Combat System, the Six Facets of the Ashen Dice, Assembly Kit relics, Bosses of Oz, and the complete Ashkin Bestiary from Gale's Notes.">
+    <link rel="icon" type="image/png" href="assets/images/galery/dorothy/icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/ashen-theme.css">
+
     <style>
-        /* ===== VARIÁVEIS E CONFIGURAÇÕES GLOBAIS ===== */
-        :root {
-            /* Sistema de cores do jogo */
-            --ashen-black: #0A0A0A;
-            --ashen-gray-dark: #1A1A1A;
-            --ashen-gray-light: #3A3A3A;
-            --ashen-crimson: #8B0000;
-            --ashen-amber: #DAA520;
-            --ashen-emerald: #006400;
-            --ashen-purple: #4B0082;
-            --ashen-storm: #1E3A5F;
-            
-            /* Sistema de fontes */
-            --font-title: 'Black Ops One', cursive;
-            --font-subtitle: 'Orbitron', sans-serif;
-            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 80px;
-        }
-
-        body {
-            font-family: var(--font-body);
-            background-color: var(--ashen-black);
-            color: white;
-            line-height: 1.6;
-            overflow-x: hidden;
-            position: relative;
-            margin: 0;
-            padding: 0;
-        }
-
-        /* ===== SISTEMA DE FONTES ===== */
-        .font-ashen-title {
-            font-family: var(--font-title);
-            font-weight: 400;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            line-height: 1.2;
-        }
-
-        .font-ashen-subtitle {
-            font-family: var(--font-subtitle);
-            font-weight: 500;
-            letter-spacing: 1px;
-        }
-
-        .font-ashen-body {
-            font-family: var(--font-body);
-            font-weight: 400;
-            line-height: 1.7;
-            letter-spacing: 0.2px;
-        }
-
-        .logo-style {
-            font-family: var(--font-title);
-            font-size: clamp(2.5rem, 8vw, 4rem);
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            color: #ffffff;
-            text-shadow: 
-                0 0 10px rgba(218, 165, 32, 0.7),
-                0 0 20px rgba(139, 0, 0, 0.5),
-                0 0 30px rgba(139, 0, 0, 0.3);
-            line-height: 1;
-        }
-
-        /* ===== NAVEGAÇÃO ===== */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            background: rgba(26, 26, 26, 0.95);
-            backdrop-filter: blur(12px) saturate(180%);
-            -webkit-backdrop-filter: blur(12px) saturate(180%);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            z-index: 1000;
-            padding: 1rem 2rem;
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
+        /* ===== CHARACTERS PAGE LAYOUTS ===== */
+        .subnav-anchor-bar {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 1.5rem;
-            flex-wrap: wrap;
             justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin-top: 1.75rem;
         }
 
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            font-family: var(--font-subtitle);
-            font-weight: 600;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            font-size: 0.8rem;
-            transition: all 0.3s ease;
-            padding: 0.5rem 0;
-            position: relative;
-        }
-
-        .nav-links a:hover {
-            color: var(--ashen-amber);
-        }
-
-        .nav-links a.active {
-            color: var(--ashen-amber);
-        }
-
-        .nav-links a.active::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background: var(--ashen-amber);
-            border-radius: 2px;
-        }
-
-        /* ===== SEÇÕES ===== */
-        section {
-            min-height: 100vh;
-            padding: 6rem 1rem 2rem;
-            position: relative;
-            display: flex;
-            align-items: center;
-            overflow: hidden;
-        }
-
-        .section-container {
-            max-width: 900px;
-            margin: 0 auto;
-            width: 100%;
-            position: relative;
-            z-index: 1;
-        }
-
-        .section-title {
-            font-family: var(--font-title);
-            font-size: 3rem;
-            text-align: center;
-            margin-bottom: 3rem;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-        }
-
-        .bg-dark {
-            background: rgba(26, 26, 26, 0.9);
-            backdrop-filter: blur(10px);
-        }
-        
-        .border-gradient {
-            border: 2px solid transparent;
-            background: 
-                linear-gradient(var(--ashen-black), var(--ashen-black)) padding-box,
-                linear-gradient(135deg, var(--ashen-crimson), var(--ashen-amber)) border-box;
-            border-radius: 12px;
-            padding: 2rem;
-        }
-
-        /* ===== CHARACTER PAGE STYLES ===== */
-        .character-hero {
-            text-align: center;
-            padding: 4rem 1rem;
-            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9));
-            border-bottom: 3px solid var(--ashen-purple);
-        }
-
-        .character-name {
-            font-family: var(--font-title);
-            font-size: 3.5rem;
-            color: var(--ashen-amber);
-            margin-bottom: 1rem;
-            text-shadow: 0 0 15px rgba(218, 165, 32, 0.5);
-        }
-
-        .character-subtitle {
-            font-family: var(--font-subtitle);
-            font-size: 1.2rem;
-            color: var(--ashen-gray-light);
-            font-style: italic;
-            margin-bottom: 2rem;
-        }
-
-        .character-images-grid {
+        .dossier-split {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin: 3rem 0;
+            grid-template-columns: 1.08fr 0.92fr;
+            gap: 2.25rem;
+            align-items: start;
         }
 
-        .character-image-card {
-            position: relative;
-            border-radius: 12px;
+        .char-sheet-frame {
+            border-radius: var(--radius-md);
             overflow: hidden;
-            border: 2px solid var(--ashen-gray-light);
-            transition: all 0.3s ease;
-            height: 250px;
+            border: 1.5px solid var(--gold);
+            box-shadow: var(--shadow-deep);
+            cursor: pointer;
+            position: relative;
+            background: #0c0e0d;
         }
 
-        .character-image-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--ashen-amber);
-            box-shadow: 0 10px 30px rgba(139, 0, 0, 0.3);
-        }
-
-        .character-image-card img {
+        .char-sheet-frame img {
             width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
+            height: auto;
+            transition: transform 0.55s ease;
         }
 
-        .character-image-card:hover img {
-            transform: scale(1.05);
+        .char-sheet-frame:hover img {
+            transform: scale(1.03);
         }
 
-        .image-caption {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: rgba(0, 0, 0, 0.8);
-            padding: 1rem;
-            font-family: var(--font-subtitle);
-            font-size: 0.9rem;
-            color: var(--ashen-amber);
-        }
-
-        /* Character Info Table */
-        .character-info-table {
+        .profile-list {
             width: 100%;
             border-collapse: collapse;
-            margin: 2rem 0;
-            background: rgba(30, 30, 30, 0.8);
-            border-radius: 8px;
-            overflow: hidden;
+            margin-top: 0.75rem;
         }
 
-        .character-info-table td {
-            padding: 1rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            vertical-align: top;
+        .profile-list tr {
+            border-bottom: 1px solid var(--border-subtle);
         }
 
-        .character-info-table td:first-child {
-            width: 30%;
-            color: var(--ashen-amber);
-            font-weight: 600;
-            font-family: var(--font-subtitle);
-        }
-
-        .character-info-table tr:last-child td {
+        .profile-list tr:last-child {
             border-bottom: none;
         }
 
-         /* ===== BESTIARY SECTION ===== */
-        #bestiary {
-            background: linear-gradient(180deg, rgba(15, 15, 15, 0.95) 0%, rgba(20, 10, 10, 0.98) 100%);
-            display: block;
-            min-height: auto;
-            padding: 4rem 1rem;
-            position: relative;
-        }
-
-        #bestiary::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: 
-                radial-gradient(circle at 20% 30%, rgba(139, 0, 0, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 80% 70%, rgba(30, 58, 95, 0.1) 0%, transparent 50%);
-            z-index: 0;
-        }
-
-        .storm-glow {
-            text-shadow: 
-                0 0 10px rgba(30, 58, 95, 0.7),
-                0 0 20px rgba(30, 58, 95, 0.5),
-                0 0 30px rgba(30, 58, 95, 0.3);
-            color: #e2e8f0;
-        }
-
-        .bestiary-intro {
-            text-align: center;
-            max-width: 800px;
-            margin: 0 auto 4rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .bestiary-quote {
-            font-family: var(--font-subtitle);
-            font-style: italic;
-            font-size: 1.2rem;
-            color: var(--ashen-amber);
-            padding: 1.5rem;
-            border-left: 3px solid var(--ashen-crimson);
-            background: rgba(26, 26, 26, 0.5);
-            border-radius: 8px;
-            margin: 2rem auto;
-            max-width: 700px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .bestiary-quote::before {
-            content: '❝';
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            font-size: 2rem;
-            color: rgba(139, 0, 0, 0.3);
-        }
-
-        .bestiary-quote::after {
-            content: '❞';
-            position: absolute;
-            bottom: 10px;
-            right: 10px;
-            font-size: 2rem;
-            color: rgba(139, 0, 0, 0.3);
-        }
-
-        /* Monster Table */
-        .monster-table-container {
-            background: rgba(20, 20, 20, 0.85);
-            border-radius: 16px;
-            padding: 2rem;
-            margin: 3rem auto;
-            max-width: 1000px;
-            border: 2px solid var(--ashen-gray-light);
-            position: relative;
-            overflow: hidden;
-            z-index: 1;
-        }
-
-        .monster-table-container::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--ashen-crimson), var(--ashen-amber));
-        }
-
-        .monster-table {
-            width: 100%;
-            border-collapse: separate;
-            border-spacing: 0;
-            margin-top: 1.5rem;
-            background: rgba(15, 15, 15, 0.8);
-            border-radius: 12px;
-            overflow: hidden;
-        }
-
-        .monster-table th {
-            background: linear-gradient(135deg, var(--ashen-crimson), var(--ashen-storm));
-            color: white;
-            padding: 1.2rem 1rem;
+        .profile-list th {
             text-align: left;
-            font-family: var(--font-subtitle);
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-size: 0.9rem;
-            border-bottom: 3px solid var(--ashen-amber);
-        }
-
-        .monster-table th:first-child {
-            border-top-left-radius: 12px;
-        }
-
-        .monster-table th:last-child {
-            border-top-right-radius: 12px;
-        }
-
-        .monster-table td {
-            padding: 1.2rem 1rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-family: var(--font-heading);
+            font-size: 0.78rem;
+            letter-spacing: 0.14em;
+            color: var(--emerald);
+            padding: 0.75rem 1rem 0.75rem 0;
+            width: 32%;
             vertical-align: top;
-            transition: all 0.3s ease;
         }
 
-        .monster-table tr:hover td {
-            background: rgba(139, 0, 0, 0.1);
+        .profile-list td {
+            padding: 0.75rem 0;
+            color: var(--parchment-soft);
+            font-size: 1.02rem;
         }
 
-        .monster-table tr:last-child td {
-            border-bottom: none;
-        }
-
-        .monster-table td:first-child {
-            font-size: 1.5rem;
-            text-align: center;
-            width: 60px;
-        }
-
-        .monster-type {
-            color: var(--ashen-amber);
-            font-family: var(--font-subtitle);
-            font-weight: 600;
-            font-size: 1.1rem;
-        }
-
-        .monster-role {
-            color: #60a5fa;
-            font-weight: 500;
-        }
-
-        .monster-behavior {
-            color: #d1d5db;
-            line-height: 1.6;
-        }
-
-        /* Ashkin Codex */
-        .ashkin-codex {
-            background: rgba(20, 20, 20, 0.9);
-            border-radius: 16px;
-            padding: 3rem;
-            margin: 4rem auto;
-            max-width: 1000px;
-            border: 2px solid transparent;
-            background-clip: padding-box;
-            position: relative;
-            overflow: hidden;
-            z-index: 1;
-        }
-
-        .ashkin-codex::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(135deg, rgba(139, 0, 0, 0.1), rgba(30, 58, 95, 0.1));
-            z-index: -1;
-            border-radius: inherit;
-        }
-
-        .ashkin-codex::after {
-            content: '';
-            position: absolute;
-            top: -2px;
-            left: -2px;
-            right: -2px;
-            bottom: -2px;
-            background: linear-gradient(135deg, var(--ashen-crimson), var(--ashen-storm));
-            z-index: -2;
-            border-radius: 18px;
-        }
-
-        .codex-title {
-            font-family: var(--font-title);
-            font-size: 2rem;
-            color: var(--ashen-amber);
-            text-align: center;
-            margin-bottom: 2rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            position: relative;
-        }
-
-        .codex-title::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100px;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, var(--ashen-amber), transparent);
-        }
-
-        /* Monster Gallery */
-        .monster-gallery {
+        .sheets-pair {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .monster-card {
-            background: rgba(26, 26, 26, 0.8);
-            border-radius: 12px;
-            overflow: hidden;
-            border: 2px solid var(--ashen-gray-light);
-            transition: all 0.3s ease;
-            position: relative;
-            cursor: pointer;
-        }
-
-        .monster-card:hover {
-            transform: translateY(-8px);
-            border-color: var(--ashen-amber);
-            box-shadow: 
-                0 15px 30px rgba(139, 0, 0, 0.3),
-                0 0 20px rgba(139, 0, 0, 0.2);
-        }
-
-        .monster-image-container {
-            position: relative;
-            width: 100%;
-            height: 200px;
-            overflow: hidden;
-            background: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(26,26,26,0.9) 100%);
-        }
-
-        .monster-image-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            transition: transform 0.5s ease;
-            padding: 1rem;
-        }
-
-        .monster-card:hover .monster-image-container img {
-            transform: scale(1.05);
-        }
-
-        .monster-number {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            background: rgba(0, 0, 0, 0.8);
-            color: var(--ashen-amber);
-            font-family: var(--font-subtitle);
-            font-weight: bold;
-            font-size: 0.9rem;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 2px solid var(--ashen-amber);
-            z-index: 2;
-        }
-
-        .monster-info {
-            padding: 1.5rem;
-        }
-
-        .monster-name {
-            font-family: var(--font-subtitle);
-            color: var(--ashen-amber);
-            font-size: 1.2rem;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-        }
-
-        .monster-category {
-            color: #9ca3af;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 0.75rem;
-        }
-
-        .monster-description {
-            color: #d1d5db;
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-
-        .monster-stats {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 1rem;
-            padding-top: 1rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .stat {
-            text-align: center;
-        }
-
-        .stat-value {
-            color: var(--ashen-amber);
-            font-family: var(--font-subtitle);
-            font-weight: 600;
-            font-size: 1.1rem;
-        }
-
-        .stat-label {
-            color: #9ca3af;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            margin-top: 2px;
-        }
-
-        /* Gallery Section */
-        .gallery-section {
-            margin-top: 4rem;
-        }
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.65rem;
             margin-top: 2rem;
         }
 
-        .gallery-item {
-            position: relative;
-            border-radius: 8px;
-            overflow: hidden;
-            cursor: pointer;
-            border: 2px solid transparent;
-            transition: all 0.3s ease;
-            background: rgba(20, 20, 20, 0.9);
+        .combat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
         }
 
-        .gallery-item:hover {
-            border-color: var(--ashen-amber);
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        .combat-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.65rem;
         }
 
-        .gallery-item img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-            transition: transform 0.5s ease;
+        .philosophy-banner {
+            background: linear-gradient(135deg, rgba(16, 30, 25, 0.9), rgba(28, 10, 12, 0.88));
+            border: 1px solid var(--border-ornate);
+            border-radius: var(--radius-md);
+            padding: 1.85rem 2rem;
+            text-align: center;
+            margin-bottom: 2.5rem;
         }
 
-        .gallery-item:hover img {
-            transform: scale(1.05);
-        }
-
-        .gallery-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
-            padding: 1rem;
-            transform: translateY(100%);
-            transition: transform 0.3s ease;
-        }
-
-        .gallery-item:hover .gallery-overlay {
-            transform: translateY(0);
-        }
-
-        .gallery-number {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            background: rgba(0,0,0,0.8);
-            color: var(--ashen-amber);
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: var(--font-subtitle);
-            font-weight: bold;
-            font-size: 0.9rem;
-        }
-
-        /* Combat System Styles */
-        .combat-philosophy {
+        .philosophy-banner blockquote {
+            font-family: var(--font-quote);
             font-style: italic;
-            text-align: center;
-            font-size: 1.2rem;
-            color: var(--ashen-amber);
-            margin: 3rem 0;
-            padding: 2rem;
-            border-left: 4px solid var(--ashen-crimson);
-            background: rgba(139, 0, 0, 0.1);
+            font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+            color: var(--parchment);
+            margin: 0;
         }
 
-        .system-section {
-            margin: 4rem 0;
-            padding: 2rem;
-            background: rgba(20, 20, 20, 0.9);
-            border-radius: 12px;
-            border-left: 4px solid var(--ashen-crimson);
-        }
-
-        .system-title {
-            font-family: var(--font-subtitle);
-            font-size: 1.8rem;
-            color: var(--ashen-amber);
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .system-title .icon {
-            color: var(--ashen-crimson);
-            font-size: 1.5rem;
-        }
-
-        .system-grid {
+        .facet-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-            margin-top: 2rem;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.1rem;
+            margin-top: 1.75rem;
         }
 
-        .system-card {
-            background: rgba(30, 30, 30, 0.8);
-            border-radius: 8px;
-            padding: 1.5rem;
-            border: 1px solid var(--ashen-gray-light);
-            transition: all 0.3s ease;
+        .facet-card {
+            background: rgba(8, 13, 12, 0.9);
+            border: 1px solid var(--border-subtle);
+            border-top: 2px solid var(--emerald);
+            border-radius: var(--radius-sm);
+            padding: 1.15rem 1.25rem;
         }
 
-        .system-card:hover {
-            border-color: var(--ashen-amber);
-            transform: translateY(-3px);
+        .facet-num {
+            font-family: var(--font-heading);
+            font-size: 0.7rem;
+            letter-spacing: 0.16em;
+            color: var(--gold);
         }
 
-        .system-card-title {
-            font-family: var(--font-subtitle);
-            color: var(--ashen-amber);
-            margin-bottom: 0.5rem;
-            font-size: 1.1rem;
+        .facet-card h4 {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            color: var(--parchment);
+            margin: 0.25rem 0 0.4rem;
         }
 
-        /* Dice System */
-        .dice-section {
-            background: linear-gradient(135deg, rgba(75, 0, 130, 0.1), rgba(30, 58, 95, 0.1));
-            border: 2px solid var(--ashen-purple);
+        .facet-card p {
+            margin: 0;
+            font-size: 0.94rem;
+            color: var(--ash-text);
         }
 
-        .dice-faces-grid {
+        /* Boss Showcase Cards */
+        .boss-feature {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-            margin-top: 2rem;
-        }
-
-        .dice-face-card {
-            background: rgba(40, 40, 40, 0.9);
-            border-radius: 8px;
-            padding: 1.5rem;
-            text-align: center;
-            border: 2px solid transparent;
-            transition: all 0.3s ease;
-        }
-
-        .dice-face-card:hover {
-            border-color: var(--ashen-purple);
-            transform: translateY(-5px);
-        }
-
-        .dice-face-icon {
-            font-size: 2rem;
-            color: var(--ashen-purple);
-            margin-bottom: 1rem;
-        }
-
-        /* Room System */
-        .room-type-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: 0.88fr 1.12fr;
             gap: 2rem;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .boss-feature.reverse .boss-art-col {
+            order: 2;
+        }
+
+        .boss-mini-strip {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.85rem;
+            margin-top: 1.25rem;
+        }
+
+        /* Bestiary Grid (7 Official Gale's Notes Entries) */
+        .bestiary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.75rem;
             margin-top: 2rem;
         }
 
-        .room-type-card {
-            background: rgba(30, 30, 30, 0.9);
-            border-radius: 10px;
+        .bestiary-card {
+            background: linear-gradient(180deg, rgba(13, 20, 18, 0.93), rgba(7, 10, 9, 0.97));
+            border: 1px solid var(--border-ornate);
+            border-radius: var(--radius-md);
             overflow: hidden;
-            border: 2px solid var(--ashen-gray-light);
-            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            transition: transform var(--transition), border-color var(--transition);
         }
 
-        .room-type-card:hover {
-            border-color: var(--ashen-amber);
-            transform: translateY(-5px);
+        .bestiary-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--emerald);
         }
 
-        .room-type-image {
-            height: 180px;
-            overflow: hidden;
-        }
-
-        .room-type-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .room-type-content {
-            padding: 1.5rem;
-        }
-
-        .room-type-title {
-            font-family: var(--font-subtitle);
-            color: var(--ashen-amber);
-            font-size: 1.2rem;
-            margin-bottom: 0.5rem;
-        }
-
-        /* Modal */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 2000;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.98);
-            justify-content: center;
-            align-items: center;
-            padding: 2rem;
-        }
-
-        .modal-content {
+        .bestiary-card-art {
             position: relative;
-            max-width: 90%;
-            max-height: 90%;
-            background: var(--ashen-black);
-            border-radius: 16px;
-            overflow: hidden;
-            border: 3px solid var(--ashen-amber);
-            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9);
-        }
-
-        .modal-content img {
-            width: 100%;
-            max-height: 80vh;
-            object-fit: contain;
-            display: block;
-            padding: 2rem;
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            color: white;
-            font-size: 2.5rem;
-            font-weight: bold;
             cursor: pointer;
-            z-index: 2001;
-            background: rgba(0, 0, 0, 0.7);
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
+            background: #0c0e0d;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .bestiary-card-art img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.55s ease;
+        }
+
+        .bestiary-card:hover .bestiary-card-art img {
+            transform: scale(1.03);
+        }
+
+        .bestiary-card-body {
+            padding: 1.45rem 1.55rem 1.6rem;
+            flex: 1;
             display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
+            flex-direction: column;
         }
 
-        .modal-close:hover {
-            background: rgba(139, 0, 0, 0.9);
-            transform: scale(1.1);
-        }
-
-        /* ===== UTILITÁRIOS ===== */
-        .text-center { text-align: center; }
-        .mb-2 { margin-bottom: 0.5rem; }
-        .mb-3 { margin-bottom: 0.75rem; }
-        .mb-4 { margin-bottom: 1rem; }
-        .mb-6 { margin-bottom: 1.5rem; }
-        .mt-2 { margin-top: 0.5rem; }
-        .mt-3 { margin-top: 0.75rem; }
-        .mt-4 { margin-top: 1rem; }
-        .mt-6 { margin-top: 1.5rem; }
-        .mt-8 { margin-top: 2rem; }
-        
-        .text-amber { color: var(--ashen-amber); }
-        .text-crimson { color: var(--ashen-crimson); }
-        .text-purple { color: var(--ashen-purple); }
-        .text-gray-300 { color: #d1d5db; }
-        .text-gray-400 { color: #9ca3af; }
-
-        .purple-glow {
-            text-shadow: 
-                0 0 10px rgba(75, 0, 130, 0.7),
-                0 0 20px rgba(75, 0, 130, 0.5);
-        }
-
-        /* ===== FOOTER ===== */
-        footer {
-            background: rgba(0, 0, 0, 0.8);
-            border-top: 1px solid #374151;
-            padding: 3rem 0 2rem;
-            text-align: center;
-            margin-top: 4rem;
-        }
-
-        .footer-links {
+        .bestiary-card-head {
             display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin: 1.5rem 0;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.75rem;
             flex-wrap: wrap;
+            margin-bottom: 0.4rem;
         }
 
-        .footer-links a {
-            color: var(--ashen-amber);
-            text-decoration: none;
-            font-family: var(--font-subtitle);
-            font-weight: 500;
-            transition: color 0.3s ease;
+        .bestiary-card-head h3 {
+            font-family: var(--font-display);
+            font-size: 1.32rem;
+            margin: 0;
+            color: var(--parchment);
         }
 
-        .footer-links a:hover {
-            color: white;
+        .bestiary-quote-line {
+            font-family: var(--font-quote);
+            font-style: italic;
+            font-size: 1.18rem;
+            color: var(--emerald);
+            margin: 0 0 0.75rem;
         }
 
-        /* ===== RESPONSIVIDADE ===== */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            
-            .section-title {
-                font-size: 2rem;
-            }
-            
-            .character-name {
-                font-size: 2.5rem;
-            }
-            
-            section {
-                padding: 5rem 1rem 2rem;
-            }
-            
-            .character-images-grid {
+        .bestiary-card-body p.lore-text {
+            color: var(--ash-text);
+            font-size: 0.98rem;
+            margin: 0;
+        }
+
+        /* Archetype Table */
+        .archetype-table-wrap {
+            overflow-x: auto;
+            margin-top: 2.5rem;
+        }
+
+        .archetype-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 640px;
+        }
+
+        .archetype-table th {
+            font-family: var(--font-heading);
+            font-size: 0.76rem;
+            letter-spacing: 0.14em;
+            text-align: left;
+            color: var(--emerald);
+            padding: 0.95rem 1rem;
+            border-bottom: 1.5px solid var(--border-ornate);
+            background: rgba(12, 22, 19, 0.7);
+        }
+
+        .archetype-table td {
+            padding: 0.9rem 1rem;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--ash-text);
+            font-size: 0.98rem;
+            vertical-align: top;
+        }
+
+        .archetype-table tr:hover td {
+            background: rgba(38, 212, 149, 0.04);
+        }
+
+        @media (max-width: 1024px) {
+            .dossier-split,
+            .boss-feature,
+            .sheets-pair,
+            .combat-grid,
+            .combat-grid-2,
+            .facet-grid,
+            .bestiary-grid {
                 grid-template-columns: 1fr;
             }
-            
-            .system-grid,
-            .dice-faces-grid,
-            .room-type-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .character-info-table td {
-                display: block;
-                width: 100%;
-                padding: 0.75rem 0;
-            }
-            
-            .character-info-table td:first-child {
-                width: 100%;
-                padding-bottom: 0.25rem;
-                color: var(--ashen-amber);
-                font-weight: 600;
-            }
-            
-            .modal-content {
-                max-width: 95%;
-            }
-            
-            .modal-content img {
-                padding: 1rem;
+            .boss-feature.reverse .boss-art-col {
+                order: 0;
             }
         }
-
-        @media (max-width: 480px) {
-            .section-title {
-                font-size: 1.75rem;
-            }
-            
-            .character-name {
-                font-size: 2rem;
-            }
-            
-            .system-title {
-                font-size: 1.5rem;
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0.5rem;
-            }
-            
-            .footer-links {
-                flex-direction: column;
-                gap: 1rem;
-            }
-        }
-        
     </style>
 </head>
 <body>
-    <!-- Navegação -->
-    <nav>
-        <div class="nav-container">
-            <div class="logo-style" style="font-size: 1.8rem;">
-                <a href="index.html" style="color: inherit; text-decoration: none;">The Ashen OZ</a>
-            </div>
+    <canvas id="ash-canvas" aria-hidden="true"></canvas>
+
+    <!-- Official Announcement Ribbon -->
+    <div class="dispatch-ribbon">
+        <span class="ribbon-badge"><i class="fas fa-book-skull"></i> † Gale’s Notes †</span>
+        <span>
+            Complete Character Dossier, Chained Combat Systems, Ashen Dice Facets, Bosses &amp; Ashkin Bestiary &bull;
+            <a href="https://store.steampowered.com/app/4375420/" target="_blank" rel="noopener">Wishlist on Steam</a>
+        </span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-brand">
+                <img src="assets/images/galery/dorothy/icon.png" alt="Dorothy Ashborne" class="nav-brand-icon">
+                <div class="nav-brand-text">
+                    <span class="nav-brand-title">The Ashen OZ</span>
+                    <span class="nav-brand-sub">Ashbone Games</span>
+                </div>
+            </a>
+
             <div class="nav-links">
                 <a href="index.html">Home</a>
-                <a href="characters.html" class="active">Characters</a>
-                <a href="galery.html" >Gallery</a>
-                <a href="team-contact.html">Team & Contact</a>
+                <a href="characters.html" class="active">Characters &amp; Combat</a>
+                <a href="#combat">Combat</a>
+                <a href="#dice">Ashen Dice</a>
+                <a href="#bosses">Bosses</a>
+                <a href="#bestiary">Bestiary</a>
+                <a href="galery.html">Gallery</a>
+                <a href="team-contact.html">Team &amp; Contact</a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="https://store.steampowered.com/app/4375420/" target="_blank" rel="noopener" class="btn btn-primary btn-sm btn-steam-nav">
+                    <i class="fab fa-steam"></i> Wishlist
+                </a>
+                <button id="navToggle" class="nav-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false">
+                    <i class="fas fa-bars"></i>
+                </button>
             </div>
         </div>
     </nav>
-    
-    <!-- Conteúdo Principal -->
+
+    <div id="mobileDrawer" class="mobile-drawer">
+        <a href="index.html">Home</a>
+        <a href="characters.html" class="active">Dorothy &amp; Toto</a>
+        <a href="#combat">Combat System</a>
+        <a href="#dice">Ashen Dice &amp; Assembly Kit</a>
+        <a href="#bosses">Bosses of Oz</a>
+        <a href="#bestiary">Ashkin Bestiary</a>
+        <a href="galery.html">Gallery</a>
+        <a href="team-contact.html">Team &amp; Contact</a>
+    </div>
+
     <main>
-        <!-- Hero Section -->
-        <section class="character-hero">
-            <div class="section-container">
-                <h1 class="character-name">Dorothy Ashborne</h1>
-                <p class="character-subtitle">
-                    "The winds of the world split apart.<br>
-                    And a fourteen-year-old girl was cast onto a path from which there was no return."
-                </p>
-                
-                <!-- Character Images -->
-                <div class="character-images-grid">
-                    <div class="character-image-card">
-                        <img src="assets/images/galery/31.png" alt="Dorothy - The Real World" class="expandable-char" data-index="0">
-                        <div class="image-caption">Dorothy — The Real World</div>
-                    </div>
-                    <div class="character-image-card">
-                        <img src="assets/images/galery/4.png" alt="Dorothy - The World of Oz" class="expandable-char" data-index="1">
-                        <div class="image-caption">Dorothy — The World of Oz</div>
-                    </div>
-                    <div class="character-image-card">
-                        <img src="assets/images/galery/49.png" alt="Dorothy Character Art" class="expandable-char" data-index="2">
-                        <div class="image-caption">Character Art</div>
-                    </div>
-                </div>
-                
-                <!-- Character Info Table -->
-                <table class="character-info-table">
-                    <tr>
-                        <td>Name</td>
-                        <td><strong>Dorothy Ashborne</strong></td>
-                    </tr>
-                    <tr>
-                        <td>Age</td>
-                        <td>12 years old <em>(physically regresses to 7 within the world of Oz)</em></td>
-                    </tr>
-                    <tr>
-                        <td>Origin</td>
-                        <td>Early 1910s, a small orphanage in Kansas, USA</td>
-                    </tr>
-                    <tr>
-                        <td>Personality</td>
-                        <td>Introverted and deeply lonely; prone to intense emotional outbursts when her feelings erupt</td>
-                    </tr>
-                    <tr>
-                        <td>Symbolic Objects</td>
-                        <td>The Die, the Witch's Umbrella, a Red Ribbon, Bloodstained Shoes, a Toto Doll</td>
-                    </tr>
-                    <tr>
-                        <td>Core Themes</td>
-                        <td>Fate / Repetition / Choice / Fragments of Memory / Guilt</td>
-                    </tr>
-                </table>
-                
-                <!-- Character Image -->
-                <div class="character-image-card mt-6" style="max-width: 800px; margin: 0 auto; height: 400px;">
-                    <img src="assets/images/galery/34.png" alt="Dorothy Character Design" class="expandable-char" data-index="3">
-                    <div class="image-caption">Dorothy Ashborne - Character Design</div>
-                </div>
-            </div>
-        </section>
+        <!-- ==================== DOROTHY ASHBORNE & TOTO ==================== -->
+        <section id="dorothy" class="themed-section" style="border-top: none;">
+            <div class="section-bg bg-strong" style="background-image: url('assets/images/galery/spoilers%20extras/5.png');"></div>
+            <div class="section-vignette"></div>
 
-        <!-- Combat System Section -->
-        <section class="bg-dark">
-            <div class="section-container">
-                <h2 class="section-title purple-glow">Combat System</h2>
-                
-                <div class="combat-philosophy">
-                    "Hesitate for a beat, and you are swallowed.<br>
-                    Rush a beat ahead, and you tear through."
-                </div>
-                
-                <p class="text-gray-300 text-center mb-6">
-                    A combat system built around <strong>tempo, rhythm, player input</strong>,
-                    and the core concept of the <strong>Chain System</strong>.
-                </p>
-
-                <!-- A) Base Weapon -->
-                <div class="system-section">
-                    <h3 class="system-title">
-                        <span class="icon"><i class="fas fa-umbrella"></i></span>
-                        A) Base Weapon
-                    </h3>
-                    <p class="text-gray-300 mb-4">
-                        <strong>Weapon:</strong> <strong>Witch's Umbrella</strong><br>
-                        — A <strong>three-hit basic combo</strong> that forms the <strong>foundation of all combat gameplay</strong>.
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">Playable Protagonist &amp; Companions</span>
+                    <h1 class="section-title">Dorothy Ashborne</h1>
+                    <p class="section-subtitle">
+                        “The seams of the world split apart. And the girl was cast onto a path with no return—into the land of despair, the ruins called Oz.”
                     </p>
-                    <div class="system-grid">
-                        <div class="system-card">
-                            <img src="assets/images/galery/5.png" alt="Witch's Umbrella" class="expandable-char" data-index="4" style="width: 100%; height: 150px; object-fit: cover; border-radius: 4px;">
-                            <div class="system-card-title">Basic Combo</div>
-                        </div>
-                        <div class="system-card">
-                            <img src="assets/images/galery/7.png" alt="Combat Mechanics" class="expandable-char" data-index="5" style="width: 100%; height: 150px; object-fit: cover; border-radius: 4px;">
-                            <div class="system-card-title">Combat Flow</div>
-                        </div>
+                    <div class="subnav-anchor-bar">
+                        <a href="#dorothy" class="btn btn-ghost btn-sm">Dorothy &amp; Toto</a>
+                        <a href="#combat" class="btn btn-ghost btn-sm">Combat System</a>
+                        <a href="#dice" class="btn btn-ghost btn-sm">Ashen Dice &amp; Kit</a>
+                        <a href="#bosses" class="btn btn-ghost btn-sm">Bosses</a>
+                        <a href="#bestiary" class="btn btn-ghost btn-sm">Ashkin Bestiary</a>
                     </div>
                 </div>
 
-                <!-- B) Movement Equipment -->
-                <div class="system-section">
-                    <h3 class="system-title">
-                        <span class="icon"><i class="fas fa-shoe-prints"></i></span>
-                        B) Movement Equipment
-                    </h3>
-                    <p class="text-gray-300 mb-4">
-                        <strong>Blood Shoes</strong> — Ability upgrades including double jump, wall cling, and mid-air dash.
-                    </p>
-                    <div class="character-image-card" style="max-width: 600px; margin: 0 auto;">
-                        <img src="assets/images/galery/50.png" alt="Blood Shoes" class="expandable-char" data-index="6">
-                        <div class="image-caption">Blood Shoes - Movement Equipment</div>
-                    </div>
-                </div>
-
-                <!-- C) Weapon Switching -->
-                <div class="system-section">
-                    <h3 class="system-title">
-                        <span class="icon"><i class="fas fa-exchange-alt"></i></span>
-                        C) Weapon Switching
-                    </h3>
-                    <p class="text-gray-300 mb-4">
-                        Weapons can be switched through <strong>level progression or resource expenditure</strong>.
-                        Each weapon fundamentally <strong>alters the player's combat style</strong>.
-                    </p>
-                    <p class="text-gray-400 mb-6">
-                        <em>(After forming Soul Pacts, the player may switch to:
-                        the Scarecrow's Scythe, the Tin Man's Hammer, or the Lion's Claws.)</em>
-                    </p>
-                    <div class="character-image-card" style="max-width: 600px; margin: 0 auto;">
-                        <img src="assets/images/galery/23.png" alt="Weapon Switching" class="expandable-char" data-index="7">
-                        <div class="image-caption">Weapon Switching System</div>
-                    </div>
-                </div>
-
-                <!-- D) Core System: "Chained System" -->
-                <div class="system-section">
-                    <h3 class="system-title">
-                        <span class="icon"><i class="fas fa-link"></i></span>
-                        D) Core System: "Chained System"
-                    </h3>
-                    
-                    <div class="character-image-card mt-4 mb-6" style="max-width: 600px; margin: 0 auto;">
-                        <img src="assets/images/galery/51.png" alt="Chained System" class="expandable-char" data-index="8">
-                        <div class="image-caption">Chained System - Core Mechanic</div>
+                <!-- Dorothy Official Sheet + Structured Dossier -->
+                <div class="dossier-split reveal">
+                    <div class="char-sheet-frame"
+                         data-lightbox="assets/images/galery/dorothy/sobre.jfif"
+                         data-lightbox-group="dorothy"
+                         data-title="Dorothy Ashborne — Official Playable Character Sheet"
+                         data-desc="1917 Kansas orphanage survivor cast into Oz by the Ashen Die. Wields the Witch's Umbrella and Blood Shoes.">
+                        <img src="assets/images/galery/dorothy/sobre.jfif" alt="Dorothy Ashborne Official Character Sheet">
+                        <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> View Official Sheet</span></div>
                     </div>
 
-                    <!-- a. Overview -->
-                    <h4 class="text-amber mb-3" style="font-family: var(--font-subtitle);">a. Overview</h4>
-                    <p class="text-gray-300 mb-4">
-                        The <strong>Chained System</strong> is the <strong>core action mechanic</strong> that runs through both <strong>combat and exploration</strong> in The Ashen OZ.
-                    </p>
-                    <p class="text-gray-300 mb-4">
-                        Using <strong>"Chains,"</strong> Dorothy can impale enemies to initiate combat,
-                        or embed chains into <strong>Dreamcatchers (＝Anchors)</strong> to propel herself through space.
-                    </p>
-                    <p class="text-gray-300 mb-6">
-                        By literally stitching together fragments of a broken world,
-                        the system organically fuses <strong>combat and traversal into a single flow</strong>.
-                    </p>
+                    <div class="grimoire-panel">
+                        <span class="room-tag">Playable Character Dossier</span>
+                        <h2 class="font-display" style="font-size: 1.65rem; margin: 1rem 0 0.5rem;">From Despair to Oz</h2>
+                        <table class="profile-list">
+                            <tr>
+                                <th>Full Name</th>
+                                <td><strong>Dorothy Ashborne</strong></td>
+                            </tr>
+                            <tr>
+                                <th>Age</th>
+                                <td>14 (estimated) &rarr; <em>mentally &amp; physically regressed to around 7 inside Oz</em></td>
+                            </tr>
+                            <tr>
+                                <th>Origin</th>
+                                <td>1917, living in a bleak orphanage in Kansas, USA</td>
+                            </tr>
+                            <tr>
+                                <th>Personality</th>
+                                <td>Quiet and guarded—with simmering anger and grief beneath her hollow gaze</td>
+                            </tr>
+                            <tr>
+                                <th>Likes</th>
+                                <td>A worn stuffed puppy named <strong>Toto</strong>, and her twin red hair ribbons</td>
+                            </tr>
+                            <tr>
+                                <th>Dislikes</th>
+                                <td>The headmaster’s cruelty, endless isolation</td>
+                            </tr>
+                            <tr>
+                                <th>The Attic Relic</th>
+                                <td><strong>The Ashen Die</strong> — her cursed key into the ruins of Oz</td>
+                            </tr>
+                            <tr>
+                                <th>Arsenal</th>
+                                <td>Witch’s Umbrella &bull; Blood Shoes &bull; Soul Pact Weapons (Scarecrow’s Scythe, Tin Man’s Hammer, Lion’s Claws)</td>
+                            </tr>
+                        </table>
 
-                    <!-- b. System Structure -->
-                    <h4 class="text-amber mb-3" style="font-family: var(--font-subtitle);">b. System Structure</h4>
-                    <p class="text-gray-300 mb-4">
-                        The Chained System consists of two primary axes:
-                    </p>
-                    
-                    <div class="system-grid mb-6">
-                        <div class="system-card">
-                            <div class="system-card-title">Chained Attack</div>
-                            <p class="text-gray-400">Drive a chain into an enemy to dash forward and initiate combat. The ignition point of the combat loop</p>
-                            <div class="character-image-card mt-3" style="height: 120px;">
-                                <img src="assets/images/galery/16.png" alt="Chained Attack" class="expandable-char" data-index="9">
-                            </div>
-                        </div>
-                        <div class="system-card">
-                            <div class="system-card-title">Chained Move (Dreamcatcher)</div>
-                            <p class="text-gray-400">Embed chains into anchors to move, re-jump, or reposition. The driving force of map traversal</p>
-                            <div class="system-grid" style="grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.5rem;">
-                                <div class="character-image-card" style="height: 80px;">
-                                    <img src="assets/images/galery/52.png" alt="Dreamcatcher 1" class="expandable-char" data-index="10">
-                                </div>
-                                <div class="character-image-card" style="height: 80px;">
-                                    <img src="assets/images/galery/53.png" alt="Dreamcatcher 2" class="expandable-char" data-index="11">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- c. Core Philosophy -->
-                    <h4 class="text-amber mb-3" style="font-family: var(--font-subtitle);">c. Core Philosophy</h4>
-                    <p class="text-gray-300 mb-4">
-                        To address a common issue in Metroidvania games—
-                        the <strong>separation and disruption between combat and exploration</strong>—
-                        the Chained System is built upon the following design principles:
-                    </p>
-
-                    <div class="system-grid mb-6">
-                        <div class="system-card">
-                            <div class="system-card-title">Continuity</div>
-                            <p class="text-gray-400">
-                                Combat and movement are unified into a single input flow.
-                                After engaging an enemy with a chained dash,
-                                the same input can be used to wall-traverse or immediately re-engage another target.
-                                There is no rhythmic break between combat, platforming, and exploration.
+                        <div class="gale-note">
+                            <div class="gale-note-header"><i class="fas fa-feather-pointed"></i> Journey Ahead</div>
+                            <p>
+                                Armed with the Eastern Witch’s Umbrella and Blood Shoes, Dorothy grows stronger beside broken companions—<strong>Toto, Scarecrow, Tin Girl, and Lion</strong>. Whether she uncovers hope in the darkness or sinks deeper into it depends entirely on the player’s choices.
                             </p>
                         </div>
-                        <div class="system-card">
-                            <div class="system-card-title">Momentum</div>
-                            <p class="text-gray-400">
-                                The Chained System is not merely "fast."
-                                It delivers <strong>speed with rhythm and weight</strong>, creating a distinct sense of momentum and action satisfaction.
+                    </div>
+                </div>
+
+                <!-- Dorothy Design & Animation Sheets -->
+                <div class="sheets-pair reveal">
+                    <article class="media-card">
+                        <div class="media-thumb contain sheet"
+                             data-lightbox="assets/images/galery/dorothy/animacione%201.png"
+                             data-lightbox-group="dorothy"
+                             data-title="Dorothy Ashborne — Character &amp; Weapon Kit Sheet"
+                             data-desc="Witch's Umbrella modes (Basic, Chained, Parry), four weapon classes, facial expressions, and the 6 Facets of the Ashen Dice.">
+                            <img src="assets/images/galery/dorothy/animacione%201.png" alt="Dorothy Animation Sheet 1">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect Sheet</span></div>
+                        </div>
+                        <div class="media-body">
+                            <h4>Witch’s Umbrella &amp; Four Weapon Classes</h4>
+                            <p>Shows the umbrella’s <strong>Basic, Chained, and Rolling Parry</strong> states alongside Dorothy’s four combat archetypes: Witch’s Umbrella, Scarecrow’s Scythe, Tin Man’s Hammer, and Lion’s Claws.</p>
+                        </div>
+                    </article>
+
+                    <article class="media-card">
+                        <div class="media-thumb contain sheet"
+                             data-lightbox="assets/images/galery/dorothy/animaciones%202.jfif"
+                             data-lightbox-group="dorothy"
+                             data-title="Dorothy Ashborne — Combat Animation &amp; Umbrella Transforms"
+                             data-desc="Chained Action, 3-Hit Ground Combo (Atk1-3), Up/Down Aerial Slashes, Face Turntable, and Umbrella Blade / Drill transformations.">
+                            <img src="assets/images/galery/dorothy/animaciones%202.jfif" alt="Dorothy Animation Sheet 2">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect Sheet</span></div>
+                        </div>
+                        <div class="media-body">
+                            <h4>Combat Motion &amp; Umbrella Transformations</h4>
+                            <p>Breaks down Chained Action thrusts, directional aerial strikes (<em>Up &amp; Under Attack</em>), full facial turnarounds, and lethal <strong>Umbrella Blade</strong> and <strong>Umbrella Drill</strong> transforms.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="ashen-divider"><span>❖</span></div>
+
+                <!-- Companion Spotlight: Toto -->
+                <div class="dossier-split reveal">
+                    <div class="grimoire-panel">
+                        <span class="room-tag">Soul Pact Companion</span>
+                        <h2 class="font-display" style="font-size: 1.8rem; margin: 1rem 0 0.65rem;">Toto — Dorothy’s Only Sanctuary</h2>
+                        <p class="font-quote" style="font-size: 1.28rem; color: var(--parchment); margin: 0 0 0.85rem;">
+                            “Once a tattered comfort toy before Oz, he becomes real—and walks beside Dorothy through a harsh and unforgiving journey.”
+                        </p>
+                        <p class="text-ash">
+                            In the lonely Kansas orphanage, Toto was merely a stitched, button-eyed plush holding a mysterious locket pendant. Across the threshold of Oz, Dorothy’s longing breathes living warmth into him.
+                        </p>
+                        <div class="gale-note">
+                            <div class="gale-note-header"><i class="fas fa-paw"></i> Soul Pact Action — Spin: ToTornado!</div>
+                            <p>
+                                When the Soul Pact gauge reaches full charge, press <span class="keycap">A</span> to unleash <strong>ToTornado!</strong>—summoning Toto into a whirling dark-ink vortex orbiting Dorothy to shred surrounding enemies and extend combo momentum.
                             </p>
                         </div>
                     </div>
 
-                    <div class="border-gradient text-center">
-                        <h4 class="text-amber mb-3" style="font-family: var(--font-subtitle);">Metroidvania Differentiation</h4>
-                        <p class="text-gray-300">
-                            The Chained System creates a unique gameplay identity that distinguishes The Ashen OZ from traditional Metroidvanias,
-                            offering seamless integration of combat and exploration.
-                        </p>
+                    <div class="char-sheet-frame"
+                         data-lightbox="assets/images/galery/dorothy/companheiro.jfif"
+                         data-lightbox-group="dorothy"
+                         data-title="Toto — Official Companion &amp; Soul Pact Sheet"
+                         data-desc="From worn-out stuffed toy to living sanctuary in Oz, featuring his locket pendant, emotions, and Spin: ToTornado! Soul Pact action.">
+                        <img src="assets/images/galery/dorothy/companheiro.jfif" alt="Toto Official Companion Sheet">
+                        <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect Toto Sheet</span></div>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <!-- E) The Ashen Die -->
-                <div class="system-section dice-section">
-                    <h3 class="system-title">
-                        <span class="icon"><i class="fas fa-dice"></i></span>
-                        E) The Ashen Die
-                    </h3>
-                    
-                    <div class="combat-philosophy">
-                        "Dorothy picked up an old die amid the ruins of the orphanage."
-                    </div>
-                    
-                    <p class="text-gray-300 mb-4">
-                        A hurricane erupted where the die struck the ground, pulling her into the world of Oz.
-                        Each face of the die was engraved with <strong>six remnants</strong>—
-                        the fundamental forces that govern this world.
+        <!-- ==================== COMBAT & CHAINED SYSTEM ==================== -->
+        <section id="combat" class="themed-section">
+            <div class="section-bg" style="background-image: url('assets/images/galery/jogabilidade/combo.png');"></div>
+            <div class="section-vignette"></div>
+
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">Gameplay Mechanics</span>
+                    <h2 class="section-title">Combat &amp; The Chained System</h2>
+                    <p class="section-subtitle">
+                        Built around tempo, risk-reward parrying, and zero-friction continuity between slashing and traversal.
                     </p>
-
-                    <div class="character-image-card mt-4 mb-6" style="max-width: 600px; margin: 0 auto;">
-                        <img src="assets/images/galery/29.png" alt="Ashen Die" class="expandable-char" data-index="12">
-                        <div class="image-caption">The Ashen Die - Core Mechanic</div>
-                    </div>
-
-                    <!-- a) System Overview -->
-                    <h4 class="text-amber mb-3" style="font-family: var(--font-subtitle);">a) System Overview</h4>
-                    <ul class="text-gray-300 mb-4" style="padding-left: 1.5rem;">
-                        <li>Structured similarly to <strong>Hades' 'Boons of the Gods.'</strong></li>
-                        <li>After combat rewards, memory fractures, or specific events, players may roll the <strong>Ashen Dice</strong>.</li>
-                        <li><strong>Choose one of three faces</strong> and assign it to a skill slot <em>(jump, attack, chained action, soul pact, etc.)</em>.</li>
-                        <li>Each face has its own <strong>unique attributes, effects, and visual themes</strong>.</li>
-                    </ul>
-
-                    <!-- b) The Six Faces of the Dice -->
-                    <h4 class="text-amber mb-3" style="font-family: var(--font-subtitle);">b) The Six Faces of the Dice</h4>
-                    <p class="text-gray-400 mb-4"><em>Visual concept mockup for acquiring the Phantom Die ability (1 of 6 faces)</em></p>
-                    
-                    <div class="character-image-card mt-4 mb-6" style="max-width: 600px; margin: 0 auto;">
-                        <img src="assets/images/galery/30.png" alt="Phantom Die" class="expandable-char" data-index="13">
-                        <div class="image-caption">Phantom Die Face - One of Six Abilities</div>
-                    </div>
-
-                    <!-- c) Tier System -->
-                    <h4 class="text-amber mb-3" style="font-family: var(--font-subtitle);">c) Tier System</h4>
-                    <ul class="text-gray-300 mb-4" style="padding-left: 1.5rem;">
-                        <li><strong>Five total tiers:</strong> Common, Rare, Special, Heroic, Legendary</li>
-                        <li><strong>Legendary:</strong> one unique Tier 3 variant</li>
-                        <li>Includes <strong>stat upgrades</strong> tied to tier progression</li>
-                    </ul>
                 </div>
 
-                <!-- F) Random-Room Combat -->
-                <div class="system-section">
-                    <h3 class="system-title">
-                        <span class="icon"><i class="fas fa-random"></i></span>
-                        F) Random-Room Combat
-                    </h3>
-                    
-                    <div class="combat-philosophy">
-                        "Every run delivers different battles, different enemies, and varied map layouts—
-                        forming the foundation of the meta-roguelite system."
+                <div class="philosophy-banner reveal">
+                    <blockquote>“One beat too slow, you’re devoured. One beat too fast, you tear them apart.”</blockquote>
+                    <p class="text-ash" style="margin: 0.75rem auto 0; max-width: 720px;">
+                        Mix chained dashes, directional slashes, parries, and Dreamcatcher anchors into an unbroken sequence:
+                        <strong>Attack &rarr; Evade &rarr; Attack &rarr; Finish &rarr; Vertical Movement &rarr; Attack</strong>.
+                    </p>
+                </div>
+
+                <!-- Primary Combat Flow Banner (combo.png) -->
+                <div class="char-sheet-frame reveal" style="margin-bottom: 2rem;"
+                     data-lightbox="assets/images/galery/jogabilidade/combo.png"
+                     data-lightbox-group="combat"
+                     data-title="Adaptive, Multi-Strategy Combat"
+                     data-desc="A core combat system designed to stay thrilling across fast-paced, platform-heavy environments—without ever making Oz forgiving.">
+                    <img src="assets/images/galery/jogabilidade/combo.png" alt="Adaptive Multi-Strategy Combat">
+                    <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect Combat Flow</span></div>
+                </div>
+
+                <!-- 6 Core Combat Mechanics Grid -->
+                <div class="combat-grid reveal">
+                    <article class="media-card">
+                        <div class="media-thumb"
+                             data-lightbox="assets/images/galery/jogabilidade/7.png"
+                             data-lightbox-group="combat"
+                             data-title="[X] Directional 3-Hit Combo"
+                             data-desc="Horizontal Slash → Diagonal Slash → Overhead Smash, plus Upward (↑+X) and Downward (↓+X) aerial slashes.">
+                            <img src="assets/images/galery/jogabilidade/7.png" alt="3-Hit Directional Combo">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
+                        </div>
+                        <div class="media-body">
+                            <h4><span class="keycap">X</span> Directional 3-Hit Combo</h4>
+                            <p>Chain horizontal, diagonal, and overhead smashes—or combine with <span class="keycap">&uarr;</span> / <span class="keycap">&darr;</span> for razor-sharp aerial slashes. Beware Super Armor counters.</p>
+                        </div>
+                    </article>
+
+                    <article class="media-card">
+                        <div class="media-thumb"
+                             data-lightbox="assets/images/galery/jogabilidade/8.png"
+                             data-lightbox-group="combat"
+                             data-title="[Z] Jump &amp; [C] Instant Burst Dash"
+                             data-desc="Speed Philosophy: 'The instant burst of a dash defines true speed.' 15m/s (~54 km/h) burst mobility.">
+                            <img src="assets/images/galery/jogabilidade/8.png" alt="Jump and Dash Speed Philosophy">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
+                        </div>
+                        <div class="media-body">
+                            <h4><span class="keycap">Z</span> Jump &amp; <span class="keycap">C</span> Burst Dash</h4>
+                            <p>Hold Jump for variable height and fire a <strong>15 m/s</strong> burst dash to weave around predators like the Crimson Stalker or cancel recovery frames.</p>
+                        </div>
+                    </article>
+
+                    <article class="media-card">
+                        <div class="media-thumb"
+                             data-lightbox="assets/images/galery/jogabilidade/9.png"
+                             data-lightbox-group="combat"
+                             data-title="[Space] Dreamcatcher Anchor Movement"
+                             data-desc="Action Philosophy: The Chained System connects both combat and exploration through glowing Dreamcatcher anchors.">
+                            <img src="assets/images/galery/jogabilidade/9.png" alt="Dreamcatcher Anchor Movement">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
+                        </div>
+                        <div class="media-body">
+                            <h4><span class="keycap">Space</span> Dreamcatcher Anchors</h4>
+                            <p>Fire your umbrella chain into glowing aerial <strong>Dreamcatchers</strong> to slingshot across chasms, evade lethal sweeps, and reset vertical momentum.</p>
+                        </div>
+                    </article>
+
+                    <article class="media-card">
+                        <div class="media-thumb"
+                             data-lightbox="assets/images/galery/jogabilidade/15.png"
+                             data-lightbox-group="combat"
+                             data-title="[Space] Chain Attack — Impale &amp; Stagger"
+                             data-desc="Uses the same key as Dreamcatcher. Launches a high-speed piercing dash onto red-marked targets to stagger them.">
+                            <img src="assets/images/galery/jogabilidade/15.png" alt="Chain Attack">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
+                        </div>
+                        <div class="media-body">
+                            <h4><span class="keycap">Space</span> Chain Attack</h4>
+                            <p>Lock onto red-highlighted targets to impale and stagger them at blinding speed—igniting your combo chain instantly. Respect Super Armor bosses.</p>
+                        </div>
+                    </article>
+
+                    <article class="media-card">
+                        <div class="media-thumb"
+                             data-lightbox="assets/images/galery/jogabilidade/17.png"
+                             data-lightbox-group="combat"
+                             data-title="[LShift] Parry &amp; Guard System"
+                             data-desc="High-risk, high-reward deflection. Timed perfectly, the umbrella deflects strikes with brief invulnerability and leaves foes Groggy.">
+                            <img src="assets/images/galery/jogabilidade/17.png" alt="Parry and Guard">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
+                        </div>
+                        <div class="media-body">
+                            <h4><span class="keycap">LShift</span> Umbrella Parry / Guard</h4>
+                            <p>Miss the window and the umbrella opens into a 3-second Guard (watch for Guard Break). Nail the timing to deflect with invulnerability and inflict <strong>Groggy</strong>.</p>
+                        </div>
+                    </article>
+
+                    <article class="media-card">
+                        <div class="media-thumb"
+                             data-lightbox="assets/images/galery/jogabilidade/18.png"
+                             data-lightbox-group="combat"
+                             data-title="[X] Riposte — Lethal Critical Execution"
+                             data-desc="Close in on a Groggy enemy after a successful parry to trigger a camera-zoom Riposte dealing devastating near-instant-kill damage.">
+                            <img src="assets/images/galery/jogabilidade/18.png" alt="Riposte System">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
+                        </div>
+                        <div class="media-body">
+                            <h4><span class="keycap">X</span> Riposte Execution</h4>
+                            <p>Step beside a Groggy foe and strike for a visceral, crimson-splattered <strong>Riposte</strong>—dealing massive, near-lethal critical damage.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Boss Finisher & Die of Fate Pair -->
+                <div class="combat-grid-2 reveal" style="margin-top: 1.65rem;">
+                    <article class="media-card">
+                        <div class="media-thumb"
+                             data-lightbox="assets/images/galery/jogabilidade/27.png"
+                             data-lightbox-group="combat"
+                             data-title="[X] Boss Weak-Point Finish"
+                             data-desc="Chain onto an exposed boss weak point to unleash a devastating aerial finishing strike without consuming the Blood Vial gauge.">
+                            <img src="assets/images/galery/jogabilidade/27.png" alt="Boss Weak-Point Finish">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
+                        </div>
+                        <div class="media-body">
+                            <h4><span class="keycap">X</span> Boss Weak-Point Finish</h4>
+                            <p>Landing a Chain on a boss’s exposed weak point opens a cinematic finishing plunge—inflicting massive trauma without draining your Blood Vial gauge.</p>
+                        </div>
+                    </article>
+
+                    <article class="media-card">
+                        <div class="media-thumb"
+                             data-lightbox="assets/images/galery/jogabilidade/56.png"
+                             data-lightbox-group="combat"
+                             data-title="Soul Rite — Die of Fate (Revival)"
+                             data-desc="When Dorothy falls, the Ashen Die appears with six chances to defy death: Soul Stitching or Soul Retrieval.">
+                            <img src="assets/images/galery/jogabilidade/56.png" alt="Die of Fate Revival">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
+                        </div>
+                        <div class="media-body">
+                            <h4><span class="keycap">S</span> Die of Fate — Six Chances to Defy Death</h4>
+                            <p>When defeat strikes, choose <strong>Soul Stitching</strong> to stitch your spirit back into battle, or <strong>Soul Retrieval</strong> to gather soul fragments and return to the Orphanage stronger.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== THE ASHEN DICE & ASSEMBLY KIT ==================== -->
+        <section id="dice" class="themed-section">
+            <div class="section-bg" style="background-image: url('assets/images/galery/variedades/phantom.png');"></div>
+            <div class="section-vignette"></div>
+
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">Build-Crafting &amp; Relics</span>
+                    <h2 class="section-title">The Ashen Dice &amp; Assembly Kit</h2>
+                    <p class="section-subtitle">
+                        Roll the six primordial facets of Oz, forge cursed dice kits, and customize every piece of Dorothy’s Umbrella, Shoes, and Charms.
+                    </p>
+                </div>
+
+                <!-- Official 6 Facets Showcase -->
+                <div class="grimoire-panel reveal" style="margin-bottom: 2.25rem;">
+                    <div class="char-sheet-frame"
+                         data-lightbox="assets/images/galery/variedades/faces.jfif"
+                         data-lightbox-group="dice"
+                         data-title="The Ashen Dice’s 6 Facets &amp; Dice Kits"
+                         data-desc="Seven Dice Kits (Carnage, Skull, Golden, Ashen, Crimson, Witchcraft, Hollow) powering six distinct combat Facets.">
+                        <img src="assets/images/galery/variedades/faces.jfif" alt="The Ashen Dice's 6 Facets">
+                        <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect All 6 Facets</span></div>
                     </div>
 
-                    <!-- Room Types Grid -->
-                    <div class="room-type-grid mt-6">
-                        <!-- a) Combat Room -->
-                        <div class="room-type-card">
-                            <div class="room-type-image">
-                                <img src="assets/images/galery/19.png" alt="Combat Room" class="expandable-char" data-index="14">
-                            </div>
-                            <div class="room-type-content">
-                                <h4 class="room-type-title">a) Combat Room</h4>
-                                <p class="text-gray-400 mb-3">
-                                    <strong>Purpose:</strong> Fast, exhilarating combat experience + Emotion Gauge accumulation
-                                </p>
-                                <p class="text-gray-400">
-                                    <strong>Combat Flow:</strong> Entry → Small enemy waves → Elite or Mini-Boss
-                                </p>
-                            </div>
+                    <div class="facet-grid">
+                        <div class="facet-card">
+                            <span class="facet-num">Facet I</span>
+                            <h4>Hurricane</h4>
+                            <p>Cyclone pressure, knockback control, and vortex thrusts echoing the storm that tore Dorothy from Kansas.</p>
                         </div>
-
-                        <!-- b) Exploration Room -->
-                        <div class="room-type-card">
-                            <div class="room-type-image">
-                                <img src="assets/images/galery/20.png" alt="Exploration Room" class="expandable-char" data-index="15">
-                            </div>
-                            <div class="room-type-content">
-                                <h4 class="room-type-title">b) Exploration Room</h4>
-                                <p class="text-gray-400 mb-3">
-                                    <strong>Purpose:</strong> Relieve combat fatigue, environmental exploration, discovery of hidden paths and items
-                                </p>
-                                <p class="text-gray-400">
-                                    <strong>Features:</strong> Short platforming puzzles, Chain-based movement sections, Resource nodes
-                                </p>
-                            </div>
+                        <div class="facet-card">
+                            <span class="facet-num">Facet II</span>
+                            <h4>Ashfire</h4>
+                            <p>Cinder bursts and lingering burn damage that scorch armored foes across tight combat rooms.</p>
                         </div>
-
-                        <!-- c) Event Room -->
-                        <div class="room-type-card">
-                            <div class="room-type-image">
-                                <img src="assets/images/galery/21.png" alt="Event Room" class="expandable-char" data-index="16">
-                            </div>
-                            <div class="room-type-content">
-                                <h4 class="room-type-title">c) Event Room</h4>
-                                <p class="text-gray-400 mb-3">
-                                    <strong>Purpose:</strong> Narrative progression, emotional choices, risk–reward decisions (buffs vs. penalties)
-                                </p>
-                                <p class="text-gray-400">
-                                    Features a <strong>choice-driven dialogue interface</strong>
-                                </p>
-                            </div>
+                        <div class="facet-card">
+                            <span class="facet-num">Facet III</span>
+                            <h4>Frostveil</h4>
+                            <p>Chilling shards and tempo-slowing frost that freeze aggressive packs mid-charge.</p>
                         </div>
-
-                        <!-- d) Mini-Boss Room -->
-                        <div class="room-type-card">
-                            <div class="room-type-image">
-                                <img src="assets/images/galery/22.png" alt="Mini-Boss Room" class="expandable-char" data-index="17">
-                            </div>
-                            <div class="room-type-content">
-                                <h4 class="room-type-title">d) Mini-Boss Room</h4>
-                                <p class="text-gray-400 mb-3">
-                                    <strong>Purpose:</strong> Themed mini-boss encounters / narrative linkage before unlocking companions
-                                </p>
-                                <p class="text-gray-400">
-                                    <strong>Combat Structure:</strong> Two-phase fight<br>
-                                    Phase 1: Standard patterns<br>
-                                    Phase 2: Emotional Overdrive
-                                </p>
-                            </div>
+                        <div class="facet-card">
+                            <span class="facet-num">Facet IV</span>
+                            <h4>Null</h4>
+                            <p>Void distortion and gravity compression that tear away enemy momentum and shatter defenses.</p>
                         </div>
-
-                        <!-- Additional Mini-Boss Images -->
-                        <div class="room-type-card">
-                            <div class="room-type-image">
-                                <img src="assets/images/galery/54.png" alt="Mini-Boss 2" class="expandable-char" data-index="18">
-                            </div>
-                            <div class="room-type-content">
-                                <h4 class="room-type-title">Mini-Boss Variations</h4>
-                                <p class="text-gray-400">Unique encounters with thematic bosses tied to the story progression</p>
-                            </div>
+                        <div class="facet-card">
+                            <span class="facet-num">Facet V</span>
+                            <h4>Revenant / Phantom</h4>
+                            <p>Spectral hands, homing phantoms, and Blackshade traces that pursue targets after every dash.</p>
                         </div>
-
-                        <div class="room-type-card">
-                            <div class="room-type-image">
-                                <img src="assets/images/galery/55.png" alt="Mini-Boss 3" class="expandable-char" data-index="19">
-                            </div>
-                            <div class="room-type-content">
-                                <h4 class="room-type-title">Companion Unlocks</h4>
-                                <p class="text-gray-400">Defeating mini-bosses unlocks new companions and abilities</p>
-                            </div>
-                        </div>
-
-                        <div class="room-type-card">
-                            <div class="room-type-image">
-                                <img src="assets/images/galery/23.png" alt="Mini-Boss 4" class="expandable-char" data-index="20">
-                            </div>
-                            <div class="room-type-content">
-                                <h4 class="room-type-title">Soul Pact System</h4>
-                                <p class="text-gray-400">Gain access to companion abilities through mini-boss victories</p>
-                            </div>
+                        <div class="facet-card">
+                            <span class="facet-num">Facet VI</span>
+                            <h4>Thunder</h4>
+                            <p>High-voltage chain lightning arcing between staggered enemies at blistering attack speed.</p>
                         </div>
                     </div>
+                </div>
 
-                    <!-- e) Boss Room -->
-                    <div class="mt-8">
-                        <h4 class="room-type-title text-center mb-4" style="font-size: 1.5rem;">e) Boss Room</h4>
-                        <p class="text-gray-300 text-center mb-6">
-                            <strong>Purpose:</strong> Advance the main story, emotional purification, companion unlocks<br>
-                            <strong>Features:</strong> 2–3 phase boss battles, Post-battle purification cutscene, Main story progression tied directly into the loop system
+                <!-- Phantom Facet Deep-Dive -->
+                <div class="dossier-split reveal" style="margin-bottom: 2.75rem;">
+                    <div class="char-sheet-frame"
+                         data-lightbox="assets/images/galery/variedades/phantom.png"
+                         data-lightbox-group="dice"
+                         data-title="The Ashen Dice: Phantom — Skill Evolution"
+                         data-desc="1. Phantom Ejection (homing wisps on combos), 2. Chained Phantom (spectral rush), 3. Blackshade Trace (shadow predator).">
+                        <img src="assets/images/galery/variedades/phantom.png" alt="The Ashen Dice: Phantom">
+                        <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect Phantom Kit</span></div>
+                    </div>
+
+                    <div class="grimoire-panel">
+                        <span class="room-tag">Facet Spotlight &bull; Revenant / Phantom</span>
+                        <h3 class="font-display" style="font-size: 1.6rem; margin: 1rem 0 0.75rem;">How a Single Facet Transforms Your Run</h3>
+                        <p class="text-ash">
+                            Assign rolled facets directly to your <strong>Attack, Jump, Dash, Chained Action, or Soul Pact</strong> slots across five rarity tiers—<strong>Common, Rare, Special, Heroic, and Legendary</strong>:
                         </p>
-                        
-                        <div class="character-images-grid">
-                            <div class="character-image-card">
-                                <img src="assets/images/galery/24.png" alt="Boss Room 1" class="expandable-char" data-index="21">
-                                <div class="image-caption">Boss Encounter - Phase 1</div>
+                        <ul class="symbol-list" style="list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-direction: column; gap: 0.75rem;">
+                            <li><strong class="text-emerald">1. Phantom Ejection</strong> — Summons a spectral Phantom Hand to hurl grinning shadow wisps on every combo strike.</li>
+                            <li><strong class="text-emerald">2. Chained Phantom</strong> — Infuses your umbrella chain thrust with trailing phantoms that tear through lined-up foes.</li>
+                            <li><strong class="text-emerald">3. Blackshade Trace</strong> — Leaves behind a predatory <em>Blackshade</em> wraith surging along your dash trajectory.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Assembly Kit (4 Official In-Game UI Screens) -->
+                <div class="section-header reveal" style="margin-bottom: 2rem;">
+                    <span class="section-kicker">Orphanage Hub Customization</span>
+                    <h3 class="font-display" style="font-size: clamp(1.65rem, 3vw, 2.3rem); margin: 0;">Assembly Kit &amp; Equip Items</h3>
+                </div>
+
+                <div class="combat-grid-2 reveal">
+                    <article class="media-card">
+                        <div class="media-thumb"
+                             data-lightbox="assets/images/galery/variedades/1.jfif"
+                             data-lightbox-group="assembly"
+                             data-title="Assembly Kit — Umbrellas (Sawblade &amp; Bloody Canopy)"
+                             data-desc="Customize Spear, Canopy, and Handle. Bloody Canopy inflicts 80 Bleed DPS for 10s; Gale warns: 'No healing. Just bleeding until death.'">
+                            <img src="assets/images/galery/variedades/1.jfif" alt="Assembly Kit — Umbrellas">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect UI</span></div>
+                        </div>
+                        <div class="media-body">
+                            <h4>Umbrella Assembly — Spear, Canopy &amp; Handle</h4>
+                            <p>Swap cursed parts like the <strong>Sawblade Canopy</strong> (120 DMG, 10m range) and <strong>Bloody Canopy</strong> (80 Bleed DPS). <em>Gale’s note: “It carries a witch’s curse. Every strike tears the flesh open… again and again.”</em></p>
+                        </div>
+                    </article>
+
+                    <article class="media-card">
+                        <div class="media-thumb"
+                             data-lightbox="assets/images/galery/variedades/2.jfif"
+                             data-lightbox-group="assembly"
+                             data-title="Assembly Kit — Shoes (Silver Shoes &amp; Crimson Impact)"
+                             data-desc="Upgrade Shoes and Mobility skills. Silver Shoes damage foes on stomp; Crimson Impact channels blood energy for high-speed knockback dashes.">
+                            <img src="assets/images/galery/variedades/2.jfif" alt="Assembly Kit — Shoes">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect UI</span></div>
+                        </div>
+                        <div class="media-body">
+                            <h4>Shoes &amp; Mobility — Silver Shoes &amp; Crimson Impact</h4>
+                            <p>Pair <strong>Silver Shoes</strong> (stomp damage) with <strong>Crimson Impact</strong> (<span class="keycap">C</span>) to channel the Witch’s blood into explosive knockback dashes, double jumps, and wall clings.</p>
+                        </div>
+                    </article>
+
+                    <article class="media-card">
+                        <div class="media-thumb"
+                             data-lightbox="assets/images/galery/variedades/3.jfif"
+                             data-lightbox-group="assembly"
+                             data-title="Equip Items — Active &amp; Passive Charms"
+                             data-desc="Equip relics from Baum's Oz books like The Love Magnet and Specto Magic to mint emerald currency across Oz.">
+                            <img src="assets/images/galery/variedades/3.jfif" alt="Equip Items — Charms">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect UI</span></div>
+                        </div>
+                        <div class="media-body">
+                            <h4>Charms — The Love Magnet &amp; Specto Magic</h4>
+                            <p>Equip Active (<span class="keycap">S</span>/<span class="keycap">D</span>) and Passive charms drawn straight from L. Frank Baum’s lore—like <strong>The Love Magnet</strong> and emerald-forging <strong>Specto Magic</strong>.</p>
+                        </div>
+                    </article>
+
+                    <article class="media-card">
+                        <div class="media-thumb"
+                             data-lightbox="assets/images/galery/variedades/4.jfif"
+                             data-lightbox-group="assembly"
+                             data-title="Assembly Kit — Dice (Hell Dice &amp; Red Dice)"
+                             data-desc="Hell Dice boosts Legendary Facet odds; Red Dice increases critical chance by 10% on the selected facet.">
+                            <img src="assets/images/galery/variedades/4.jfif" alt="Assembly Kit — Dice">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect UI</span></div>
+                        </div>
+                        <div class="media-body">
+                            <h4>Dice Kit — Hell Dice &amp; Red Dice</h4>
+                            <p>Swap your core die before descending: <strong>Hell Dice</strong> draws Legendary facets from the abyss, while <strong>Red Dice</strong> sharpens critical strike odds when danger peaks.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== BOSSES OF OZ ==================== -->
+        <section id="bosses" class="themed-section">
+            <div class="section-bg" style="background-image: url('assets/images/galery/spoilers%20extras/24.png');"></div>
+            <div class="section-vignette"></div>
+
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">Lords of Despair &amp; Mid-Bosses</span>
+                    <h2 class="section-title">Bosses of Ashen OZ</h2>
+                    <p class="section-subtitle">
+                        Icons of a beloved fairy tale, twisted by regret, hunger, and broken vows into multi-phase gauntlets.
+                    </p>
+                </div>
+
+                <!-- Boss 1: The Witch of the East & Lys (The Witch's Wraith) -->
+                <div class="grimoire-panel boss-feature reveal">
+                    <div class="boss-art-col">
+                        <div class="char-sheet-frame"
+                             data-lightbox="assets/images/galery/bosses/boss%201.jfif"
+                             data-lightbox-group="bosses"
+                             data-title="The Witch of the East"
+                             data-desc="Key Boss illustration: eyes blooming along her clawed hands, walking a trail of crimson in the Blood Shoes.">
+                            <img src="assets/images/galery/bosses/boss%201.jfif" alt="The Witch of the East">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> View Full Art</span></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <span class="room-tag">Tutorial Boss &amp; Eastern Sovereign</span>
+                        <h3 class="font-display" style="font-size: 1.95rem; margin: 1rem 0 0.4rem;">The Witch of the East &amp; Lys’s Wraith</h3>
+                        <p class="font-quote" style="font-size: 1.28rem; color: var(--crimson-bright); margin: 0 0 0.75rem;">
+                            “…Dare you steal… my sight…?” — “To be crushed like an ant beneath my feet… by a foolish little girl like you…!”
+                        </p>
+
+                        <div class="gale-note">
+                            <div class="gale-note-header"><i class="fas fa-feather-pointed"></i> † Gale’s Notes † — The Witch’s Wraith</div>
+                            <p>
+                                <strong>Lys</strong>, the witch of eastern Murkvale, believed all suffering began with sight. She sealed her eyes, obsessed with magic to drown the world in darkness. Crushed beneath the falling orphanage, her regret revived her as a blind, vengeful wraith wandering its ruins—mistaking Dorothy for her killer.
+                            </p>
+                            <p>
+                                <strong>Reward:</strong> Defeating her wraith grants the <strong>Blood Shoes</strong>—Dorothy’s signature mobility relic (double jump, wall cling, mid-air dash).
+                            </p>
+                        </div>
+
+                        <div class="boss-mini-strip">
+                            <div class="media-thumb" style="border-radius: 6px; border: 1px solid var(--border-subtle);"
+                                 data-lightbox="assets/images/galery/bosses/quem%20sera.png"
+                                 data-lightbox-group="bosses"
+                                 data-title="The Witch’s Wraith — Official Gale’s Notes Card"
+                                 data-desc="Lys, the Witch of Eastern Murkvale, revived by blind hatred after being crushed beneath the fallen orphanage.">
+                                <img src="assets/images/galery/bosses/quem%20sera.png" alt="The Witch's Wraith">
+                                <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Lore Card</span></div>
                             </div>
-                            <div class="character-image-card">
-                                <img src="assets/images/galery/25.png" alt="Boss Room 2" class="expandable-char" data-index="22">
-                                <div class="image-caption">Boss Encounter - Phase 2</div>
+                            <div class="media-thumb" style="border-radius: 6px; border: 1px solid var(--border-subtle);"
+                                 data-lightbox="assets/images/galery/spoilers%20extras/50.png"
+                                 data-lightbox-group="bosses"
+                                 data-title="Blood Shoes Acquired"
+                                 data-desc="Obtained upon defeating the Witch's Wraith—unlocking double jump, wall cling, and mid-air dash.">
+                                <img src="assets/images/galery/spoilers%20extras/50.png" alt="Blood Shoes Acquired">
+                                <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Relic Drop</span></div>
                             </div>
-                            <div class="character-image-card">
-                                <img src="assets/images/galery/26.png" alt="Boss Room 3" class="expandable-char" data-index="23">
-                                <div class="image-caption">Boss Design Concepts</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Boss 2: Scarecrow ('Woo') -->
+                <div class="grimoire-panel boss-feature reverse reveal">
+                    <div class="boss-art-col">
+                        <div class="char-sheet-frame"
+                             data-lightbox="assets/images/galery/bosses/boss%202.jfif"
+                             data-lightbox-group="bosses"
+                             data-title="Scarecrow — Mid-Boss &amp; Soul Pact Companion"
+                             data-desc="Wields a bloodstained harvester's scythe surrounded by crows. Purify him to unlock his Soul Pact and switchable Scythe weapon.">
+                            <img src="assets/images/galery/bosses/boss%202.jfif" alt="Scarecrow">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> View Full Art</span></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <span class="room-tag">Mid-Boss &bull; Soul Pact Companion</span>
+                        <h3 class="font-display" style="font-size: 1.95rem; margin: 1rem 0 0.4rem;">Scarecrow (‘Woo’)</h3>
+                        <p class="font-quote" style="font-size: 1.25rem; color: var(--gold); margin: 0 0 0.85rem;">
+                            A hollow guardian of the fields whose stitched skull burns with amber ember—and whose scythe carves through space itself.
+                        </p>
+                        <p class="text-ash">
+                            Encountered in a fixed Mid-Boss arena, Scarecrow transitions into a brutal <strong>Phase II</strong> where collapsing floorboards and sweeping ink-arcs force agile Dreamcatcher grappling.
+                        </p>
+                        <div class="gale-note">
+                            <div class="gale-note-header"><i class="fas fa-link"></i> Soul Pact Unlock — Spatial Cleave &amp; Scythe</div>
+                            <p>
+                                Purify Scarecrow after battle (<span class="keycap">S</span>) to bind a <strong>Soul Pact</strong> (<span class="keycap">A</span>): summon him mid-combo for a sweeping EX cleave that shatters even Super Armor, and unlock <strong>Scarecrow’s Scythe</strong> as a playable weapon at the Orphanage.
+                            </p>
+                        </div>
+
+                        <div class="boss-mini-strip">
+                            <div class="media-thumb" style="border-radius: 6px; border: 1px solid var(--border-subtle);"
+                                 data-lightbox="assets/images/galery/spoilers%20extras/54.png"
+                                 data-lightbox-group="bosses"
+                                 data-title="Mid-Boss Room — Scarecrow Phase II"
+                                 data-desc="Phase II introduces collapsing floor hazards and sweeping dark-ink scythe patterns.">
+                                <img src="assets/images/galery/spoilers%20extras/54.png" alt="Scarecrow Phase II">
+                                <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Phase II</span></div>
                             </div>
-                            <div class="character-image-card">
-                                <img src="assets/images/galery/56.png" alt="Boss Room 4" class="expandable-char" data-index="24">
-                                <div class="image-caption">Environmental Boss Battle</div>
+                            <div class="media-thumb" style="border-radius: 6px; border: 1px solid var(--border-subtle);"
+                                 data-lightbox="assets/images/galery/spoilers%20extras/23.png"
+                                 data-lightbox-group="bosses"
+                                 data-title="Soul Pact EX Skill — Spatial Cleave"
+                                 data-desc="Summon Scarecrow with [A] when the Pact gauge is full to break Super Armor and extend combos.">
+                                <img src="assets/images/galery/spoilers%20extras/23.png" alt="Scarecrow Soul Pact EX">
+                                <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Soul Pact</span></div>
                             </div>
-                            <div class="character-image-card">
-                                <img src="assets/images/galery/27.png" alt="Boss Room 5" class="expandable-char" data-index="25">
-                                <div class="image-caption">Final Phase Mechanics</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Boss 3: The Forgotten Chef, 'Yob' -->
+                <div class="grimoire-panel boss-feature reveal" style="margin-bottom: 0;">
+                    <div class="boss-art-col">
+                        <div class="char-sheet-frame"
+                             data-lightbox="assets/images/galery/bosses/boss%203.jfif"
+                             data-lightbox-group="bosses"
+                             data-title="The Forgotten Chef — 'Dorothy, the Dish'"
+                             data-desc="Act Boss concept art showing Yob sprinkling green seasoning over a cauldron holding Dorothy.">
+                            <img src="assets/images/galery/bosses/boss%203.jfif" alt="Forgotten Chef — Dorothy, the Dish">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> View Full Art</span></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <span class="room-tag">Act I Final Boss &bull; 3 Phases</span>
+                        <h3 class="font-display" style="font-size: 1.95rem; margin: 1rem 0 0.4rem;">The Forgotten Chef, ‘Yob’</h3>
+                        <p class="font-quote" style="font-size: 1.28rem; color: var(--crimson-bright); margin: 0 0 0.85rem;">
+                            “Soft flesh, bones for the broth! Time to awaken your appetite!”
+                        </p>
+                        <p class="text-ash">
+                            Towering over a candlelit banquet table littered with cleavers, severed trophies, and bubbling cauldrons, <strong>Yob</strong> is a grotesque shark-mawed butcher obsessed with serving the perfect dish—with Dorothy as the main course.
+                        </p>
+                        <div class="gale-note">
+                            <div class="gale-note-header"><i class="fas fa-skull"></i> Multi-Phase Gauntlet</div>
+                            <p>
+                                Across <strong>three shifting phases</strong>, Yob cleaves the floor to summon charging spectral man-eating fish skeletons, unleashes heavy Super Armor swings, and mocks fallen challengers with a chilling <em>“BACK TO THE ASHES.”</em> Victory unlocks the <strong>Rite of Choice (Purify vs. Absorb)</strong>.
+                            </p>
+                        </div>
+
+                        <div class="boss-mini-strip">
+                            <div class="media-thumb" style="border-radius: 6px; border: 1px solid var(--border-subtle);"
+                                 data-lightbox="assets/images/galery/spoilers%20extras/25.png"
+                                 data-lightbox-group="bosses"
+                                 data-title="Forgotten Chef 'Yob' — Phase I Spectral Fish Charge"
+                                 data-desc="Yob swings his butcher's cleaver to launch spectral man-eating fish skeletons across the banquet table.">
+                                <img src="assets/images/galery/spoilers%20extras/25.png" alt="Forgotten Chef Phase I">
+                                <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Phase I</span></div>
                             </div>
-                            <div class="character-image-card">
-                                <img src="assets/images/galery/57.png" alt="Boss Room 6" class="expandable-char" data-index="26">
-                                <div class="image-caption">Purification Sequence</div>
+                            <div class="media-thumb" style="border-radius: 6px; border: 1px solid var(--border-subtle);"
+                                 data-lightbox="assets/images/galery/spoilers%20extras/26.png"
+                                 data-lightbox-group="bosses"
+                                 data-title="Back to the Ashes — Defeat Sequence"
+                                 data-desc="Falling in the Boss Room shatters Dorothy back into ashes—triggering the Die of Fate revival rite.">
+                                <img src="assets/images/galery/spoilers%20extras/26.png" alt="Back to the Ashes">
+                                <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Back to Ashes</span></div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
-                <!-- Seção Bestiary -->
-        <section id="bestiary">
-            <div class="section-container">
-                <h2 class="section-title storm-glow">Bestiary</h2>
-                
-                <div class="bestiary-intro">
-                    <p class="text-center text-gray-300 mb-6">
-                        The creatures and enemies that inhabit the ashen world. Learn their weaknesses and strategies.
+
+        <!-- ==================== ASHKIN BESTIARY († GALE'S NOTES †) ==================== -->
+        <section id="bestiary" class="themed-section">
+            <div class="section-bg" style="background-image: url('assets/images/galery/spoilers%20extras/19.png');"></div>
+            <div class="section-vignette"></div>
+
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">† Gale’s Notes † &bull; Ashkin Codex</span>
+                    <h2 class="section-title">Bestiary of a Withering World</h2>
+                    <p class="section-subtitle">
+                        “All humans in Oz… all living beings—their bodies and minds are diseased, withering away.”
                     </p>
-                    
-                    <div class="bestiary-quote">
-                        "All humans in Oz… all living beings—their bodies and minds are diseased, withering away."
-                    </div>
-                </div>
-                
-                <!-- Monster Table -->
-                <div class="monster-table-container">
-                    <h3 class="font-ashen-subtitle text-amber mb-4">Monster Type Classification</h3>
-                    
-                    <table class="monster-table">
-                        <thead>
-                            <tr>
-                                <th>No.</th>
-                                <th>Type</th>
-                                <th>Primary Role</th>
-                                <th>Combat Style / AI Behavior</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>1️⃣</td>
-                                <td class="monster-type">Berserker</td>
-                                <td class="monster-role">Frontline Pressure</td>
-                                <td class="monster-behavior">Charges straight at the player; collides with walls to self-stun. Breaks through attacks with super armor.</td>
-                            </tr>
-                            <tr>
-                                <td>2️⃣</td>
-                                <td class="monster-type">Soldie</td>
-                                <td class="monster-role">Mid-range Melee</td>
-                                <td class="monster-behavior">Short-range slashes, 2–3 hit combos, fast attack tempo.</td>
-                            </tr>
-                            <tr>
-                                <td>3️⃣</td>
-                                <td class="monster-type">Scouter</td>
-                                <td class="monster-role">Ranged Harassment</td>
-                                <td class="monster-behavior">Maintains distance, fires projectiles (e.g. fireballs), repeats retreat loops.</td>
-                            </tr>
-                            <tr>
-                                <td>4️⃣</td>
-                                <td class="monster-type">Invoker</td>
-                                <td class="monster-role">Control / Summoning</td>
-                                <td class="monster-behavior">Remains stationary; deploys magic circles, summons minions, or inflicts status effects.</td>
-                            </tr>
-                            <tr>
-                                <td>5️⃣</td>
-                                <td class="monster-type">Trapper</td>
-                                <td class="monster-role">Area Control</td>
-                                <td class="monster-behavior">Immobile. Continuously emits lasers, flames, or poison. Can throw and place bombs.</td>
-                            </tr>
-                            <tr>
-                                <td>6️⃣</td>
-                                <td class="monster-type">Exploder</td>
-                                <td class="monster-role">Self-Destruct / Chase</td>
-                                <td class="monster-behavior">Pursues the player and detonates at close range, often inflicting fear effects.</td>
-                            </tr>
-                            <tr>
-                                <td>7️⃣</td>
-                                <td class="monster-type">Guardian</td>
-                                <td class="monster-role">Defense / Tank</td>
-                                <td class="monster-behavior">Multiple super armor states, shield counters, slow but heavy strikes.</td>
-                            </tr>
-                            <tr>
-                                <td>8️⃣</td>
-                                <td class="monster-type">Mid / Final Boss</td>
-                                <td class="monster-role">Complex Patterns</td>
-                                <td class="monster-behavior">Multi-phase encounters with chained attacks and cinematic elements.</td>
-                            </tr>
-                        </tbody>
-                    </table>
                 </div>
 
-                <!-- Ashkin Codex -->
-                <div class="ashkin-codex">
-                    <h3 class="codex-title">[Ashkin (Monster) Codex]</h3>
-                    
-                    <p class="text-center text-gray-300 mb-6">
-                        Visual designs and concepts for the monsters of Oz. Each creature tells a story of decay and despair.
+                <!-- 7 Official Monster Cards from assets/images/galery/monstros/ -->
+                <div class="bestiary-grid reveal">
+                    <!-- 1: Munchkin Shreddier -->
+                    <article class="bestiary-card">
+                        <div class="bestiary-card-art"
+                             data-lightbox="assets/images/galery/monstros/1.jfif"
+                             data-lightbox-group="bestiary"
+                             data-title="Munchkin Shreddier — † Gale’s Notes †"
+                             data-desc="Former Murkvale soldiers whose fractured memories leave them slashing endlessly in sorrow and confusion.">
+                            <img src="assets/images/galery/monstros/1.jfif" alt="Munchkin Shreddier">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Read Original Card</span></div>
+                        </div>
+                        <div class="bestiary-card-body">
+                            <div class="bestiary-card-head">
+                                <h3>Munchkin Shreddier</h3>
+                                <span class="ashen-tag">Melee &bull; Murkvale</span>
+                            </div>
+                            <p class="bestiary-quote-line">“…Who gave the order…?”</p>
+                            <p class="lore-text">
+                                When the Murkvale experiments shattered memory, the village’s soldiers were the first to break—tearing ally and enemy together into fractured identity. Unable to remember who commands them, they swing jagged shard-blades without pause, showing neither rage nor resolve—only confusion mixed with sorrow.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- 2: Munchkin Gazer -->
+                    <article class="bestiary-card">
+                        <div class="bestiary-card-art"
+                             data-lightbox="assets/images/galery/monstros/2.png"
+                             data-lightbox-group="bestiary"
+                             data-title="Munchkin Gazer — † Gale’s Notes †"
+                             data-desc="A twisted ranged watcher whose vanished memories collapsed into a single pale, glowing eye.">
+                            <img src="assets/images/galery/monstros/2.png" alt="Munchkin Gazer">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Read Original Card</span></div>
+                        </div>
+                        <div class="bestiary-card-body">
+                            <div class="bestiary-card-head">
+                                <h3>Munchkin Gazer</h3>
+                                <span class="ashen-tag">Ranged &bull; Murkvale</span>
+                            </div>
+                            <p class="bestiary-quote-line">“…Only fading light remains…”</p>
+                            <p class="lore-text">
+                                When memories were torn away in Murkvale, sight vanished first—collapsing everything once watched into a single glowing point. No longer remembering who it protected, the Gazer endlessly scans its surroundings for someone it cannot name, seeing only pale, fading light.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- 3: Munchkin Assaulter -->
+                    <article class="bestiary-card">
+                        <div class="bestiary-card-art"
+                             data-lightbox="assets/images/galery/monstros/3.jfif"
+                             data-lightbox-group="bestiary"
+                             data-title="Munchkin Assaulter — † Gale’s Notes †"
+                             data-desc="Once devoted village shields, now hulking Super Armor chargers driven by twisted loyalty.">
+                            <img src="assets/images/galery/monstros/3.jfif" alt="Munchkin Assaulter">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Read Original Card</span></div>
+                        </div>
+                        <div class="bestiary-card-body">
+                            <div class="bestiary-card-head">
+                                <h3>Munchkin Assaulter</h3>
+                                <span class="ashen-tag crimson">Charging &bull; Tank</span>
+                            </div>
+                            <p class="bestiary-quote-line">“…I was supposed to protect…”</p>
+                            <p class="lore-text">
+                                Once hulking guardians bound to a warm village by unwavering devotion, the witch’s experiments stripped away what they guarded—leaving only twisted loyalty. They charge any unfamiliar presence on instinct, a faint urge to protect still lingering inside their hollow chests.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- 4: Munchkin Watcher -->
+                    <article class="bestiary-card">
+                        <div class="bestiary-card-art"
+                             data-lightbox="assets/images/galery/monstros/4.jfif"
+                             data-lightbox-group="bestiary"
+                             data-title="Munchkin Watcher — † Gale’s Notes †"
+                             data-desc="Hollow-faced sentinels consumed by an obsession with watching every movement in Munchkin Country.">
+                            <img src="assets/images/galery/monstros/4.jfif" alt="Munchkin Watcher">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Read Original Card</span></div>
+                        </div>
+                        <div class="bestiary-card-body">
+                            <div class="bestiary-card-head">
+                                <h3>Munchkin Watcher</h3>
+                                <span class="ashen-tag gold">Sentinel &bull; Darkness</span>
+                            </div>
+                            <p class="bestiary-quote-line">“Seeing is.. meaningless..”</p>
+                            <p class="lore-text">
+                                Having forgotten what they were sworn to watch, only the obsession with watching remains. Hidden within darkness with toothed voids where eyes once were, they cling to their final fragment of vision—and are the first to sense every footstep in Munchkin Country.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- 5: Phantasm Fetus -->
+                    <article class="bestiary-card">
+                        <div class="bestiary-card-art"
+                             data-lightbox="assets/images/galery/monstros/5.jfif"
+                             data-lightbox-group="bestiary"
+                             data-title="Phantasm Fetus — † Gale’s Notes †"
+                             data-desc="An unfinished emotion born from fractured memories that feeds on the fear and loss of others.">
+                            <img src="assets/images/galery/monstros/5.jfif" alt="Phantasm Fetus">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Read Original Card</span></div>
+                        </div>
+                        <div class="bestiary-card-body">
+                            <div class="bestiary-card-head">
+                                <h3>Phantasm Fetus</h3>
+                                <span class="ashen-tag crimson">Ashen Phantasm</span>
+                            </div>
+                            <p class="bestiary-quote-line">“…k…ke…wi…ah…oo…” / “Kii… ah… me… where… am I…?”</p>
+                            <p class="lore-text">
+                                Emotions never allowed to be born drift across Oz as malformed ashen phantasms. Having learned how to cry without possessing a true voice, they feed on fear and loss—yet tremble with unknown longing whenever Dorothy draws near.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- 6: Gloomwing Moth -->
+                    <article class="bestiary-card">
+                        <div class="bestiary-card-art"
+                             data-lightbox="assets/images/galery/monstros/6.png"
+                             data-lightbox-group="bestiary"
+                             data-title="Gloomwing Moth — † Gale’s Notes †"
+                             data-desc="Scatters shimmering euphoric dust that traps minds inside false visions of their happiest memories.">
+                            <img src="assets/images/galery/monstros/6.png" alt="Gloomwing Moth">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Read Original Card</span></div>
+                        </div>
+                        <div class="bestiary-card-body">
+                            <div class="bestiary-card-head">
+                                <h3>Gloomwing Moth</h3>
+                                <span class="ashen-tag gold">Aerial &bull; Illusion</span>
+                            </div>
+                            <p class="bestiary-quote-line">“Sweetness… is poison.”</p>
+                            <p class="lore-text">
+                                Drifting across Ashen Oz, its massive wings scatter shimmering dust that mimics one’s happiest memories. The illusion is dangerously warm—even knowing it is false, travelers pause, close their eyes, and breathe just a little deeper until they forget why they ever wished to wake.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- 7: Crimson Stalker (Full-width feature card on 2-col grid) -->
+                    <article class="bestiary-card" style="grid-column: 1 / -1;">
+                        <div class="dossier-split" style="gap: 0; align-items: stretch;">
+                            <div class="bestiary-card-art" style="border-bottom: none; border-right: 1px solid var(--border-subtle);"
+                                 data-lightbox="assets/images/galery/monstros/7.png"
+                                 data-lightbox-group="bestiary"
+                                 data-title="Crimson Stalker — † Gale’s Notes †"
+                                 data-desc="Born beneath the Blood Lake from congealed blood and unbled emotions. When its eye opens, blood has already been spilled.">
+                                <img src="assets/images/galery/monstros/7.png" alt="Crimson Stalker" style="height: 100%; min-height: 290px;">
+                                <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Read Original Card</span></div>
+                            </div>
+                            <div class="bestiary-card-body" style="justify-content: center;">
+                                <div class="bestiary-card-head">
+                                    <h3>Crimson Stalker</h3>
+                                    <span class="ashen-tag crimson">Aerial Predator &bull; Blood Lake</span>
+                                </div>
+                                <p class="bestiary-quote-line">“…Warm… blood calls…”</p>
+                                <p class="lore-text" style="margin-bottom: 0.85rem;">
+                                    Born beneath the crimson waters of the Blood Lake from congealed blood and emotions that never fully bled away, the Crimson Stalker lies dormant with its stitched lid sealed tight.
+                                </p>
+                                <p class="lore-text">
+                                    The instant a living pulse draws near, its eye snaps open and it surges through the air and red tides alike. The people of the Blood Lake warn: <strong>“When its eye opens, the blood has already been spilled.”</strong>
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Enemy AI Archetypes Table -->
+                <div class="grimoire-panel reveal" style="margin-top: 3rem;">
+                    <span class="room-tag">Tactical Classification</span>
+                    <h3 class="font-display" style="font-size: 1.55rem; margin: 1rem 0 0.5rem;">Ashkin Combat Archetypes</h3>
+                    <p class="text-ash" style="margin: 0 0 1rem;">
+                        Randomized Battle Rooms combine melee, ranged, aerial, and charging archetypes to test your Chain timing and positioning.
                     </p>
-                    
-                    <!-- Monster Gallery (Imagens 35-47) -->
-                    <div class="monster-gallery">
-                        <!-- Card 35: UI Layout - Combat -->
-                        <div class="monster-card expandable-img" data-index="0">
-                            <div class="monster-image-container">
-                                <img src="assets/images/galery/35.png" alt="UI Layout - Combat">
-                                <div class="monster-number">35</div>
-                            </div>
-                        </div>
 
-                        <!-- Card 36: UI Layout - Inventory -->
-                        <div class="monster-card expandable-img" data-index="35">
-                            <div class="monster-image-container">
-                                <img src="assets/images/galery/36.png" alt="UI Layout - Inventory">
-                                <div class="monster-number">36</div>
-                            </div>
-                        </div>
-
-                        <!-- Card 37: Particle Effects - Combat -->
-                        <div class="monster-card expandable-img" data-index="36">
-                            <div class="monster-image-container">
-                                <img src="assets/images/galery/37.png" alt="Particle Effects - Combat">
-                                <div class="monster-number">37</div>
-                            </div>
-                        </div>
-
-                        <!-- Card 38: Lighting Studies -->
-                        <div class="monster-card expandable-img" data-index="37">
-                            <div class="monster-image-container">
-                                <img src="assets/images/galery/38.png" alt="Lighting Studies">
-                                <div class="monster-number">38</div>
-                            </div>
-                        </div>
-
-                        <!-- Card 39: Color Palette -->
-                        <div class="monster-card expandable-img" data-index="38">
-                            <div class="monster-image-container">
-                                <img src="assets/images/galery/39.png" alt="Color Palette">
-                                <div class="monster-number">39</div>
-                            </div>
-                        </div>
-
-                        <!-- Card 40: Character Expressions -->
-                        <div class="monster-card expandable-img" data-index="39">
-                            <div class="monster-image-container">
-                                <img src="assets/images/galery/40.png" alt="Character Expressions">
-                                <div class="monster-number">40</div>
-                            </div>
-                        </div>
-
-                        <!-- Card 41: Environment Mood - Rain -->
-                        <div class="monster-card expandable-img" data-index="40">
-                            <div class="monster-image-container">
-                                <img src="assets/images/galery/41.png" alt="Environment Mood - Rain">
-                                <div class="monster-number">41</div>
-                            </div>
-                        </div>
-
-                        <!-- Card 42: Environment Mood - Storm -->
-                        <div class="monster-card expandable-img" data-index="41">
-                            <div class="monster-image-container">
-                                <img src="assets/images/galery/42.png" alt="Environment Mood - Storm">
-                                <div class="monster-number">42</div>
-                            </div>
-                        </div>
-
-                        <!-- Card 43: Environment Mood - Ruins -->
-                        <div class="monster-card expandable-img" data-index="42">
-                            <div class="monster-image-container">
-                                <img src="assets/images/galery/43.png" alt="Environment Mood - Ruins">
-                                <div class="monster-number">43</div>
-                            </div>
-                        </div>
-
-                        <!-- Card 44: Promotional Art 1 -->
-                        <div class="monster-card expandable-img" data-index="43">
-                            <div class="monster-image-container">
-                                <img src="assets/images/galery/44.png" alt="Promotional Art 1">
-                                <div class="monster-number">44</div>
-                            </div>
-                        </div>
-
-                        <!-- Card 45: Promotional Art 2 -->
-                        <div class="monster-card expandable-img" data-index="44">
-                            <div class="monster-image-container">
-                                <img src="assets/images/galery/45.png" alt="Promotional Art 2">
-                                <div class="monster-number">45</div>
-                            </div>
-                        </div>
-
-                        <!-- Card 46: Development Progress -->
-                        <div class="monster-card expandable-img" data-index="45">
-                            <div class="monster-image-container">
-                                <img src="assets/images/galery/46.png" alt="Development Progress">
-                                <div class="monster-number">46</div>
-                            </div>
-                        </div>
-
-                        <!-- Card 47: Title Screen Concept -->
-                        <div class="monster-card expandable-img" data-index="46">
-                            <div class="monster-image-container">
-                                <img src="assets/images/galery/47.png" alt="Title Screen Concept">
-                                <div class="monster-number">47</div>
-                            </div>
-                        </div>
+                    <div class="archetype-table-wrap">
+                        <table class="archetype-table">
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Archetype</th>
+                                    <th>Primary Role</th>
+                                    <th>Combat Style &amp; AI Behavior</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="text-gold font-heading">I</td>
+                                    <td><strong>Berserker</strong></td>
+                                    <td class="text-emerald">Frontline Pressure</td>
+                                    <td>Charges straight through attacks with Super Armor; lure into walls to induce self-stun.</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-gold font-heading">II</td>
+                                    <td><strong>Soldier</strong></td>
+                                    <td class="text-emerald">Mid-Range Melee</td>
+                                    <td>Fast 2–3 hit blade combos ideal for Umbrella Parries and lethal Riposte counters.</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-gold font-heading">III</td>
+                                    <td><strong>Scouter</strong></td>
+                                    <td class="text-emerald">Ranged Harassment</td>
+                                    <td>Holds elevated platforms, fires energy projectiles, and retreats—punish via Dreamcatcher Chain.</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-gold font-heading">IV</td>
+                                    <td><strong>Invoker</strong></td>
+                                    <td class="text-emerald">Control / Summoning</td>
+                                    <td>Stationary caster deploying sigils, status curses, and reinforcements unless interrupted.</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-gold font-heading">V</td>
+                                    <td><strong>Trapper</strong></td>
+                                    <td class="text-emerald">Area Denial</td>
+                                    <td>Emits sustained beams, flames, or toxic hazards while seeding explosive traps across lanes.</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-gold font-heading">VI</td>
+                                    <td><strong>Exploder</strong></td>
+                                    <td class="text-emerald">Pursuit / Detonation</td>
+                                    <td>Relentlessly chases Dorothy and detonates at close range, often inflicting fear disruption.</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-gold font-heading">VII</td>
+                                    <td><strong>Guardian</strong></td>
+                                    <td class="text-emerald">Defense / Tank</td>
+                                    <td>Layered Super Armor and heavy shield counters requiring Chain flank or Soul Pact breaks.</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-gold font-heading">VIII</td>
+                                    <td><strong>Mid / Final Boss</strong></td>
+                                    <td class="text-crimson">Multi-Phase Gauntlet</td>
+                                    <td>2–3 escalating phases with environmental gimmicks, weak-point Chain Finishers, and Soul Rites.</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
         </section>
     </main>
-    
+
     <!-- Footer -->
-    <footer>
-        <div class="section-container">
-            <div class="logo-style" style="font-size: 1.5rem;">The Ashen OZ</div>
-            <p class="text-gray-400 text-sm mt-2">© 2024 Ashbone Games. All rights reserved.</p>
-            <p class="text-gray-500 text-xs mt-2">Official email: ashbonegames@gmail.com</p>
-            
-            <div class="footer-links mt-4">
-                <a href="index.html#home">Home</a>
-                <a href="characters.html">Characters</a>
-                <a href="team-contact.html">Team & Contact</a>
-                <a href="#bestiary">Bestiary</a>
+    <footer class="site-footer">
+        <div class="footer-banner">
+            <div class="footer-banner-cta">
+                <p class="footer-banner-quote">“One beat too slow, you’re devoured. One beat too fast, you tear them apart.”</p>
+                <div style="display: flex; gap: 0.85rem; flex-wrap: wrap; justify-content: center;">
+                    <a href="galery.html" class="btn btn-primary"><i class="fas fa-images"></i> Explore Organized Gallery</a>
+                    <a href="https://store.steampowered.com/app/4375420/" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fab fa-steam"></i> Wishlist on Steam</a>
+                </div>
             </div>
+        </div>
+
+        <div class="footer-body">
+            <div class="footer-col">
+                <img src="assets/images/galery/logo.webp" alt="Ashbone Games" class="footer-logo-img">
+                <p class="text-ash" style="font-size: 0.96rem; margin: 0;">
+                    All character profiles, combat schematics, and <em>† Gale’s Notes †</em> entries curated directly from official <strong>The Ashen OZ</strong> assets.
+                </p>
+                <div class="footer-socials">
+                    <a class="social-pill" href="https://x.com/OzAshborne" target="_blank" rel="noopener"><i class="fab fa-x-twitter"></i> @OzAshborne</a>
+                    <a class="social-pill" href="https://discord.gg/5bvgyKB48U" target="_blank" rel="noopener"><i class="fab fa-discord"></i> Discord</a>
+                    <a class="social-pill" href="https://store.steampowered.com/app/4375420/" target="_blank" rel="noopener"><i class="fab fa-steam"></i> Steam</a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>On This Page</h4>
+                <ul>
+                    <li><a href="#dorothy">Dorothy Ashborne &amp; Toto</a></li>
+                    <li><a href="#combat">Combat &amp; Chained System</a></li>
+                    <li><a href="#dice">Ashen Dice &amp; Assembly Kit</a></li>
+                    <li><a href="#bosses">Bosses of Oz</a></li>
+                    <li><a href="#bestiary">Ashkin Bestiary</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Site Directory</h4>
+                <ul>
+                    <li><a href="index.html">Home &amp; Story</a></li>
+                    <li><a href="galery.html">Art &amp; Media Gallery</a></li>
+                    <li><a href="team-contact.html">Team &amp; Contact</a></li>
+                    <li><a href="mailto:ashbonegames@gmail.com">ashbonegames@gmail.com</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 Ashbone Games. All rights reserved.</span>
+            <span>The Ashen OZ &bull; Characters, Combat &amp; Bestiary</span>
         </div>
     </footer>
 
-    <!-- Modal para Expandir Imagem -->
-    <div id="imageModal" class="modal">
-        <div class="modal-content">
-            <span class="modal-close">&times;</span>
-            <img id="modalImage" src="" alt="Expanded Image">
-            <div class="modal-info">
-                <span id="modalTitle"></span>
-                <span id="modalNumber"></span>
-            </div>
-        </div>
-    </div>
-
-
-    <script>
-    // Dados das imagens da página Characters
-    const characterImagesData = [
-        { title: "Dorothy — The Real World", number: "31", src: "assets/images/galery/31.png", alt: "Dorothy - The Real World" },
-        { title: "Dorothy — The World of Oz", number: "4", src: "assets/images/galery/4.png", alt: "Dorothy — The World of Oz" },
-        { title: "Dorothy Character Art", number: "49", src: "assets/images/galery/49.png", alt: "Dorothy Character Art" },
-        { title: "Dorothy Ashborne - Character Design", number: "34", src: "assets/images/galery/34.png", alt: "Dorothy Ashborne - Character Design" },
-        { title: "Witch's Umbrella - Basic Combo", number: "5", src: "assets/images/galery/5.png", alt: "Witch's Umbrella - Basic Combo" },
-        { title: "Combat Flow Mechanics", number: "7", src: "assets/images/galery/7.png", alt: "Combat Flow Mechanics" },
-        { title: "Blood Shoes - Movement Equipment", number: "50", src: "assets/images/galery/50.png", alt: "Blood Shoes - Movement Equipment" },
-        { title: "Weapon Switching System", number: "23", src: "assets/images/galery/23.png", alt: "Weapon Switching System" },
-        { title: "Chained System - Core Mechanic", number: "51", src: "assets/images/galery/51.png", alt: "Chained System - Core Mechanic" },
-        { title: "Chained Attack", number: "16", src: "assets/images/galery/16.png", alt: "Chained Attack" },
-        { title: "Dreamcatcher System", number: "52", src: "assets/images/galery/52.png", alt: "Dreamcatcher System" },
-        { title: "Chain Movement", number: "53", src: "assets/images/galery/53.png", alt: "Chain Movement" },
-        { title: "The Ashen Die", number: "29", src: "assets/images/galery/29.png", alt: "The Ashen Die" },
-        { title: "Phantom Die Face", number: "30", src: "assets/images/galery/30.png", alt: "Phantom Die Face" },
-        { title: "Combat Room", number: "19", src: "assets/images/galery/19.png", alt: "Combat Room" },
-        { title: "Exploration Room", number: "20", src: "assets/images/galery/20.png", alt: "Exploration Room" },
-        { title: "Event Room", number: "21", src: "assets/images/galery/21.png", alt: "Event Room" },
-        { title: "Mini-Boss Room", number: "22", src: "assets/images/galery/22.png", alt: "Mini-Boss Room" },
-        { title: "Mini-Boss Variation 1", number: "54", src: "assets/images/galery/54.png", alt: "Mini-Boss Variation 1" },
-        { title: "Mini-Boss Variation 2", number: "55", src: "assets/images/galery/55.png", alt: "Mini-Boss Variation 2" },
-        { title: "Soul Pact System", number: "23", src: "assets/images/galery/23.png", alt: "Soul Pact System" },
-        { title: "Boss Room - Phase 1", number: "24", src: "assets/images/galery/24.png", alt: "Boss Room - Phase 1" },
-        { title: "Boss Room - Phase 2", number: "25", src: "assets/images/galery/25.png", alt: "Boss Room - Phase 2" },
-        { title: "Boss Design Concepts", number: "26", src: "assets/images/galery/26.png", alt: "Boss Design Concepts" },
-        { title: "Environmental Boss Battle", number: "56", src: "assets/images/galery/56.png", alt: "Environmental Boss Battle" },
-        { title: "Final Phase Mechanics", number: "27", src: "assets/images/galery/27.png", alt: "Final Phase Mechanics" },
-        { title: "Purification Sequence", number: "57", src: "assets/images/galery/57.png", alt: "Purification Sequence" }
-    ];
-
-    // Dados das imagens do Bestiary (35-47)
-    const bestiaryImagesData = [
-        { title: "UI Layout - Combat", number: "35", src: "assets/images/galery/35.png", alt: "UI Layout - Combat" },
-        { title: "UI Layout - Inventory", number: "36", src: "assets/images/galery/36.png", alt: "UI Layout - Inventory" },
-        { title: "Particle Effects - Combat", number: "37", src: "assets/images/galery/37.png", alt: "Particle Effects - Combat" },
-        { title: "Lighting Studies", number: "38", src: "assets/images/galery/38.png", alt: "Lighting Studies" },
-        { title: "Color Palette", number: "39", src: "assets/images/galery/39.png", alt: "Color Palette" },
-        { title: "Character Expressions", number: "40", src: "assets/images/galery/40.png", alt: "Character Expressions" },
-        { title: "Environment Mood - Rain", number: "41", src: "assets/images/galery/41.png", alt: "Environment Mood - Rain" },
-        { title: "Environment Mood - Storm", number: "42", src: "assets/images/galery/42.png", alt: "Environment Mood - Storm" },
-        { title: "Environment Mood - Ruins", number: "43", src: "assets/images/galery/43.png", alt: "Environment Mood - Ruins" },
-        { title: "Promotional Art 1", number: "44", src: "assets/images/galery/44.png", alt: "Promotional Art 1" },
-        { title: "Promotional Art 2", number: "45", src: "assets/images/galery/45.png", alt: "Promotional Art 2" },
-        { title: "Development Progress", number: "46", src: "assets/images/galery/46.png", alt: "Development Progress" },
-        { title: "Title Screen Concept", number: "47", src: "assets/images/galery/47.png", alt: "Title Screen Concept" }
-    ];
-
-    // Elementos DOM
-    const modal = document.getElementById('imageModal');
-    const modalImg = document.getElementById('modalImage');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalNumber = document.getElementById('modalNumber');
-    const closeBtn = document.querySelector('.modal-close');
-    
-    // Abrir modal para imagens de personagens
-    function openCharacterModal(index) {
-        if (characterImagesData[index]) {
-            modalImg.src = characterImagesData[index].src;
-            modalTitle.textContent = characterImagesData[index].title;
-            modalNumber.textContent = "Image #" + characterImagesData[index].number;
-            modal.style.display = 'flex';
-            document.body.style.overflow = 'hidden';
-        }
-    }
-    
-    // Abrir modal para imagens do bestiary
-    function openBestiaryModal(index) {
-        if (bestiaryImagesData[index]) {
-            modalImg.src = bestiaryImagesData[index].src;
-            modalTitle.textContent = bestiaryImagesData[index].title;
-            modalNumber.textContent = "Image #" + bestiaryImagesData[index].number;
-            modal.style.display = 'flex';
-            document.body.style.overflow = 'hidden';
-        }
-    }
-    
-    // Event listeners para imagens de personagens
-    document.querySelectorAll('.expandable-char').forEach(element => {
-        element.addEventListener('click', function(e) {
-            e.stopPropagation();
-            const index = parseInt(this.getAttribute('data-index'));
-            if (!isNaN(index) && index >= 0 && index < characterImagesData.length) {
-                openCharacterModal(index);
-            }
-        });
-    });
-    
-    // Event listeners para imagens do bestiary
-    document.querySelectorAll('.expandable-img').forEach(element => {
-        element.addEventListener('click', function(e) {
-            e.stopPropagation();
-            const index = parseInt(this.getAttribute('data-index'));
-            if (!isNaN(index) && index >= 0) {
-                // Para o bestiary, precisamos mapear o índice
-                // As imagens do bestiary começam no índice 0 (imagem 35)
-                if (index >= 34) { // 34 corresponde à imagem 35
-                    const bestiaryIndex = index - 34;
-                    if (bestiaryIndex >= 0 && bestiaryIndex < bestiaryImagesData.length) {
-                        openBestiaryModal(bestiaryIndex);
-                    }
-                }
-            }
-        });
-    });
-    
-    // Fechar modal
-    closeBtn.addEventListener('click', function() {
-        modal.style.display = 'none';
-        document.body.style.overflow = 'auto';
-    });
-    
-    // Fechar ao clicar fora
-    modal.addEventListener('click', function(e) {
-        if (e.target === modal) {
-            modal.style.display = 'none';
-            document.body.style.overflow = 'auto';
-        }
-    });
-    
-    // Fechar com ESC
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && modal.style.display === 'flex') {
-            modal.style.display = 'none';
-            document.body.style.overflow = 'auto';
-        }
-    });
-
-    // Navegação ativa
-    document.addEventListener('DOMContentLoaded', function() {
-        console.log('Characters page loaded');
-        
-        // Ativar link ativo na navegação
-        const currentPage = window.location.pathname.split('/').pop();
-        const navLinks = document.querySelectorAll('.nav-links a');
-        
-        navLinks.forEach(link => {
-            const href = link.getAttribute('href');
-            if (href === currentPage || (currentPage === 'characters.html' && href === 'characters.html')) {
-                link.classList.add('active');
-            } else {
-                link.classList.remove('active');
-            }
-        });
-
-        // Navegação suave para âncoras
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                const href = this.getAttribute('href');
-                if (href !== '#') {
-                    e.preventDefault();
-                    const targetElement = document.querySelector(href);
-                    if (targetElement) {
-                        window.scrollTo({
-                            top: targetElement.offsetTop - 80,
-                            behavior: 'smooth'
-                        });
-                    }
-                }
-            });
-        });
-    });
-    // Função unificada
-    function openModal(index, isBestiary = false) {
-        const data = isBestiary ? bestiaryImagesData : characterImagesData;
-        if (data[index]) {
-            modalImg.src = data[index].src;
-            modalTitle.textContent = data[index].title;
-            modalNumber.textContent = "Image #" + data[index].number;
-            modal.style.display = 'flex';
-            document.body.style.overflow = 'hidden';
-        }
-    }
-
-    // Event listeners
-    document.querySelectorAll('.expandable-char').forEach(element => {
-        element.addEventListener('click', function(e) {
-            e.stopPropagation();
-            const index = parseInt(this.getAttribute('data-index'));
-            if (!isNaN(index)) {
-                openModal(index, false); // false para character images
-            }
-        });
-    });
-
-    document.querySelectorAll('.expandable-img').forEach(element => {
-        element.addEventListener('click', function(e) {
-            e.stopPropagation();
-            const index = parseInt(this.getAttribute('data-index'));
-            if (!isNaN(index)) {
-                openModal(index, true); // true para bestiary images
-            }
-        });
-    });
-</script>
+    <script src="assets/js/ashen-core.js"></script>
 </body>
 </html>
