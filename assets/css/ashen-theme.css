@@ -89,7 +89,13 @@ body::before {
     background-size: 24px 24px;
 }
 
-img, video {
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+video {
     max-width: 100%;
     display: block;
 }
