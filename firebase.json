@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "theoz-20c18",
     "public": ".",
     "ignore": [
       "firebase.json",
