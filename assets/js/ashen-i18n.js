@@ -47,8 +47,8 @@
         'Home': { pt: 'Início', ja: 'ホーム' },
         'Dispatches': { pt: 'Anúncios', ja: '公式告知' },
         'Overview': { pt: 'Visão Geral', ja: 'ゲーム概要' },
-        'Lore & Story': { pt: 'História & Lore', ja: '物語・世界観' },
-        'Characters & Combat': { pt: 'Personagens & Combate', ja: 'キャラ＆戦闘' },
+        'Lore & Story': { pt: 'História', ja: '物語・世界観' },
+        'Characters & Combat': { pt: 'Personagens', ja: 'キャラ＆戦闘' },
         'Combat': { pt: 'Combate', ja: '戦闘' },
         'Ashen Dice': { pt: 'Dado Cinzento', ja: '灰色のダイス' },
         'Bosses': { pt: 'Chefes', ja: 'ボス' },
@@ -66,8 +66,8 @@
         'Bosses of Oz': { pt: 'Chefes de Oz', ja: 'オズのボスたち' },
         'Ashkin Bestiary': { pt: 'Bestiário Ashkin', ja: 'アッシュキン図鑑' },
         '<i class="fab fa-steam"></i> Wishlist': {
-            pt: '<i class="fab fa-steam"></i> Lista de Desejos',
-            ja: '<i class="fab fa-steam"></i> ウィッシュリスト'
+            pt: '<i class="fab fa-steam"></i> Desejos',
+            ja: '<i class="fab fa-steam"></i> 登録'
         },
         '<i class="fab fa-steam"></i> Wishlist on Steam': {
             pt: '<i class="fab fa-steam"></i> Adicionar na Steam',
@@ -102,6 +102,15 @@
         'Press & Collaborations': { pt: 'Imprensa e Colaborações', ja: '取材・コラボレーション' },
         'Dorothy Ashborne & Toto': { pt: 'Dorothy Ashborne & Toto', ja: 'ドロシー・アッシュボーン＆トト' },
         'Combat & Chained System': { pt: 'Combate & Sistema Chained', ja: '戦闘＆チェインシステム' },
+        'Combat & The Chained System': { pt: 'Combate & o Sistema Chained', ja: '戦闘＆チェインシステム' },
+        '1,500': { pt: '1.500', ja: '1,500' },
+        'Munchkin Shreddier': { pt: 'Munchkin Shreddier', ja: 'マンチキン・シュレッダー' },
+        'Munchkin Gazer': { pt: 'Munchkin Gazer', ja: 'マンチキン・ゲイザー' },
+        'Munchkin Assaulter': { pt: 'Munchkin Assaulter', ja: 'マンチキン・アサルター' },
+        'Munchkin Watcher': { pt: 'Munchkin Watcher', ja: 'マンチキン・ウォッチャー' },
+        'Phantasm Fetus': { pt: 'Feto Fantasma', ja: 'ファンタズム・フィータス' },
+        'Gloomwing Moth': { pt: 'Mariposa Asa-Sombria', ja: 'グルームウィング・モス' },
+        'Crimson Stalker': { pt: 'Espreitador Carmesim', ja: 'クリムゾン・ストーカー' },
         'Home & Story': { pt: 'Início e História', ja: 'ホーム＆ストーリー' },
         'Home & Prologue': { pt: 'Início e Prólogo', ja: 'ホーム＆プロローグ' },
         'Organized Art Gallery': { pt: 'Galeria de Arte Organizada', ja: '公式アートギャラリー' },
@@ -1621,7 +1630,7 @@
         }
     };
 
-    const TARGET_SELECTOR = 'h1, h2, h3, h4, p, li, th, td, blockquote, label, option, a, button, span, div';
+    const TARGET_SELECTOR = 'h1, h2, h3, h4, p, li, th, td, blockquote, label, option, a, button, span, div, strong';
     const BLOCK_CHILD_RE = /<(div|section|article|table|ul|ol|p|h[1-4]|li|blockquote|form|video|img|input|select|textarea)\b/i;
 
     let currentLang = 'en';
@@ -1694,18 +1703,6 @@
             } else {
                 navActions.appendChild(sw);
             }
-        }
-
-        const drawer = document.getElementById('mobileDrawer');
-        if (drawer && !drawer.querySelector('.mobile-lang-row')) {
-            const row = document.createElement('div');
-            row.className = 'mobile-lang-row';
-            const lbl = document.createElement('span');
-            lbl.className = 'mobile-lang-label';
-            lbl.textContent = 'Language';
-            row.appendChild(lbl);
-            row.appendChild(buildSwitcher());
-            drawer.insertBefore(row, drawer.firstChild);
         }
     }
 

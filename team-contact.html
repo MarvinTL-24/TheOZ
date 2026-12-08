@@ -772,15 +772,33 @@
             const notice = document.getElementById('formNotice');
             const copyBtn = document.getElementById('copyEmailBtn');
 
+            let lastNoticeKey = null;
+
+            function showNotice(key) {
+                lastNoticeKey = key;
+                const ui = window.AshenI18n ? window.AshenI18n.ui() : null;
+                if (key === 'copied') {
+                    notice.innerHTML = `<i class="fas fa-check text-emerald"></i> ${ui ? ui.copied : 'Copied <strong>ashbonegames@gmail.com</strong> to clipboard.'}`;
+                } else if (key === 'emailFallback') {
+                    notice.innerHTML = ui ? ui.emailFallback : 'Official studio email: <strong>ashbonegames@gmail.com</strong>';
+                } else if (key === 'draftReady') {
+                    notice.innerHTML = `<i class="fas fa-feather-pointed text-emerald"></i> ${ui ? ui.draftReady : 'Your email draft to <strong>ashbonegames@gmail.com</strong> is ready in your mail app. Thank you for reaching out!'}`;
+                }
+                notice.classList.add('show');
+            }
+
+            window.addEventListener('ashen:langchange', () => {
+                if (lastNoticeKey && notice.classList.contains('show')) {
+                    showNotice(lastNoticeKey);
+                }
+            });
+
             if (copyBtn) {
                 copyBtn.addEventListener('click', () => {
-                    const ui = window.AshenI18n ? window.AshenI18n.ui() : null;
                     navigator.clipboard.writeText('ashbonegames@gmail.com').then(() => {
-                        notice.innerHTML = `<i class="fas fa-check text-emerald"></i> ${ui ? ui.copied : 'Copied <strong>ashbonegames@gmail.com</strong> to clipboard.'}`;
-                        notice.classList.add('show');
+                        showNotice('copied');
                     }).catch(() => {
-                        notice.innerHTML = ui ? ui.emailFallback : 'Official studio email: <strong>ashbonegames@gmail.com</strong>';
-                        notice.classList.add('show');
+                        showNotice('emailFallback');
                     });
                 });
             }
@@ -788,7 +806,6 @@
             if (form) {
                 form.addEventListener('submit', (e) => {
                     e.preventDefault();
-                    const ui = window.AshenI18n ? window.AshenI18n.ui() : null;
                     const name = document.getElementById('senderName').value.trim();
                     const email = document.getElementById('senderEmail').value.trim();
                     const cat = document.getElementById('inquiryType').value;
@@ -799,8 +816,7 @@
                     const mailBody = encodeURIComponent(`Name: ${name}\nReply Email: ${email}\nCategory: ${cat}\n\n${msg}`);
                     window.location.href = `mailto:ashbonegames@gmail.com?subject=${mailSubject}&body=${mailBody}`;
 
-                    notice.innerHTML = `<i class="fas fa-feather-pointed text-emerald"></i> ${ui ? ui.draftReady : 'Your email draft to <strong>ashbonegames@gmail.com</strong> is ready in your mail app. Thank you for reaching out!'}`;
-                    notice.classList.add('show');
+                    showNotice('draftReady');
                 });
             }
         })();

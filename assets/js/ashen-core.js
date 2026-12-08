@@ -74,14 +74,26 @@
         const toggle = document.getElementById('navToggle');
         const drawer = document.getElementById('mobileDrawer');
 
+        function syncDrawerPosition() {
+            if (!nav || !drawer) return;
+            const bottom = Math.max(0, Math.round(nav.getBoundingClientRect().bottom));
+            drawer.style.top = bottom + 'px';
+            drawer.style.maxHeight = `calc(100vh - ${bottom}px)`;
+        }
+
         if (nav) {
             window.addEventListener('scroll', () => {
                 nav.classList.toggle('scrolled', window.scrollY > 24);
+                if (drawer && drawer.classList.contains('open')) syncDrawerPosition();
             }, { passive: true });
+            window.addEventListener('resize', () => {
+                if (drawer && drawer.classList.contains('open')) syncDrawerPosition();
+            });
         }
 
         if (toggle && drawer) {
             toggle.addEventListener('click', () => {
+                syncDrawerPosition();
                 const isOpen = drawer.classList.toggle('open');
                 toggle.setAttribute('aria-expanded', String(isOpen));
                 toggle.innerHTML = isOpen
