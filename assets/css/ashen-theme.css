@@ -319,6 +319,85 @@ strong {
     gap: 0.65rem;
 }
 
+/* Language Switcher (ENG / BR / JPN) */
+.lang-switcher {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(8, 14, 12, 0.9);
+    border: 1px solid var(--border-ornate);
+    border-radius: var(--radius-sm);
+    padding: 2px;
+    gap: 2px;
+}
+
+.lang-btn {
+    background: transparent;
+    border: none;
+    color: var(--ash-muted);
+    font-family: var(--font-heading);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    padding: 0.34rem 0.52rem;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition);
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.lang-btn:hover {
+    color: var(--parchment);
+}
+
+.lang-btn.active {
+    background: linear-gradient(135deg, #134436, #1d6b54);
+    color: #fff;
+    box-shadow: 0 0 10px rgba(38, 212, 149, 0.25);
+}
+
+.mobile-lang-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.5rem 0.85rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.mobile-lang-row span {
+    font-family: var(--font-heading);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+}
+
+/* Japanese literary serif harmonization (preserves layout & proportions) */
+html[lang="ja"] body {
+    font-family: 'Noto Serif JP', var(--font-body), serif;
+}
+
+html[lang="ja"] .font-display,
+html[lang="ja"] .hero-title,
+html[lang="ja"] .section-title,
+html[lang="ja"] .nav-brand-title {
+    font-family: 'Cinzel Decorative', 'Noto Serif JP', serif;
+}
+
+html[lang="ja"] .font-heading,
+html[lang="ja"] .nav-links a,
+html[lang="ja"] .btn,
+html[lang="ja"] .section-kicker {
+    font-family: 'Cinzel', 'Noto Serif JP', serif;
+    letter-spacing: 0.06em;
+}
+
+html[lang="ja"] .font-quote,
+html[lang="ja"] .section-subtitle,
+html[lang="ja"] .hero-epigraph {
+    font-family: 'Cormorant Garamond', 'Noto Serif JP', serif;
+    font-style: normal;
+}
+
 .nav-toggle {
     display: none;
     background: transparent;
@@ -1134,7 +1213,17 @@ strong {
 }
 
 /* ===== RESPONSIVE ===== */
-@media (max-width: 960px) {
+@media (max-width: 1200px) {
+    .nav-links {
+        gap: 1.05rem;
+    }
+    .nav-links a {
+        font-size: 0.74rem;
+        letter-spacing: 0.1em;
+    }
+}
+
+@media (max-width: 1040px) {
     .nav-links,
     .nav-actions .btn-steam-nav {
         display: none;
@@ -1149,6 +1238,17 @@ strong {
 }
 
 @media (max-width: 640px) {
+    .nav-inner {
+        padding: 0 0.9rem;
+        gap: 0.6rem;
+    }
+    .nav-brand-title {
+        font-size: 1.05rem;
+    }
+    .lang-btn {
+        font-size: 0.62rem;
+        padding: 0.3rem 0.42rem;
+    }
     .themed-section {
         padding: 4rem 1.1rem;
     }
