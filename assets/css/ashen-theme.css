@@ -1089,6 +1089,19 @@ html[lang="ja"] .hero-epigraph {
     overflow: hidden;
 }
 
+/* Screen-reader only utility */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 .footer-banner {
     position: relative;
     width: 100%;
@@ -1096,7 +1109,7 @@ html[lang="ja"] .hero-epigraph {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-image: url('../images/galery/footee.png');
+    background-color: #0a1210;
     background-size: cover;
     background-position: center;
     border-bottom: 1px solid var(--border-subtle);
@@ -1146,6 +1159,8 @@ html[lang="ja"] .hero-epigraph {
     margin-bottom: 0.9rem;
 }
 
+.footer-col h2,
+.footer-col h3,
 .footer-col h4 {
     font-family: var(--font-heading);
     font-size: 0.82rem;

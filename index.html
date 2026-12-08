@@ -5,14 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Ashen OZ — Fast-Paced Action Grimdark Roguelite | Ashbone Games</title>
     <meta name="description" content="The Oz you knew is gone. The Ashen OZ is a fast-paced 2D grimdark action roguelite by Ashbone Games, reimagining L. Frank Baum's Oz through memory, despair, and fluid chained combat.">
-    <link rel="icon" type="image/png" href="assets/images/galery/dorothy/icon.png">
+    <link rel="icon" type="image/png" __FAV_KEEP__="assets/images/web/dorothy/icon.webp">
 
     <!-- Fonts matching the official artwork & grimoire aesthetic -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/ashen-theme.css">
+    <link rel="preload" as="image" href="assets/images/web/blackground%20oficial.webp" fetchpriority="high">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    </noscript>
+    <link rel="stylesheet" href="assets/css/ashen-theme.min.css">
 
     <style>
         /* ===== INDEX-SPECIFIC LAYOUTS ===== */
@@ -516,7 +522,7 @@
     <nav class="site-nav">
         <div class="nav-inner">
             <a href="index.html" class="nav-brand">
-                <img src="assets/images/galery/dorothy/icon.png" alt="Dorothy Ashborne" class="nav-brand-icon">
+                <img src="assets/images/web/dorothy/icon.webp" alt="Dorothy Ashborne" class="nav-brand-icon" width="95" height="96" decoding="async">
                 <div class="nav-brand-text">
                     <span class="nav-brand-title">The Ashen OZ</span>
                     <span class="nav-brand-sub">Ashbone Games</span>
@@ -561,7 +567,7 @@
     <main>
         <!-- ==================== HERO SECTION ==================== -->
         <section id="home" class="themed-section hero-section">
-            <div class="section-bg bg-hero" style="background-image: url('assets/images/galery/blackground%20oficial.png');"></div>
+            <div class="section-bg bg-hero" style="background-image: url('assets/images/web/blackground%20oficial.webp');"></div>
             <div class="section-vignette vignette-hero"></div>
 
             <div class="container">
@@ -587,7 +593,7 @@
                         </div>
 
                         <div class="hero-studio-mark">
-                            <img src="assets/images/galery/logo.webp" alt="Ashbone Games Logo">
+                            <img src="assets/images/web/logo.webp" alt="Ashbone Games Logo" width="720" height="249" decoding="async">
                             <span>Developed by Ashbone Games &bull; Unity 6 &bull; PC (Steam)</span>
                         </div>
                     </div>
@@ -600,7 +606,7 @@
                         </div>
 
                         <div class="hero-video-wrap">
-                            <video controls playsinline preload="metadata" poster="assets/images/galery/blackground%20oficial.png">
+                            <video controls playsinline preload="none" poster="assets/images/web/blackground%20oficial.webp">
                                 <source src="assets/images/galery/apresenta%C3%A7%C3%A3o.mp4" type="video/mp4">
                                 Your browser does not support HTML5 video.
                             </video>
@@ -631,7 +637,7 @@
 
         <!-- ==================== OFFICIAL DISPATCHES (@OzAshborne) ==================== -->
         <section id="dispatches" class="themed-section">
-            <div class="section-bg" style="background-image: url('assets/images/galery/cenas/4.png');"></div>
+            <div class="section-bg" data-bg="assets/images/web/cenas/4.webp"></div>
             <div class="section-vignette"></div>
 
             <div class="container">
@@ -649,7 +655,7 @@
                         <div>
                             <div class="dispatch-meta">
                                 <div class="dispatch-author">
-                                    <img src="assets/images/galery/dorothy/icon.png" alt="@OzAshborne">
+                                    <img src="assets/images/web/dorothy/icon.webp" alt="@OzAshborne" width="95" height="96" loading="lazy" decoding="async">
                                     <div>
                                         <div class="dispatch-handle">Ash | @OzAshborne</div>
                                         <div class="dispatch-date">Dec 30, 2025 &bull; Where It Began</div>
@@ -676,7 +682,7 @@
                         <div>
                             <div class="dispatch-meta">
                                 <div class="dispatch-author">
-                                    <img src="assets/images/galery/dorothy/icon.png" alt="@OzAshborne">
+                                    <img src="assets/images/web/dorothy/icon.webp" alt="@OzAshborne" width="95" height="96" loading="lazy" decoding="async">
                                     <div>
                                         <div class="dispatch-handle">The Ashen OZ | @OzAshborne</div>
                                         <div class="dispatch-date">Dec 7, 2026 &bull; Playtest Launch</div>
@@ -703,7 +709,7 @@
                         <div>
                             <div class="dispatch-meta">
                                 <div class="dispatch-author">
-                                    <img src="assets/images/galery/dorothy/icon.png" alt="@OzAshborne">
+                                    <img src="assets/images/web/dorothy/icon.webp" alt="@OzAshborne" width="95" height="96" loading="lazy" decoding="async">
                                     <div>
                                         <div class="dispatch-handle">The Ashen OZ | @OzAshborne</div>
                                         <div class="dispatch-date">Dec 7–8, 2026 &bull; Milestone &amp; Hotfix</div>
@@ -728,7 +734,7 @@
                 <!-- Community Spotlight: Video Showcase + Discord QR + Thank You Ozians -->
                 <div class="community-split reveal">
                     <div class="video-showcase-card">
-                        <video controls playsinline preload="metadata" poster="assets/images/galery/agradecimento.png">
+                        <video controls playsinline preload="none" poster="assets/images/web/agradecimento.webp">
                             <source src="assets/images/galery/conquista.mp4" type="video/mp4">
                             Your browser does not support HTML5 video.
                         </video>
@@ -755,7 +761,7 @@
                                  data-lightbox="assets/images/galery/disc.avif"
                                  data-lightbox-group="community"
                                  data-title="1st Closed Playtest on Discord"
-                                 data-desc="Scan the official QR code or join discord.gg/5bvgyKB48U for playtest keys, devlogs, and community rewards.">
+                                 data-desc="Scan the official QR code or join discord.gg/5bvgyKB48U for playtest keys, devlogs, and community rewards." width="960" height="240" loading="lazy" decoding="async">
                             <div class="discord-promo-body">
                                 <div>
                                     <strong class="font-heading" style="font-size: 0.92rem; color: var(--emerald);">Official Ozians Discord</strong>
@@ -767,11 +773,11 @@
 
                         <div class="media-card" style="flex: 1;">
                             <div class="media-thumb"
-                                 data-lightbox="assets/images/galery/agradecimento.png"
+                                 data-lightbox="assets/images/web/agradecimento.webp"
                                  data-lightbox-group="community"
                                  data-title="Thank You, Ozians!"
                                  data-desc="Official thank-you illustration by Ashbone Games celebrating our growing community of Ozians.">
-                                <img src="assets/images/galery/agradecimento.png" alt="Thank You Ozians">
+                                <img src="assets/images/web/agradecimento.webp" alt="Thank You Ozians" width="786" height="512" loading="lazy" decoding="async">
                                 <div class="media-thumb-overlay">
                                     <span class="expand-pill"><i class="fas fa-expand"></i> View Artwork</span>
                                 </div>
@@ -784,7 +790,7 @@
 
         <!-- ==================== OVERVIEW & GAMEPLAY PILLARS ==================== -->
         <section id="overview" class="themed-section">
-            <div class="section-bg" style="background-image: url('assets/images/galery/jogabilidade/combo.png');"></div>
+            <div class="section-bg" data-bg="assets/images/web/jogabilidade/combo.webp"></div>
             <div class="section-vignette"></div>
 
             <div class="container">
@@ -799,11 +805,11 @@
                 <!-- Key Visual & Symbolism -->
                 <div class="key-visual-feature reveal">
                     <div class="key-visual-frame"
-                         data-lightbox="assets/images/galery/blackground%20oficial.png"
+                         data-lightbox="assets/images/web/blackground%20oficial.webp"
                          data-lightbox-group="overview"
                          data-title="Official Key Visual — The Ashen OZ"
                          data-desc="Hand-drawn key artwork visualizing Dorothy's two worlds—memory and nightmare—compressed into one frame.">
-                        <img src="assets/images/galery/blackground%20oficial.png" alt="The Ashen OZ Official Key Visual">
+                        <img src="assets/images/web/blackground%20oficial.webp" alt="The Ashen OZ Official Key Visual" width="1280" height="720" loading="lazy" decoding="async">
                         <div class="media-thumb-overlay">
                             <span class="expand-pill"><i class="fas fa-expand"></i> Inspect Key Visual</span>
                         </div>
@@ -828,11 +834,11 @@
                 <div class="cards-3 reveal">
                     <article class="media-card">
                         <div class="media-thumb"
-                             data-lightbox="assets/images/galery/cenas/1.png"
+                             data-lightbox="assets/images/web/cenas/1.webp"
                              data-lightbox-group="overview"
                              data-title="Munchkin Country — Awakening"
                              data-desc="Dorothy awakens along a fractured Golden Road far from the orphanage, beside the Witch's Umbrella.">
-                            <img src="assets/images/galery/cenas/1.png" alt="Munchkin Country">
+                            <img src="assets/images/web/cenas/1.webp" alt="Munchkin Country" width="1280" height="720" loading="lazy" decoding="async">
                             <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
                         </div>
                         <div class="media-body">
@@ -844,11 +850,11 @@
 
                     <article class="media-card">
                         <div class="media-thumb"
-                             data-lightbox="assets/images/galery/jogabilidade/16.png"
+                             data-lightbox="assets/images/web/jogabilidade/16.webp"
                              data-lightbox-group="overview"
                              data-title="Chain Attack Combo System"
                              data-desc="Space (Chain) → X (Horizontal) → X (Diagonal) → X (Overhead Smash) → Link into Ultimate (A), Chain (Space), or Dash Cancel (C).">
-                            <img src="assets/images/galery/jogabilidade/16.png" alt="Chain Attack Combo System">
+                            <img src="assets/images/web/jogabilidade/16.webp" alt="Chain Attack Combo System" width="1024" height="576" loading="lazy" decoding="async">
                             <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
                         </div>
                         <div class="media-body">
@@ -860,11 +866,11 @@
 
                     <article class="media-card">
                         <div class="media-thumb"
-                             data-lightbox="assets/images/galery/historia.png"
+                             data-lightbox="assets/images/web/historia.webp"
                              data-lightbox-group="overview"
                              data-title="Dorothy’s Hollow Memories"
                              data-desc="An emotional narrative following abandonment, trauma, and the hidden cost of every Soul Rite choice.">
-                            <img src="assets/images/galery/historia.png" alt="Dorothy's Story">
+                            <img src="assets/images/web/historia.webp" alt="Dorothy's Story" width="1024" height="792" loading="lazy" decoding="async">
                             <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
                         </div>
                         <div class="media-body">
@@ -888,11 +894,11 @@
                 <div class="cards-3 reveal">
                     <article class="media-card">
                         <div class="media-thumb"
-                             data-lightbox="assets/images/galery/jogabilidade/7.png"
+                             data-lightbox="assets/images/web/jogabilidade/7.webp"
                              data-lightbox-group="pillars"
                              data-title="Combat Philosophy — Directional 3-Hit Combo"
                              data-desc="One beat too slow, you're devoured. One beat too fast, you tear them apart.">
-                            <img src="assets/images/galery/jogabilidade/7.png" alt="Fast-Paced Combat">
+                            <img src="assets/images/web/jogabilidade/7.webp" alt="Fast-Paced Combat" width="1024" height="576" loading="lazy" decoding="async">
                             <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
                         </div>
                         <div class="media-body">
@@ -909,11 +915,11 @@
 
                     <article class="media-card">
                         <div class="media-thumb"
-                             data-lightbox="assets/images/galery/spoilers%20extras/24.png"
+                             data-lightbox="assets/images/web/spoilers%20extras/24.webp"
                              data-lightbox-group="pillars"
                              data-title="Act Boss — The Forgotten Chef, 'Yob'"
                              data-desc="With up to three shifting phases, each battle demands adaptation. Victory requires learning through repeated defeat.">
-                            <img src="assets/images/galery/spoilers%20extras/24.png" alt="The Forgotten Chef Yob">
+                            <img src="assets/images/web/spoilers%20extras/24.webp" alt="The Forgotten Chef Yob" width="1024" height="576" loading="lazy" decoding="async">
                             <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
                         </div>
                         <div class="media-body">
@@ -930,11 +936,11 @@
 
                     <article class="media-card">
                         <div class="media-thumb"
-                             data-lightbox="assets/images/galery/jogabilidade/56.png"
+                             data-lightbox="assets/images/web/jogabilidade/56.webp"
                              data-lightbox-group="pillars"
                              data-title="Soul Rite — Die of Fate (Revival)"
                              data-desc="The die appears, offering six chances to defy death: choose Soul Stitching to press on, or Soul Retrieval to return to the Orphanage with your fragments.">
-                            <img src="assets/images/galery/jogabilidade/56.png" alt="Die of Fate Revival">
+                            <img src="assets/images/web/jogabilidade/56.webp" alt="Die of Fate Revival" width="1280" height="720" loading="lazy" decoding="async">
                             <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
                         </div>
                         <div class="media-body">
@@ -953,7 +959,7 @@
                 <!-- Project Dossier Table -->
                 <div class="grimoire-panel dossier-grid reveal">
                     <div class="text-center">
-                        <img src="assets/images/galery/logo.webp" alt="Ashbone Games" style="max-width: 260px; margin: 0 auto 1.25rem;">
+                        <img src="assets/images/web/logo.webp" alt="Ashbone Games" style="max-width: 260px; margin: 0 auto 1.25rem;" width="720" height="249" loading="lazy" decoding="async">
                         <p class="font-quote" style="font-size: 1.2rem; color: var(--parchment-soft); margin: 0 0 1.25rem;">
                             Project Dossier &bull; Steam App #4375420
                         </p>
@@ -997,7 +1003,7 @@
 
         <!-- ==================== STORY, PROLOGUE & THE FOUR ACTS ==================== -->
         <section id="story" class="themed-section">
-            <div class="section-bg" style="background-image: url('assets/images/galery/cenas/1.png');"></div>
+            <div class="section-bg" data-bg="assets/images/web/cenas/1.webp"></div>
             <div class="section-vignette"></div>
 
             <div class="container">
@@ -1023,11 +1029,11 @@
                     </div>
 
                     <div class="story-art"
-                         data-lightbox="assets/images/galery/historia.png"
+                         data-lightbox="assets/images/web/historia.webp"
                          data-lightbox-group="story"
                          data-title="Dorothy’s Hollow Memories"
                          data-desc="Official narrative card introducing Dorothy Ashborne's life in the 1917 Kansas orphanage.">
-                        <img src="assets/images/galery/historia.png" alt="Dorothy's Memories — The Ashen OZ">
+                        <img src="assets/images/web/historia.webp" alt="Dorothy's Memories — The Ashen OZ" width="1024" height="792" loading="lazy" decoding="async">
                         <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Read Full Card</span></div>
                     </div>
                 </div>
@@ -1046,11 +1052,11 @@
                     </div>
 
                     <div class="story-art"
-                         data-lightbox="assets/images/galery/prologo.png"
+                         data-lightbox="assets/images/web/prologo.webp"
                          data-lightbox-group="story"
                          data-title="Prologue: The Ashen Die"
                          data-desc="The storm that tore the Kansas orphanage from its roots and cast Dorothy into Ashen OZ.">
-                        <img src="assets/images/galery/prologo.png" alt="Prologue: The Ashen Die">
+                        <img src="assets/images/web/prologo.webp" alt="Prologue: The Ashen Die" width="1024" height="574" loading="lazy" decoding="async">
                         <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Read Full Card</span></div>
                     </div>
                 </div>
@@ -1073,11 +1079,11 @@
                     </div>
 
                     <div class="story-art"
-                         data-lightbox="assets/images/galery/spoilers%20extras/6.png"
+                         data-lightbox="assets/images/web/spoilers%20extras/6.webp"
                          data-lightbox-group="story"
                          data-title="Whispersong Grove — † Gale’s Notes †"
                          data-desc="A graveyard of singing trees along the Golden Road leading to Munchkin Village.">
-                        <img src="assets/images/galery/spoilers%20extras/6.png" alt="Whispersong Grove">
+                        <img src="assets/images/web/spoilers%20extras/6.webp" alt="Whispersong Grove" width="1024" height="622" loading="lazy" decoding="async">
                         <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect Note</span></div>
                     </div>
                 </div>
@@ -1095,11 +1101,11 @@
                     </div>
 
                     <div class="story-art" style="max-width: 920px; margin: 0 auto;"
-                         data-lightbox="assets/images/galery/cenas/mapa.png"
+                         data-lightbox="assets/images/web/cenas/mapa.webp"
                          data-lightbox-group="world"
                          data-title="ACT Structure: 4 Acts Total"
                          data-desc="Munchkin Undercity → Winkie Wasteland → Crimson Lake → Emerald City.">
-                        <img src="assets/images/galery/cenas/mapa.png" alt="ACT Structure: 4 Acts Total">
+                        <img src="assets/images/web/cenas/mapa.webp" alt="ACT Structure: 4 Acts Total" width="1440" height="810" loading="lazy" decoding="async">
                         <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect World Map</span></div>
                     </div>
 
@@ -1130,11 +1136,11 @@
                     <div class="cards-3" style="margin-top: 2rem;">
                         <article class="media-card">
                             <div class="media-thumb"
-                                 data-lightbox="assets/images/galery/cenas/2.png"
+                                 data-lightbox="assets/images/web/cenas/2.webp"
                                  data-lightbox-group="world"
                                  data-title="The Fallen Orphanage & Mysterious Boy 'Tip'"
                                  data-desc="Arriving at the shattered orphanage, Dorothy meets Tip—a masked stranger who claims to know her from before.">
-                                <img src="assets/images/galery/cenas/2.png" alt="Tip at the Orphanage">
+                                <img src="assets/images/web/cenas/2.webp" alt="Tip at the Orphanage" width="1024" height="576" loading="lazy" decoding="async">
                                 <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
                             </div>
                             <div class="media-body">
@@ -1145,11 +1151,11 @@
 
                         <article class="media-card">
                             <div class="media-thumb"
-                                 data-lightbox="assets/images/galery/cenas/3.png"
+                                 data-lightbox="assets/images/web/cenas/3.webp"
                                  data-lightbox-group="world"
                                  data-title="Vertical Exploration Rooms"
                                  data-desc="Metroidvania-style vertical shafts with rising toxic sludge, healing wells, secret shops, and hidden relics.">
-                                <img src="assets/images/galery/cenas/3.png" alt="Exploration Rooms">
+                                <img src="assets/images/web/cenas/3.webp" alt="Exploration Rooms" width="1024" height="576" loading="lazy" decoding="async">
                                 <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
                             </div>
                             <div class="media-body">
@@ -1160,11 +1166,11 @@
 
                         <article class="media-card">
                             <div class="media-thumb"
-                                 data-lightbox="assets/images/galery/cenas/5.png"
+                                 data-lightbox="assets/images/web/cenas/5.webp"
                                  data-lightbox-group="world"
                                  data-title="Fixed Narrative Event Rooms"
                                  data-desc="Strange inhabitants offer story quests, eerie bargains, and high-stakes gambles amid floating wreckage.">
-                                <img src="assets/images/galery/cenas/5.png" alt="Event Rooms">
+                                <img src="assets/images/web/cenas/5.webp" alt="Event Rooms" width="1024" height="576" loading="lazy" decoding="async">
                                 <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
                             </div>
                             <div class="media-body">
@@ -1205,11 +1211,11 @@
                     </div>
 
                     <div class="story-art"
-                         data-lightbox="assets/images/galery/variedades/escolhas%20.png"
+                         data-lightbox="assets/images/web/variedades/escolhas%20.webp"
                          data-lightbox-group="story"
                          data-title="Soul Rite — Rite of Choice (Purify vs Absorb)"
                          data-desc="Your post-boss decisions branch Dorothy's journey into Normal, True, and Corrupted Endings.">
-                        <img src="assets/images/galery/variedades/escolhas%20.png" alt="Rite of Choice — Purify or Absorb">
+                        <img src="assets/images/web/variedades/escolhas%20.webp" alt="Rite of Choice — Purify or Absorb" width="1280" height="720" loading="lazy" decoding="async">
                         <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect Ending Paths</span></div>
                     </div>
                 </div>
@@ -1219,7 +1225,7 @@
 
     <!-- ==================== FOOTER WITH OFFICIAL BANNER ==================== -->
     <footer class="site-footer">
-        <div class="footer-banner">
+        <div class="footer-banner" data-bg="assets/images/web/footee.webp">
             <div class="footer-banner-cta">
                 <p class="footer-banner-quote">“Whether she finds hope within the endless darkness, or sinks deeper into it… depends on you.”</p>
                 <div style="display: flex; gap: 0.85rem; flex-wrap: wrap; justify-content: center;">
@@ -1235,7 +1241,7 @@
 
         <div class="footer-body">
             <div class="footer-col">
-                <img src="assets/images/galery/logo.webp" alt="Ashbone Games" class="footer-logo-img">
+                <img src="assets/images/web/logo.webp" alt="Ashbone Games" class="footer-logo-img" width="720" height="249" loading="lazy" decoding="async">
                 <p class="text-ash" style="font-size: 0.96rem; margin: 0;">
                     <em>The Ashen OZ</em> is a dark fairy-tale 2D action roguelite crafted by Ashbone Games. Follow development updates, playtest invitations, and behind-the-scenes art across our official channels.
                 </p>
@@ -1247,7 +1253,7 @@
             </div>
 
             <div class="footer-col">
-                <h4>Explore Oz</h4>
+                <h3>Explore Oz</h3>
                 <ul>
                     <li><a href="index.html">Home &amp; Story Prologue</a></li>
                     <li><a href="characters.html">Dorothy, Toto &amp; Companions</a></li>
@@ -1257,7 +1263,7 @@
             </div>
 
             <div class="footer-col">
-                <h4>Archive &amp; Studio</h4>
+                <h3>Archive &amp; Studio</h3>
                 <ul>
                     <li><a href="galery.html">Organized Art &amp; Media Gallery</a></li>
                     <li><a href="team-contact.html">Ashbone Games Team</a></li>
@@ -1273,7 +1279,7 @@
         </div>
     </footer>
 
-    <script src="assets/js/ashen-core.js"></script>
-    <script src="assets/js/ashen-i18n.js"></script>
+    <script src="assets/js/ashen-core.min.js" defer></script>
+    <script src="assets/js/ashen-i18n.min.js" defer></script>
 </body>
 </html>

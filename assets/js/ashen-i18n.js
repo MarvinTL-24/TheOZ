@@ -1630,6 +1630,28 @@
         }
     };
 
+    function normAssetKey(src) {
+        if (!src) return '';
+        return src
+            .replace(/^assets\/images\/(?:galery|web)\//i, '')
+            .replace(/\.[a-z0-9]+$/i, '')
+            .toLowerCase();
+    }
+
+    const GALLERY_ASSET_BY_KEY = new Map();
+    Object.keys(GALLERY_ASSET_I18N).forEach((k) => {
+        GALLERY_ASSET_BY_KEY.set(normAssetKey(k), GALLERY_ASSET_I18N[k]);
+    });
+
+    function ensureJapaneseFont() {
+        if (document.getElementById('notoSerifJpFont')) return;
+        const link = document.createElement('link');
+        link.id = 'notoSerifJpFont';
+        link.rel = 'stylesheet';
+        link.href = 'https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&display=swap';
+        document.head.appendChild(link);
+    }
+
     const TARGET_SELECTOR = 'h1, h2, h3, h4, p, li, th, td, blockquote, label, option, a, button, span, div, strong';
     const BLOCK_CHILD_RE = /<(div|section|article|table|ul|ol|p|h[1-4]|li|blockquote|form|video|img|input|select|textarea)\b/i;
 
@@ -1710,6 +1732,7 @@
         currentLang = SUPPORTED.includes(lang) ? lang : 'en';
 
         document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : currentLang;
+        if (currentLang === 'ja') ensureJapaneseFont();
 
         /* Title */
         const titleEntry = DICT.get(norm(originalTitle));
@@ -1791,7 +1814,8 @@
         },
         translateAsset(item) {
             if (currentLang === 'en') return item;
-            const ov = GALLERY_ASSET_I18N[item.src] && GALLERY_ASSET_I18N[item.src][currentLang];
+            const entry = GALLERY_ASSET_I18N[item.src] || GALLERY_ASSET_BY_KEY.get(normAssetKey(item.src));
+            const ov = entry && entry[currentLang];
             const tags = (item.tags || []).map((t) => (TAG_MAP[t] && TAG_MAP[t][currentLang]) || t);
             return Object.assign({}, item, ov || {}, { tags });
         },

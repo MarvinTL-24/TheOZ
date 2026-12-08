@@ -5,13 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Official Art &amp; Media Archive — The Ashen OZ</title>
     <meta name="description" content="Explore the complete organized gallery of The Ashen OZ: Dorothy & Toto, Bosses, Ashkin Monsters, World Scenes, Gameplay Combat, Dice & Assembly Systems, Official Videos, and Spoilers Archive.">
-    <link rel="icon" type="image/png" href="assets/images/galery/dorothy/icon.png">
+    <link rel="icon" type="image/png" __FAV_KEEP__="assets/images/web/dorothy/icon.webp">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/ashen-theme.css">
+    <link rel="preload" as="image" href="assets/images/web/blackground%20oficial.webp" fetchpriority="high">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    </noscript>
+    <link rel="stylesheet" href="assets/css/ashen-theme.min.css">
 
     <style>
         .gallery-controls {
@@ -231,7 +237,7 @@
     <nav class="site-nav">
         <div class="nav-inner">
             <a href="index.html" class="nav-brand">
-                <img src="assets/images/galery/dorothy/icon.png" alt="Dorothy Ashborne" class="nav-brand-icon">
+                <img src="assets/images/web/dorothy/icon.webp" alt="Dorothy Ashborne" class="nav-brand-icon" width="95" height="96" decoding="async">
                 <div class="nav-brand-text">
                     <span class="nav-brand-title">The Ashen OZ</span>
                     <span class="nav-brand-sub">Ashbone Games</span>
@@ -265,7 +271,7 @@
 
     <main>
         <section class="themed-section" style="border-top: none;">
-            <div class="section-bg" style="background-image: url('assets/images/galery/cenas/2.png');"></div>
+            <div class="section-bg" style="background-image: url('assets/images/web/cenas/2.webp');"></div>
             <div class="section-vignette"></div>
 
             <div class="container">
@@ -289,7 +295,7 @@
 
                     <div class="video-archive-grid">
                         <article class="video-archive-card">
-                            <video controls playsinline preload="metadata" poster="assets/images/galery/blackground%20oficial.png">
+                            <video controls playsinline preload="none" poster="assets/images/web/blackground%20oficial.webp">
                                 <source src="assets/images/galery/apresenta%C3%A7%C3%A3o.mp4" type="video/mp4">
                             </video>
                             <div class="media-body">
@@ -300,7 +306,7 @@
                         </article>
 
                         <article class="video-archive-card">
-                            <video controls playsinline preload="metadata" poster="assets/images/galery/agradecimento.png">
+                            <video controls playsinline preload="none" poster="assets/images/web/agradecimento.webp">
                                 <source src="assets/images/galery/conquista.mp4" type="video/mp4">
                             </video>
                             <div class="media-body">
@@ -322,7 +328,7 @@
                         <div class="gallery-counter" id="galleryCounter">Loading Archive...</div>
                     </div>
 
-                    <div class="filter-pills" id="filterPills" role="tablist" aria-label="Gallery categories">
+                    <div class="filter-pills" id="filterPills" role="group" aria-label="Gallery categories">
                         <!-- Rendered dynamically -->
                     </div>
                 </div>
@@ -335,7 +341,7 @@
 
     <!-- Footer -->
     <footer class="site-footer">
-        <div class="footer-banner">
+        <div class="footer-banner" data-bg="assets/images/web/footee.webp">
             <div class="footer-banner-cta">
                 <p class="footer-banner-quote">“The seams of the world split apart… into the ruins called Oz.”</p>
                 <div style="display: flex; gap: 0.85rem; flex-wrap: wrap; justify-content: center;">
@@ -347,7 +353,7 @@
 
         <div class="footer-body">
             <div class="footer-col">
-                <img src="assets/images/galery/logo.webp" alt="Ashbone Games" class="footer-logo-img">
+                <img src="assets/images/web/logo.webp" alt="Ashbone Games" class="footer-logo-img" width="720" height="249" decoding="async">
                 <p class="text-ash" style="font-size: 0.96rem; margin: 0;">
                     Click any artwork in the archive to inspect it in full-resolution lightbox view with keyboard navigation (<span class="keycap">&larr;</span> <span class="keycap">&rarr;</span> <span class="keycap">ESC</span>).
                 </p>
@@ -359,7 +365,7 @@
             </div>
 
             <div class="footer-col">
-                <h4>Gallery Chapters</h4>
+                <h3>Gallery Chapters</h3>
                 <ul>
                     <li><a href="#sec-oficial" onclick="window.selectGalleryCategory('oficial')">Key Art &amp; Community</a></li>
                     <li><a href="#sec-dorothy" onclick="window.selectGalleryCategory('dorothy')">Dorothy &amp; Toto</a></li>
@@ -369,7 +375,7 @@
             </div>
 
             <div class="footer-col">
-                <h4>More Chapters</h4>
+                <h3>More Chapters</h3>
                 <ul>
                     <li><a href="#sec-cenas" onclick="window.selectGalleryCategory('cenas')">World &amp; Scenes</a></li>
                     <li><a href="#sec-jogabilidade" onclick="window.selectGalleryCategory('jogabilidade')">Combat &amp; Gameplay</a></li>
@@ -385,8 +391,8 @@
         </div>
     </footer>
 
-    <script src="assets/js/ashen-core.js"></script>
-    <script src="assets/js/ashen-i18n.js"></script>
+    <script src="assets/js/ashen-core.min.js" defer></script>
+    <script src="assets/js/ashen-i18n.min.js" defer></script>
     <script>
         (function () {
             'use strict';
@@ -448,28 +454,28 @@
                 {
                     cat: 'oficial',
                     title: 'Official Key Visual — “The Oz you knew is gone.”',
-                    src: 'assets/images/galery/blackground%20oficial.png',
+                    src: 'assets/images/web/blackground%20oficial.webp',
                     desc: 'Main promotional poster capturing Dorothy beneath the twisted roots and black rain of Ashen OZ.',
                     tags: ['Key Visual', 'Official']
                 },
                 {
                     cat: 'oficial',
                     title: 'Story Card — “Why did everyone leave me?”',
-                    src: 'assets/images/galery/historia.png',
+                    src: 'assets/images/web/historia.webp',
                     desc: 'Official lore sheet revealing Dorothy’s hollow memories and isolation inside the Kansas orphanage.',
                     tags: ['Lore', 'Text Card']
                 },
                 {
                     cat: 'oficial',
                     title: 'Prologue: The Ashen Die',
-                    src: 'assets/images/galery/prologo.png',
+                    src: 'assets/images/web/prologo.webp',
                     desc: 'The attic discovery that unleashed the hurricane and tore the orphanage from its roots into Oz.',
                     tags: ['Prologue', 'Text Card']
                 },
                 {
                     cat: 'oficial',
                     title: 'Panoramic Banner — The Ashen OZ',
-                    src: 'assets/images/galery/footee.png',
+                    src: 'assets/images/web/footee.webp',
                     desc: 'Wide header/footer artwork featuring Dorothy, the floating Ashen Die, and the official Ashbone Games emblem.',
                     tags: ['Banner', 'Branding']
                 },
@@ -483,14 +489,14 @@
                 {
                     cat: 'oficial',
                     title: 'Thank You, Ozians!',
-                    src: 'assets/images/galery/agradecimento.png',
+                    src: 'assets/images/web/agradecimento.webp',
                     desc: 'Celebratory chibi artwork thanking the 1,500 Ozians who joined the First Closed Playtest.',
                     tags: ['Community', 'Chibi']
                 },
                 {
                     cat: 'oficial',
                     title: 'Ashbone Games — Official Studio Logo',
-                    src: 'assets/images/galery/logo.webp',
+                    src: 'assets/images/web/logo.webp',
                     desc: 'Official studio wordmark of Ashbone Games.',
                     tags: ['Logo', 'Studio'],
                     contain: true
@@ -500,21 +506,21 @@
                 {
                     cat: 'dorothy',
                     title: 'Dorothy Ashborne — Playable Character Sheet',
-                    src: 'assets/images/galery/dorothy/sobre.jfif',
+                    src: 'assets/images/web/dorothy/sobre.webp',
                     desc: 'Official profile: Age 14 (regressed to ~7), 1917 Kansas orphanage, likes Toto & red ribbons, carries the Ashen Die.',
                     tags: ['Protagonist', 'Profile']
                 },
                 {
                     cat: 'dorothy',
                     title: 'Toto — Companion & Soul Pact Sheet',
-                    src: 'assets/images/galery/dorothy/companheiro.jfif',
+                    src: 'assets/images/web/dorothy/companheiro.webp',
                     desc: 'Dorothy’s only sanctuary—from worn stuffed puppy to living companion wielding Spin: ToTornado!',
                     tags: ['Companion', 'Soul Pact']
                 },
                 {
                     cat: 'dorothy',
                     title: 'Dorothy — Umbrella Modes & 4 Weapon Classes',
-                    src: 'assets/images/galery/dorothy/animacione%201.png',
+                    src: 'assets/images/web/dorothy/animacione%201.webp',
                     desc: 'Production sheet covering Basic, Chained, and Rolling Parry umbrella states plus expressions and the 6 Facets.',
                     tags: ['Concept Sheet', 'Weapons'],
                     contain: true
@@ -522,7 +528,7 @@
                 {
                     cat: 'dorothy',
                     title: 'Dorothy — Combat Motion & Umbrella Transforms',
-                    src: 'assets/images/galery/dorothy/animaciones%202.jfif',
+                    src: 'assets/images/web/dorothy/animaciones%202.webp',
                     desc: 'Detailed breakdown of Chained Action, Atk1–3, Up/Under Attacks, Face Turntable, Umbrella Blade, and Umbrella Drill.',
                     tags: ['Animation', 'Transforms'],
                     contain: true
@@ -530,7 +536,7 @@
                 {
                     cat: 'dorothy',
                     title: 'Dorothy Ashborne — Official Icon',
-                    src: 'assets/images/galery/dorothy/icon.png',
+                    src: 'assets/images/web/dorothy/icon.webp',
                     desc: 'Close-up game avatar of Dorothy with her twin crimson hair clips.',
                     tags: ['Avatar', 'Icon'],
                     contain: true
@@ -540,7 +546,7 @@
                 {
                     cat: 'bosses',
                     title: 'The Witch of the East',
-                    src: 'assets/images/galery/bosses/boss%201.jfif',
+                    src: 'assets/images/web/bosses/boss%201.webp',
                     desc: 'Macabre boss illustration: eyes embedded across her pale hands, striding through crimson blood in her cursed heels.',
                     tags: ['Boss Art', 'Witch'],
                     contain: true
@@ -548,14 +554,14 @@
                 {
                     cat: 'bosses',
                     title: 'The Witch’s Wraith (Lys) — † Gale’s Notes †',
-                    src: 'assets/images/galery/bosses/quem%20sera.png',
+                    src: 'assets/images/web/bosses/quem%20sera.webp',
                     desc: '“...Dare you steal... my sight...?” — Lys of eastern Murkvale, crushed beneath the orphanage and revived by blind hatred.',
                     tags: ['Tutorial Boss', 'Gale’s Notes']
                 },
                 {
                     cat: 'bosses',
                     title: 'Scarecrow — Mid-Boss & Companion',
-                    src: 'assets/images/galery/bosses/boss%202.jfif',
+                    src: 'assets/images/web/bosses/boss%202.webp',
                     desc: 'Harvester of crows wielding a bloodstained scythe. Purifying him unlocks his Soul Pact and playable Scythe.',
                     tags: ['Mid-Boss', 'Soul Pact'],
                     contain: true
@@ -563,7 +569,7 @@
                 {
                     cat: 'bosses',
                     title: 'Forgotten Chef — “Dorothy, the Dish”',
-                    src: 'assets/images/galery/bosses/boss%203.jfif',
+                    src: 'assets/images/web/bosses/boss%203.webp',
                     desc: 'Yob, the grotesque Act I boss sprinkling green seasoning over Dorothy inside his iron cauldron.',
                     tags: ['Act Boss', 'Yob'],
                     contain: true
@@ -573,49 +579,49 @@
                 {
                     cat: 'monstros',
                     title: 'Munchkin Shreddier — “...Who gave the order...?”',
-                    src: 'assets/images/galery/monstros/1.jfif',
+                    src: 'assets/images/web/monstros/1.webp',
                     desc: 'Broken Murkvale soldiers swinging jagged shard-blades in endless sorrow and confusion.',
                     tags: ['Bestiary', 'Melee']
                 },
                 {
                     cat: 'monstros',
                     title: 'Munchkin Gazer — “...Only fading light remains...”',
-                    src: 'assets/images/galery/monstros/2.png',
+                    src: 'assets/images/web/monstros/2.webp',
                     desc: 'Twisted watcher whose erased memories collapsed into a single pale point of glowing light.',
                     tags: ['Bestiary', 'Ranged']
                 },
                 {
                     cat: 'monstros',
                     title: 'Munchkin Assaulter — “...I was supposed to protect...”',
-                    src: 'assets/images/galery/monstros/3.jfif',
+                    src: 'assets/images/web/monstros/3.webp',
                     desc: 'Former village guardians reduced to charging brutes driven by hollow, twisted loyalty.',
                     tags: ['Bestiary', 'Charger']
                 },
                 {
                     cat: 'monstros',
                     title: 'Munchkin Watcher — “Seeing is.. meaningless..”',
-                    src: 'assets/images/galery/monstros/4.jfif',
+                    src: 'assets/images/web/monstros/4.webp',
                     desc: 'Hollow-eyed sentinels lurking in darkness, first to detect any movement in Munchkin Country.',
                     tags: ['Bestiary', 'Sentinel']
                 },
                 {
                     cat: 'monstros',
                     title: 'Phantasm Fetus — “...k...ke...wi...ah...oo...”',
-                    src: 'assets/images/galery/monstros/5.jfif',
+                    src: 'assets/images/web/monstros/5.webp',
                     desc: 'Unborn emotions drifting as malformed ashen phantasms that feed on fear and tremble before Dorothy.',
                     tags: ['Bestiary', 'Phantasm']
                 },
                 {
                     cat: 'monstros',
                     title: 'Gloomwing Moth — “Sweetness... is poison.”',
-                    src: 'assets/images/galery/monstros/6.png',
+                    src: 'assets/images/web/monstros/6.webp',
                     desc: 'Massive moth scattering euphoric dust that traps victims inside false dreams of their happiest memories.',
                     tags: ['Bestiary', 'Aerial']
                 },
                 {
                     cat: 'monstros',
                     title: 'Crimson Stalker — “...Warm... blood calls...”',
-                    src: 'assets/images/galery/monstros/7.png',
+                    src: 'assets/images/web/monstros/7.webp',
                     desc: 'Predator born beneath the Blood Lake. When its stitched eye snaps open, blood has already been spilled.',
                     tags: ['Bestiary', 'Blood Lake']
                 },
@@ -624,42 +630,42 @@
                 {
                     cat: 'cenas',
                     title: 'ACT Structure: 4 Acts Total',
-                    src: 'assets/images/galery/cenas/mapa.png',
+                    src: 'assets/images/web/cenas/mapa.webp',
                     desc: 'Munchkin Undercity → Winkie Wasteland → Crimson Lake → Emerald City. Each realm mirrors Dorothy’s fractured heart.',
                     tags: ['World Map', '4 Acts']
                 },
                 {
                     cat: 'cenas',
                     title: 'Munchkin Country — Awakening',
-                    src: 'assets/images/galery/cenas/1.png',
+                    src: 'assets/images/web/cenas/1.webp',
                     desc: 'Dorothy awakens far from the orphanage along the fractured Golden Road beside the Witch’s Umbrella.',
                     tags: ['Act I', 'Scene']
                 },
                 {
                     cat: 'cenas',
                     title: 'The Fallen Orphanage & Mysterious Boy “Tip”',
-                    src: 'assets/images/galery/cenas/2.png',
+                    src: 'assets/images/web/cenas/2.webp',
                     desc: 'Arriving at the shattered orphanage, Dorothy encounters Tip—a masked boy who remembers her past.',
                     tags: ['NPC', 'Orphanage']
                 },
                 {
                     cat: 'cenas',
                     title: 'Vertical Exploration Room',
-                    src: 'assets/images/galery/cenas/3.png',
+                    src: 'assets/images/web/cenas/3.webp',
                     desc: 'Metroidvania-style vertical shafts with rising toxic sludge, healing wells, secret shops, and hidden relics.',
                     tags: ['Exploration', 'Metroidvania']
                 },
                 {
                     cat: 'cenas',
                     title: 'The Colossal Many-Eyed Pale Whale',
-                    src: 'assets/images/galery/cenas/4.png',
+                    src: 'assets/images/web/cenas/4.webp',
                     desc: 'A surreal, monumental white whale drifting silently behind the gothic bridges of Munchkin Undercity.',
                     tags: ['Atmosphere', 'Landmark']
                 },
                 {
                     cat: 'cenas',
                     title: 'Fixed Narrative Event Room',
-                    src: 'assets/images/galery/cenas/5.png',
+                    src: 'assets/images/web/cenas/5.webp',
                     desc: 'Floating ruined houses and eerie inhabitants offering side quests, buffs, and high-stakes gambles.',
                     tags: ['Event Room', 'Story']
                 },
@@ -668,70 +674,70 @@
                 {
                     cat: 'jogabilidade',
                     title: 'Adaptive, Multi-Strategy Combat Flow',
-                    src: 'assets/images/galery/jogabilidade/combo.png',
+                    src: 'assets/images/web/jogabilidade/combo.webp',
                     desc: 'Continuous aerial and ground flow: Attack → Evade → Attack → Finish → Vertical Movement → Attack.',
                     tags: ['Combat Flow', 'Core']
                 },
                 {
                     cat: 'jogabilidade',
                     title: 'Combat Philosophy — 3-Hit Directional Combo',
-                    src: 'assets/images/galery/jogabilidade/7.png',
+                    src: 'assets/images/web/jogabilidade/7.webp',
                     desc: '“One beat too slow, you’re devoured. One beat too fast, you tear them apart.” Includes Up/Down aerial slashes.',
                     tags: ['Controls', 'Combo']
                 },
                 {
                     cat: 'jogabilidade',
                     title: 'Speed Philosophy — Jump & 15m/s Dash',
-                    src: 'assets/images/galery/jogabilidade/8.png',
+                    src: 'assets/images/web/jogabilidade/8.webp',
                     desc: '“The instant burst of a dash defines true speed.” Variable jump height and 54 km/h evasion dash.',
                     tags: ['Mobility', 'Dash']
                 },
                 {
                     cat: 'jogabilidade',
                     title: 'Action Philosophy — Dreamcatcher Anchors',
-                    src: 'assets/images/galery/jogabilidade/9.png',
+                    src: 'assets/images/web/jogabilidade/9.webp',
                     desc: 'Latch your umbrella chain onto glowing Dreamcatcher anchors to link combat and traversal seamlessly.',
                     tags: ['Chained System', 'Traversal']
                 },
                 {
                     cat: 'jogabilidade',
                     title: 'Chain Attack — Pierce & Stagger',
-                    src: 'assets/images/galery/jogabilidade/15.png',
+                    src: 'assets/images/web/jogabilidade/15.webp',
                     desc: 'High-speed chain dash targeting red-highlighted foes to impale and stagger them—watch for Super Armor counters.',
                     tags: ['Chain Attack', 'Stagger']
                 },
                 {
                     cat: 'jogabilidade',
                     title: 'Chain Attack Combo System',
-                    src: 'assets/images/galery/jogabilidade/16.png',
+                    src: 'assets/images/web/jogabilidade/16.webp',
                     desc: 'Space (Chain) → X → X → X → Link into Ultimate (A), Chain (Space), or Dash Cancel (C).',
                     tags: ['Combo Tree', 'Cancel']
                 },
                 {
                     cat: 'jogabilidade',
                     title: 'Parry & Guard System [LShift]',
-                    src: 'assets/images/galery/jogabilidade/17.png',
+                    src: 'assets/images/web/jogabilidade/17.webp',
                     desc: 'High-risk, high-reward deflection: nail the timing to deflect with invulnerability and render foes Groggy.',
                     tags: ['Parry', 'Defense']
                 },
                 {
                     cat: 'jogabilidade',
                     title: 'Riposte Execution [X]',
-                    src: 'assets/images/galery/jogabilidade/18.png',
+                    src: 'assets/images/web/jogabilidade/18.webp',
                     desc: 'Deliver a devastating camera-zoom critical Riposte to Groggy foes for near-instant-kill damage.',
                     tags: ['Riposte', 'Critical']
                 },
                 {
                     cat: 'jogabilidade',
                     title: 'Boss Room — Weak-Point Finish [X]',
-                    src: 'assets/images/galery/jogabilidade/27.png',
+                    src: 'assets/images/web/jogabilidade/27.webp',
                     desc: 'Plunge into an exposed boss weak point after a Chain without consuming your Blood Vial gauge.',
                     tags: ['Boss Fight', 'Finisher']
                 },
                 {
                     cat: 'jogabilidade',
                     title: 'Soul Rite — Die of Fate (Revival)',
-                    src: 'assets/images/galery/jogabilidade/56.png',
+                    src: 'assets/images/web/jogabilidade/56.webp',
                     desc: 'Six chances to defy death: choose Soul Stitching to continue or Soul Retrieval to return to the Orphanage.',
                     tags: ['Roguelite Loop', 'Revival']
                 },
@@ -740,49 +746,49 @@
                 {
                     cat: 'variedades',
                     title: 'The Ashen Dice’s 6 Facets & 7 Dice Kits',
-                    src: 'assets/images/galery/variedades/faces.jfif',
+                    src: 'assets/images/web/variedades/faces.webp',
                     desc: 'Hurricane, Ashfire, Frostveil, Null, Revenant, and Thunder—powered by 7 unique Dice Kits.',
                     tags: ['Ashen Dice', '6 Facets']
                 },
                 {
                     cat: 'variedades',
                     title: 'The Ashen Dice: Phantom Evolution',
-                    src: 'assets/images/galery/variedades/phantom.png',
+                    src: 'assets/images/web/variedades/phantom.webp',
                     desc: 'Phantom Ejection, Chained Phantom, and Blackshade Trace visual skill progression.',
                     tags: ['Facet V', 'Skills']
                 },
                 {
                     cat: 'variedades',
                     title: 'Soul Rite — Rite of Choice (Ending Paths)',
-                    src: 'assets/images/galery/variedades/escolhas%20.png',
+                    src: 'assets/images/web/variedades/escolhas%20.webp',
                     desc: 'Purify or Absorb fallen bosses to steer Dorothy toward Normal, True, or Corrupted Endings.',
                     tags: ['Endings', 'Choices']
                 },
                 {
                     cat: 'variedades',
                     title: 'Assembly Kit — Umbrellas (Sawblade & Bloody Canopy)',
-                    src: 'assets/images/galery/variedades/1.jfif',
+                    src: 'assets/images/web/variedades/1.webp',
                     desc: 'Swap Spear, Canopy, and Handle components with cursed effects documented in Gale’s Notes.',
                     tags: ['Assembly Kit', 'UI']
                 },
                 {
                     cat: 'variedades',
                     title: 'Assembly Kit — Shoes (Silver Shoes & Crimson Impact)',
-                    src: 'assets/images/galery/variedades/2.jfif',
+                    src: 'assets/images/web/variedades/2.webp',
                     desc: 'Enhance footwear and mobility techniques infused with the Witch’s blood.',
                     tags: ['Assembly Kit', 'UI']
                 },
                 {
                     cat: 'variedades',
                     title: 'Equip Items — Charms (Love Magnet & Specto Magic)',
-                    src: 'assets/images/galery/variedades/3.jfif',
+                    src: 'assets/images/web/variedades/3.webp',
                     desc: 'Active and Passive charms inspired by Baum’s Oz mythology to reshape utility and currency.',
                     tags: ['Charms', 'UI']
                 },
                 {
                     cat: 'variedades',
                     title: 'Assembly Kit — Dice (Hell Dice & Red Dice)',
-                    src: 'assets/images/galery/variedades/4.jfif',
+                    src: 'assets/images/web/variedades/4.webp',
                     desc: 'Tune rarity odds and critical chances across your six Facet slots before each run.',
                     tags: ['Dice Kit', 'UI']
                 },
@@ -791,98 +797,98 @@
                 {
                     cat: 'spoilers',
                     title: 'Discovering the Eastern Witch’s Umbrella',
-                    src: 'assets/images/galery/spoilers%20extras/4.png',
+                    src: 'assets/images/web/spoilers%20extras/4.webp',
                     desc: '“...My body feels smaller... And this umbrella... what is it?” Dorothy claims her first weapon.',
                     tags: ['Story Moment', 'Act I']
                 },
                 {
                     cat: 'spoilers',
                     title: 'The Dark-Green Mist Awakens',
-                    src: 'assets/images/galery/spoilers%20extras/5.png',
+                    src: 'assets/images/web/spoilers%20extras/5.webp',
                     desc: 'The moment she lifts the umbrella, a cold emerald mist coils around Dorothy.',
                     tags: ['Story Moment', 'Awakening']
                 },
                 {
                     cat: 'spoilers',
                     title: 'Whispersong Grove — † Gale’s Notes †',
-                    src: 'assets/images/galery/spoilers%20extras/6.png',
+                    src: 'assets/images/web/spoilers%20extras/6.webp',
                     desc: 'A graveyard of singing trees along the Golden Road where grief took root in the bark.',
                     tags: ['Lore Card', 'Grove']
                 },
                 {
                     cat: 'spoilers',
                     title: 'The Fallen Orphanage Crushes Lis',
-                    src: 'assets/images/galery/spoilers%20extras/10.png',
+                    src: 'assets/images/web/spoilers%20extras/10.webp',
                     desc: 'Cast out of the sky into Oz, the orphanage confronts Lis, the Witch of the East.',
                     tags: ['Story Moment', 'Witch']
                 },
                 {
                     cat: 'spoilers',
                     title: 'Tutorial Boss — The Witch Wraith',
-                    src: 'assets/images/galery/spoilers%20extras/11.png',
+                    src: 'assets/images/web/spoilers%20extras/11.webp',
                     desc: '“To be crushed like an ant beneath my feet... by a foolish little girl like you...!”',
                     tags: ['Tutorial Boss', 'Encounter']
                 },
                 {
                     cat: 'spoilers',
                     title: 'Blood Shoes Acquired',
-                    src: 'assets/images/galery/spoilers%20extras/50.png',
+                    src: 'assets/images/web/spoilers%20extras/50.webp',
                     desc: 'Defeating the Witch’s Wraith awards the Blood Shoes—upgradable for double jump, wall cling, and mid-air dash.',
                     tags: ['Relic Drop', 'Mobility']
                 },
                 {
                     cat: 'spoilers',
                     title: 'Munchkin Undercity — Arrival Point',
-                    src: 'assets/images/galery/spoilers%20extras/14.png',
+                    src: 'assets/images/web/spoilers%20extras/14.webp',
                     desc: 'Vast vertical gothic vista showing Dorothy descending into the glowing lantern towers of the Undercity.',
                     tags: ['Environment', 'Concept']
                 },
                 {
                     cat: 'spoilers',
                     title: 'Battle Room — Diverse Enemy Archetypes',
-                    src: 'assets/images/galery/spoilers%20extras/19.png',
+                    src: 'assets/images/web/spoilers%20extras/19.webp',
                     desc: 'Ranged, Aerial, Melee, and Charging Ashkin coordinated across randomized multi-platform battle arenas.',
                     tags: ['Battle Room', 'Gameplay']
                 },
                 {
                     cat: 'spoilers',
                     title: 'Soul Pact Forged with Scarecrow “Woo”',
-                    src: 'assets/images/galery/spoilers%20extras/22.png',
+                    src: 'assets/images/web/spoilers%20extras/22.webp',
                     desc: 'After purification, Dorothy binds a Soul Pact with Scarecrow, unlocking his Scythe at the Orphanage.',
                     tags: ['Mid-Boss', 'Soul Pact']
                 },
                 {
                     cat: 'spoilers',
                     title: 'Scarecrow Soul Pact EX — Spatial Cleave',
-                    src: 'assets/images/galery/spoilers%20extras/23.png',
+                    src: 'assets/images/web/spoilers%20extras/23.webp',
                     desc: 'Press [A] at full Pact gauge to summon Scarecrow for an EX strike that shatters Super Armor.',
                     tags: ['EX Skill', 'Scarecrow']
                 },
                 {
                     cat: 'spoilers',
                     title: 'Mid-Boss Room — Scarecrow Phase II',
-                    src: 'assets/images/galery/spoilers%20extras/54.png',
+                    src: 'assets/images/web/spoilers%20extras/54.webp',
                     desc: 'Phase II escalates with shattered floorboards and wide sweeping ink-scythe patterns.',
                     tags: ['Phase II', 'Mid-Boss']
                 },
                 {
                     cat: 'spoilers',
                     title: 'Act Boss Room — The Forgotten Chef, “Yob”',
-                    src: 'assets/images/galery/spoilers%20extras/24.png',
+                    src: 'assets/images/web/spoilers%20extras/24.webp',
                     desc: '“Soft flesh, bones for the broth! Time to awaken your appetite!” Three shifting boss phases.',
                     tags: ['Act Boss', 'Yob']
                 },
                 {
                     cat: 'spoilers',
                     title: 'Yob Phase I — Spectral Man-Eating Fish',
-                    src: 'assets/images/galery/spoilers%20extras/25.png',
+                    src: 'assets/images/web/spoilers%20extras/25.webp',
                     desc: 'Yob cleaves the banquet floor to unleash charging ghostly fish skeletons across the room.',
                     tags: ['Phase I', 'Attack Pattern']
                 },
                 {
                     cat: 'spoilers',
                     title: 'BACK TO THE ASHES — Boss Defeat',
-                    src: 'assets/images/galery/spoilers%20extras/26.png',
+                    src: 'assets/images/web/spoilers%20extras/26.webp',
                     desc: 'Falling to the Forgotten Chef scatters Dorothy back into ash before the Die of Fate intervenes.',
                     tags: ['Defeat', 'Loop']
                 }
@@ -1001,7 +1007,7 @@
                         return `
                             <article class="media-card">
                                 <div class="${thumbClass}" data-gal-idx="${globalIdx}">
-                                    <img src="${item.src}" alt="${item.title}" loading="lazy">
+                                    <img src="${item.src}" alt="${item.title}" loading="lazy" decoding="async" width="640" height="360">
                                     <div class="media-thumb-overlay">
                                         <span class="expand-pill">
                                             <i class="fas ${isSpoilerHidden ? 'fa-eye' : 'fa-expand'}"></i>
@@ -1010,7 +1016,7 @@
                                     </div>
                                 </div>
                                 <div class="media-body">
-                                    <h4>${item.title}</h4>
+                                    <h3>${item.title}</h3>
                                     <p>${item.desc}</p>
                                     <div class="tag-row">
                                         ${item.tags.map((t) => `<span class="ashen-tag ${cat.isSpoiler ? 'crimson' : ''}">${t}</span>`).join('')}

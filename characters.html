@@ -5,13 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Characters, Combat &amp; Bestiary — The Ashen OZ</title>
     <meta name="description" content="Explore Dorothy Ashborne, Toto, the Chained Combat System, the Six Facets of the Ashen Dice, Assembly Kit relics, Bosses of Oz, and the complete Ashkin Bestiary from Gale's Notes.">
-    <link rel="icon" type="image/png" href="assets/images/galery/dorothy/icon.png">
+    <link rel="icon" type="image/png" __FAV_KEEP__="assets/images/web/dorothy/icon.webp">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/ashen-theme.css">
+    <link rel="preload" as="image" href="assets/images/web/dorothy/sobre.webp" fetchpriority="high">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    </noscript>
+    <link rel="stylesheet" href="assets/css/ashen-theme.min.css">
 
     <style>
         /* ===== CHARACTERS PAGE LAYOUTS ===== */
@@ -139,6 +145,7 @@
             color: var(--gold);
         }
 
+        .facet-card h3,
         .facet-card h4 {
             font-family: var(--font-display);
             font-size: 1.15rem;
@@ -319,7 +326,7 @@
     <nav class="site-nav">
         <div class="nav-inner">
             <a href="index.html" class="nav-brand">
-                <img src="assets/images/galery/dorothy/icon.png" alt="Dorothy Ashborne" class="nav-brand-icon">
+                <img src="assets/images/web/dorothy/icon.webp" alt="Dorothy Ashborne" class="nav-brand-icon" width="95" height="96" decoding="async">
                 <div class="nav-brand-text">
                     <span class="nav-brand-title">The Ashen OZ</span>
                     <span class="nav-brand-sub">Ashbone Games</span>
@@ -362,7 +369,7 @@
     <main>
         <!-- ==================== DOROTHY ASHBORNE & TOTO ==================== -->
         <section id="dorothy" class="themed-section" style="border-top: none;">
-            <div class="section-bg bg-strong" style="background-image: url('assets/images/galery/spoilers%20extras/5.png');"></div>
+            <div class="section-bg bg-strong" style="background-image: url('assets/images/web/spoilers%20extras/5.webp');"></div>
             <div class="section-vignette"></div>
 
             <div class="container">
@@ -384,11 +391,11 @@
                 <!-- Dorothy Official Sheet + Structured Dossier -->
                 <div class="dossier-split reveal">
                     <div class="char-sheet-frame"
-                         data-lightbox="assets/images/galery/dorothy/sobre.jfif"
+                         data-lightbox="assets/images/web/dorothy/sobre.webp"
                          data-lightbox-group="dorothy"
                          data-title="Dorothy Ashborne — Official Playable Character Sheet"
                          data-desc="1917 Kansas orphanage survivor cast into Oz by the Ashen Die. Wields the Witch's Umbrella and Blood Shoes.">
-                        <img src="assets/images/galery/dorothy/sobre.jfif" alt="Dorothy Ashborne Official Character Sheet">
+                        <img src="assets/images/web/dorothy/sobre.webp" alt="Dorothy Ashborne Official Character Sheet" width="1440" height="841" decoding="async">
                         <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> View Official Sheet</span></div>
                     </div>
 
@@ -443,30 +450,30 @@
                 <div class="sheets-pair reveal">
                     <article class="media-card">
                         <div class="media-thumb contain sheet"
-                             data-lightbox="assets/images/galery/dorothy/animacione%201.png"
+                             data-lightbox="assets/images/web/dorothy/animacione%201.webp"
                              data-lightbox-group="dorothy"
                              data-title="Dorothy Ashborne — Character &amp; Weapon Kit Sheet"
                              data-desc="Witch's Umbrella modes (Basic, Chained, Parry), four weapon classes, facial expressions, and the 6 Facets of the Ashen Dice.">
-                            <img src="assets/images/galery/dorothy/animacione%201.png" alt="Dorothy Animation Sheet 1">
+                            <img src="assets/images/web/dorothy/animacione%201.webp" alt="Dorothy Animation Sheet 1" width="1024" height="1246" loading="lazy" decoding="async">
                             <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect Sheet</span></div>
                         </div>
                         <div class="media-body">
-                            <h4>Witch’s Umbrella &amp; Four Weapon Classes</h4>
+                            <h3>Witch’s Umbrella &amp; Four Weapon Classes</h3>
                             <p>Shows the umbrella’s <strong>Basic, Chained, and Rolling Parry</strong> states alongside Dorothy’s four combat archetypes: Witch’s Umbrella, Scarecrow’s Scythe, Tin Man’s Hammer, and Lion’s Claws.</p>
                         </div>
                     </article>
 
                     <article class="media-card">
                         <div class="media-thumb contain sheet"
-                             data-lightbox="assets/images/galery/dorothy/animaciones%202.jfif"
+                             data-lightbox="assets/images/web/dorothy/animaciones%202.webp"
                              data-lightbox-group="dorothy"
                              data-title="Dorothy Ashborne — Combat Animation &amp; Umbrella Transforms"
                              data-desc="Chained Action, 3-Hit Ground Combo (Atk1-3), Up/Down Aerial Slashes, Face Turntable, and Umbrella Blade / Drill transformations.">
-                            <img src="assets/images/galery/dorothy/animaciones%202.jfif" alt="Dorothy Animation Sheet 2">
+                            <img src="assets/images/web/dorothy/animaciones%202.webp" alt="Dorothy Animation Sheet 2" width="1440" height="1081" loading="lazy" decoding="async">
                             <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect Sheet</span></div>
                         </div>
                         <div class="media-body">
-                            <h4>Combat Motion &amp; Umbrella Transformations</h4>
+                            <h3>Combat Motion &amp; Umbrella Transformations</h3>
                             <p>Breaks down Chained Action thrusts, directional aerial strikes (<em>Up &amp; Under Attack</em>), full facial turnarounds, and lethal <strong>Umbrella Blade</strong> and <strong>Umbrella Drill</strong> transforms.</p>
                         </div>
                     </article>
@@ -494,11 +501,11 @@
                     </div>
 
                     <div class="char-sheet-frame"
-                         data-lightbox="assets/images/galery/dorothy/companheiro.jfif"
+                         data-lightbox="assets/images/web/dorothy/companheiro.webp"
                          data-lightbox-group="dorothy"
                          data-title="Toto — Official Companion &amp; Soul Pact Sheet"
                          data-desc="From worn-out stuffed toy to living sanctuary in Oz, featuring his locket pendant, emotions, and Spin: ToTornado! Soul Pact action.">
-                        <img src="assets/images/galery/dorothy/companheiro.jfif" alt="Toto Official Companion Sheet">
+                        <img src="assets/images/web/dorothy/companheiro.webp" alt="Toto Official Companion Sheet" width="1440" height="1080" loading="lazy" decoding="async">
                         <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect Toto Sheet</span></div>
                     </div>
                 </div>
@@ -507,7 +514,7 @@
 
         <!-- ==================== COMBAT & CHAINED SYSTEM ==================== -->
         <section id="combat" class="themed-section">
-            <div class="section-bg" style="background-image: url('assets/images/galery/jogabilidade/combo.png');"></div>
+            <div class="section-bg" data-bg="assets/images/web/jogabilidade/combo.webp"></div>
             <div class="section-vignette"></div>
 
             <div class="container">
@@ -529,11 +536,11 @@
 
                 <!-- Primary Combat Flow Banner (combo.png) -->
                 <div class="char-sheet-frame reveal" style="margin-bottom: 2rem;"
-                     data-lightbox="assets/images/galery/jogabilidade/combo.png"
+                     data-lightbox="assets/images/web/jogabilidade/combo.webp"
                      data-lightbox-group="combat"
                      data-title="Adaptive, Multi-Strategy Combat"
                      data-desc="A core combat system designed to stay thrilling across fast-paced, platform-heavy environments—without ever making Oz forgiving.">
-                    <img src="assets/images/galery/jogabilidade/combo.png" alt="Adaptive Multi-Strategy Combat">
+                    <img src="assets/images/web/jogabilidade/combo.webp" alt="Adaptive Multi-Strategy Combat" width="1280" height="720" loading="lazy" decoding="async">
                     <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect Combat Flow</span></div>
                 </div>
 
@@ -541,90 +548,90 @@
                 <div class="combat-grid reveal">
                     <article class="media-card">
                         <div class="media-thumb"
-                             data-lightbox="assets/images/galery/jogabilidade/7.png"
+                             data-lightbox="assets/images/web/jogabilidade/7.webp"
                              data-lightbox-group="combat"
                              data-title="[X] Directional 3-Hit Combo"
                              data-desc="Horizontal Slash → Diagonal Slash → Overhead Smash, plus Upward (↑+X) and Downward (↓+X) aerial slashes.">
-                            <img src="assets/images/galery/jogabilidade/7.png" alt="3-Hit Directional Combo">
+                            <img src="assets/images/web/jogabilidade/7.webp" alt="3-Hit Directional Combo" width="1024" height="576" loading="lazy" decoding="async">
                             <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
                         </div>
                         <div class="media-body">
-                            <h4><span class="keycap">X</span> Directional 3-Hit Combo</h4>
+                            <h3><span class="keycap">X</span> Directional 3-Hit Combo</h3>
                             <p>Chain horizontal, diagonal, and overhead smashes—or combine with <span class="keycap">&uarr;</span> / <span class="keycap">&darr;</span> for razor-sharp aerial slashes. Beware Super Armor counters.</p>
                         </div>
                     </article>
 
                     <article class="media-card">
                         <div class="media-thumb"
-                             data-lightbox="assets/images/galery/jogabilidade/8.png"
+                             data-lightbox="assets/images/web/jogabilidade/8.webp"
                              data-lightbox-group="combat"
                              data-title="[Z] Jump &amp; [C] Instant Burst Dash"
                              data-desc="Speed Philosophy: 'The instant burst of a dash defines true speed.' 15m/s (~54 km/h) burst mobility.">
-                            <img src="assets/images/galery/jogabilidade/8.png" alt="Jump and Dash Speed Philosophy">
+                            <img src="assets/images/web/jogabilidade/8.webp" alt="Jump and Dash Speed Philosophy" width="1024" height="576" loading="lazy" decoding="async">
                             <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
                         </div>
                         <div class="media-body">
-                            <h4><span class="keycap">Z</span> Jump &amp; <span class="keycap">C</span> Burst Dash</h4>
+                            <h3><span class="keycap">Z</span> Jump &amp; <span class="keycap">C</span> Burst Dash</h3>
                             <p>Hold Jump for variable height and fire a <strong>15 m/s</strong> burst dash to weave around predators like the Crimson Stalker or cancel recovery frames.</p>
                         </div>
                     </article>
 
                     <article class="media-card">
                         <div class="media-thumb"
-                             data-lightbox="assets/images/galery/jogabilidade/9.png"
+                             data-lightbox="assets/images/web/jogabilidade/9.webp"
                              data-lightbox-group="combat"
                              data-title="[Space] Dreamcatcher Anchor Movement"
                              data-desc="Action Philosophy: The Chained System connects both combat and exploration through glowing Dreamcatcher anchors.">
-                            <img src="assets/images/galery/jogabilidade/9.png" alt="Dreamcatcher Anchor Movement">
+                            <img src="assets/images/web/jogabilidade/9.webp" alt="Dreamcatcher Anchor Movement" width="1024" height="576" loading="lazy" decoding="async">
                             <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
                         </div>
                         <div class="media-body">
-                            <h4><span class="keycap">Space</span> Dreamcatcher Anchors</h4>
+                            <h3><span class="keycap">Space</span> Dreamcatcher Anchors</h3>
                             <p>Fire your umbrella chain into glowing aerial <strong>Dreamcatchers</strong> to slingshot across chasms, evade lethal sweeps, and reset vertical momentum.</p>
                         </div>
                     </article>
 
                     <article class="media-card">
                         <div class="media-thumb"
-                             data-lightbox="assets/images/galery/jogabilidade/15.png"
+                             data-lightbox="assets/images/web/jogabilidade/15.webp"
                              data-lightbox-group="combat"
                              data-title="[Space] Chain Attack — Impale &amp; Stagger"
                              data-desc="Uses the same key as Dreamcatcher. Launches a high-speed piercing dash onto red-marked targets to stagger them.">
-                            <img src="assets/images/galery/jogabilidade/15.png" alt="Chain Attack">
+                            <img src="assets/images/web/jogabilidade/15.webp" alt="Chain Attack" width="1024" height="576" loading="lazy" decoding="async">
                             <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
                         </div>
                         <div class="media-body">
-                            <h4><span class="keycap">Space</span> Chain Attack</h4>
+                            <h3><span class="keycap">Space</span> Chain Attack</h3>
                             <p>Lock onto red-highlighted targets to impale and stagger them at blinding speed—igniting your combo chain instantly. Respect Super Armor bosses.</p>
                         </div>
                     </article>
 
                     <article class="media-card">
                         <div class="media-thumb"
-                             data-lightbox="assets/images/galery/jogabilidade/17.png"
+                             data-lightbox="assets/images/web/jogabilidade/17.webp"
                              data-lightbox-group="combat"
                              data-title="[LShift] Parry &amp; Guard System"
                              data-desc="High-risk, high-reward deflection. Timed perfectly, the umbrella deflects strikes with brief invulnerability and leaves foes Groggy.">
-                            <img src="assets/images/galery/jogabilidade/17.png" alt="Parry and Guard">
+                            <img src="assets/images/web/jogabilidade/17.webp" alt="Parry and Guard" width="1024" height="576" loading="lazy" decoding="async">
                             <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
                         </div>
                         <div class="media-body">
-                            <h4><span class="keycap">LShift</span> Umbrella Parry / Guard</h4>
+                            <h3><span class="keycap">LShift</span> Umbrella Parry / Guard</h3>
                             <p>Miss the window and the umbrella opens into a 3-second Guard (watch for Guard Break). Nail the timing to deflect with invulnerability and inflict <strong>Groggy</strong>.</p>
                         </div>
                     </article>
 
                     <article class="media-card">
                         <div class="media-thumb"
-                             data-lightbox="assets/images/galery/jogabilidade/18.png"
+                             data-lightbox="assets/images/web/jogabilidade/18.webp"
                              data-lightbox-group="combat"
                              data-title="[X] Riposte — Lethal Critical Execution"
                              data-desc="Close in on a Groggy enemy after a successful parry to trigger a camera-zoom Riposte dealing devastating near-instant-kill damage.">
-                            <img src="assets/images/galery/jogabilidade/18.png" alt="Riposte System">
+                            <img src="assets/images/web/jogabilidade/18.webp" alt="Riposte System" width="1024" height="576" loading="lazy" decoding="async">
                             <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
                         </div>
                         <div class="media-body">
-                            <h4><span class="keycap">X</span> Riposte Execution</h4>
+                            <h3><span class="keycap">X</span> Riposte Execution</h3>
                             <p>Step beside a Groggy foe and strike for a visceral, crimson-splattered <strong>Riposte</strong>—dealing massive, near-lethal critical damage.</p>
                         </div>
                     </article>
@@ -634,30 +641,30 @@
                 <div class="combat-grid-2 reveal" style="margin-top: 1.65rem;">
                     <article class="media-card">
                         <div class="media-thumb"
-                             data-lightbox="assets/images/galery/jogabilidade/27.png"
+                             data-lightbox="assets/images/web/jogabilidade/27.webp"
                              data-lightbox-group="combat"
                              data-title="[X] Boss Weak-Point Finish"
                              data-desc="Chain onto an exposed boss weak point to unleash a devastating aerial finishing strike without consuming the Blood Vial gauge.">
-                            <img src="assets/images/galery/jogabilidade/27.png" alt="Boss Weak-Point Finish">
+                            <img src="assets/images/web/jogabilidade/27.webp" alt="Boss Weak-Point Finish" width="1024" height="576" loading="lazy" decoding="async">
                             <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
                         </div>
                         <div class="media-body">
-                            <h4><span class="keycap">X</span> Boss Weak-Point Finish</h4>
+                            <h3><span class="keycap">X</span> Boss Weak-Point Finish</h3>
                             <p>Landing a Chain on a boss’s exposed weak point opens a cinematic finishing plunge—inflicting massive trauma without draining your Blood Vial gauge.</p>
                         </div>
                     </article>
 
                     <article class="media-card">
                         <div class="media-thumb"
-                             data-lightbox="assets/images/galery/jogabilidade/56.png"
+                             data-lightbox="assets/images/web/jogabilidade/56.webp"
                              data-lightbox-group="combat"
                              data-title="Soul Rite — Die of Fate (Revival)"
                              data-desc="When Dorothy falls, the Ashen Die appears with six chances to defy death: Soul Stitching or Soul Retrieval.">
-                            <img src="assets/images/galery/jogabilidade/56.png" alt="Die of Fate Revival">
+                            <img src="assets/images/web/jogabilidade/56.webp" alt="Die of Fate Revival" width="1280" height="720" loading="lazy" decoding="async">
                             <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect</span></div>
                         </div>
                         <div class="media-body">
-                            <h4><span class="keycap">S</span> Die of Fate — Six Chances to Defy Death</h4>
+                            <h3><span class="keycap">S</span> Die of Fate — Six Chances to Defy Death</h3>
                             <p>When defeat strikes, choose <strong>Soul Stitching</strong> to stitch your spirit back into battle, or <strong>Soul Retrieval</strong> to gather soul fragments and return to the Orphanage stronger.</p>
                         </div>
                     </article>
@@ -667,7 +674,7 @@
 
         <!-- ==================== THE ASHEN DICE & ASSEMBLY KIT ==================== -->
         <section id="dice" class="themed-section">
-            <div class="section-bg" style="background-image: url('assets/images/galery/variedades/phantom.png');"></div>
+            <div class="section-bg" data-bg="assets/images/web/variedades/phantom.webp"></div>
             <div class="section-vignette"></div>
 
             <div class="container">
@@ -682,43 +689,43 @@
                 <!-- Official 6 Facets Showcase -->
                 <div class="grimoire-panel reveal" style="margin-bottom: 2.25rem;">
                     <div class="char-sheet-frame"
-                         data-lightbox="assets/images/galery/variedades/faces.jfif"
+                         data-lightbox="assets/images/web/variedades/faces.webp"
                          data-lightbox-group="dice"
                          data-title="The Ashen Dice’s 6 Facets &amp; Dice Kits"
                          data-desc="Seven Dice Kits (Carnage, Skull, Golden, Ashen, Crimson, Witchcraft, Hollow) powering six distinct combat Facets.">
-                        <img src="assets/images/galery/variedades/faces.jfif" alt="The Ashen Dice's 6 Facets">
+                        <img src="assets/images/web/variedades/faces.webp" alt="The Ashen Dice's 6 Facets" width="1440" height="794" loading="lazy" decoding="async">
                         <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect All 6 Facets</span></div>
                     </div>
 
                     <div class="facet-grid">
                         <div class="facet-card">
                             <span class="facet-num">Facet I</span>
-                            <h4>Hurricane</h4>
+                            <h3>Hurricane</h3>
                             <p>Cyclone pressure, knockback control, and vortex thrusts echoing the storm that tore Dorothy from Kansas.</p>
                         </div>
                         <div class="facet-card">
                             <span class="facet-num">Facet II</span>
-                            <h4>Ashfire</h4>
+                            <h3>Ashfire</h3>
                             <p>Cinder bursts and lingering burn damage that scorch armored foes across tight combat rooms.</p>
                         </div>
                         <div class="facet-card">
                             <span class="facet-num">Facet III</span>
-                            <h4>Frostveil</h4>
+                            <h3>Frostveil</h3>
                             <p>Chilling shards and tempo-slowing frost that freeze aggressive packs mid-charge.</p>
                         </div>
                         <div class="facet-card">
                             <span class="facet-num">Facet IV</span>
-                            <h4>Null</h4>
+                            <h3>Null</h3>
                             <p>Void distortion and gravity compression that tear away enemy momentum and shatter defenses.</p>
                         </div>
                         <div class="facet-card">
                             <span class="facet-num">Facet V</span>
-                            <h4>Revenant / Phantom</h4>
+                            <h3>Revenant / Phantom</h3>
                             <p>Spectral hands, homing phantoms, and Blackshade traces that pursue targets after every dash.</p>
                         </div>
                         <div class="facet-card">
                             <span class="facet-num">Facet VI</span>
-                            <h4>Thunder</h4>
+                            <h3>Thunder</h3>
                             <p>High-voltage chain lightning arcing between staggered enemies at blistering attack speed.</p>
                         </div>
                     </div>
@@ -727,11 +734,11 @@
                 <!-- Phantom Facet Deep-Dive -->
                 <div class="dossier-split reveal" style="margin-bottom: 2.75rem;">
                     <div class="char-sheet-frame"
-                         data-lightbox="assets/images/galery/variedades/phantom.png"
+                         data-lightbox="assets/images/web/variedades/phantom.webp"
                          data-lightbox-group="dice"
                          data-title="The Ashen Dice: Phantom — Skill Evolution"
                          data-desc="1. Phantom Ejection (homing wisps on combos), 2. Chained Phantom (spectral rush), 3. Blackshade Trace (shadow predator).">
-                        <img src="assets/images/galery/variedades/phantom.png" alt="The Ashen Dice: Phantom">
+                        <img src="assets/images/web/variedades/phantom.webp" alt="The Ashen Dice: Phantom" width="1024" height="1048" loading="lazy" decoding="async">
                         <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect Phantom Kit</span></div>
                     </div>
 
@@ -758,11 +765,11 @@
                 <div class="combat-grid-2 reveal">
                     <article class="media-card">
                         <div class="media-thumb"
-                             data-lightbox="assets/images/galery/variedades/1.jfif"
+                             data-lightbox="assets/images/web/variedades/1.webp"
                              data-lightbox-group="assembly"
                              data-title="Assembly Kit — Umbrellas (Sawblade &amp; Bloody Canopy)"
                              data-desc="Customize Spear, Canopy, and Handle. Bloody Canopy inflicts 80 Bleed DPS for 10s; Gale warns: 'No healing. Just bleeding until death.'">
-                            <img src="assets/images/galery/variedades/1.jfif" alt="Assembly Kit — Umbrellas">
+                            <img src="assets/images/web/variedades/1.webp" alt="Assembly Kit — Umbrellas" width="1440" height="810" loading="lazy" decoding="async">
                             <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect UI</span></div>
                         </div>
                         <div class="media-body">
@@ -773,11 +780,11 @@
 
                     <article class="media-card">
                         <div class="media-thumb"
-                             data-lightbox="assets/images/galery/variedades/2.jfif"
+                             data-lightbox="assets/images/web/variedades/2.webp"
                              data-lightbox-group="assembly"
                              data-title="Assembly Kit — Shoes (Silver Shoes &amp; Crimson Impact)"
                              data-desc="Upgrade Shoes and Mobility skills. Silver Shoes damage foes on stomp; Crimson Impact channels blood energy for high-speed knockback dashes.">
-                            <img src="assets/images/galery/variedades/2.jfif" alt="Assembly Kit — Shoes">
+                            <img src="assets/images/web/variedades/2.webp" alt="Assembly Kit — Shoes" width="1440" height="810" loading="lazy" decoding="async">
                             <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect UI</span></div>
                         </div>
                         <div class="media-body">
@@ -788,11 +795,11 @@
 
                     <article class="media-card">
                         <div class="media-thumb"
-                             data-lightbox="assets/images/galery/variedades/3.jfif"
+                             data-lightbox="assets/images/web/variedades/3.webp"
                              data-lightbox-group="assembly"
                              data-title="Equip Items — Active &amp; Passive Charms"
                              data-desc="Equip relics from Baum's Oz books like The Love Magnet and Specto Magic to mint emerald currency across Oz.">
-                            <img src="assets/images/galery/variedades/3.jfif" alt="Equip Items — Charms">
+                            <img src="assets/images/web/variedades/3.webp" alt="Equip Items — Charms" width="1440" height="805" loading="lazy" decoding="async">
                             <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect UI</span></div>
                         </div>
                         <div class="media-body">
@@ -803,11 +810,11 @@
 
                     <article class="media-card">
                         <div class="media-thumb"
-                             data-lightbox="assets/images/galery/variedades/4.jfif"
+                             data-lightbox="assets/images/web/variedades/4.webp"
                              data-lightbox-group="assembly"
                              data-title="Assembly Kit — Dice (Hell Dice &amp; Red Dice)"
                              data-desc="Hell Dice boosts Legendary Facet odds; Red Dice increases critical chance by 10% on the selected facet.">
-                            <img src="assets/images/galery/variedades/4.jfif" alt="Assembly Kit — Dice">
+                            <img src="assets/images/web/variedades/4.webp" alt="Assembly Kit — Dice" width="1440" height="810" loading="lazy" decoding="async">
                             <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Inspect UI</span></div>
                         </div>
                         <div class="media-body">
@@ -821,7 +828,7 @@
 
         <!-- ==================== BOSSES OF OZ ==================== -->
         <section id="bosses" class="themed-section">
-            <div class="section-bg" style="background-image: url('assets/images/galery/spoilers%20extras/24.png');"></div>
+            <div class="section-bg" data-bg="assets/images/web/spoilers%20extras/24.webp"></div>
             <div class="section-vignette"></div>
 
             <div class="container">
@@ -837,11 +844,11 @@
                 <div class="grimoire-panel boss-feature reveal">
                     <div class="boss-art-col">
                         <div class="char-sheet-frame"
-                             data-lightbox="assets/images/galery/bosses/boss%201.jfif"
+                             data-lightbox="assets/images/web/bosses/boss%201.webp"
                              data-lightbox-group="bosses"
                              data-title="The Witch of the East"
                              data-desc="Key Boss illustration: eyes blooming along her clawed hands, walking a trail of crimson in the Blood Shoes.">
-                            <img src="assets/images/galery/bosses/boss%201.jfif" alt="The Witch of the East">
+                            <img src="assets/images/web/bosses/boss%201.webp" alt="The Witch of the East" width="1105" height="1440" loading="lazy" decoding="async">
                             <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> View Full Art</span></div>
                         </div>
                     </div>
@@ -865,19 +872,19 @@
 
                         <div class="boss-mini-strip">
                             <div class="media-thumb" style="border-radius: 6px; border: 1px solid var(--border-subtle);"
-                                 data-lightbox="assets/images/galery/bosses/quem%20sera.png"
+                                 data-lightbox="assets/images/web/bosses/quem%20sera.webp"
                                  data-lightbox-group="bosses"
                                  data-title="The Witch’s Wraith — Official Gale’s Notes Card"
                                  data-desc="Lys, the Witch of Eastern Murkvale, revived by blind hatred after being crushed beneath the fallen orphanage.">
-                                <img src="assets/images/galery/bosses/quem%20sera.png" alt="The Witch's Wraith">
+                                <img src="assets/images/web/bosses/quem%20sera.webp" alt="The Witch's Wraith" width="1024" height="670" loading="lazy" decoding="async">
                                 <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Lore Card</span></div>
                             </div>
                             <div class="media-thumb" style="border-radius: 6px; border: 1px solid var(--border-subtle);"
-                                 data-lightbox="assets/images/galery/spoilers%20extras/50.png"
+                                 data-lightbox="assets/images/web/spoilers%20extras/50.webp"
                                  data-lightbox-group="bosses"
                                  data-title="Blood Shoes Acquired"
                                  data-desc="Obtained upon defeating the Witch's Wraith—unlocking double jump, wall cling, and mid-air dash.">
-                                <img src="assets/images/galery/spoilers%20extras/50.png" alt="Blood Shoes Acquired">
+                                <img src="assets/images/web/spoilers%20extras/50.webp" alt="Blood Shoes Acquired" width="1280" height="720" loading="lazy" decoding="async">
                                 <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Relic Drop</span></div>
                             </div>
                         </div>
@@ -888,11 +895,11 @@
                 <div class="grimoire-panel boss-feature reverse reveal">
                     <div class="boss-art-col">
                         <div class="char-sheet-frame"
-                             data-lightbox="assets/images/galery/bosses/boss%202.jfif"
+                             data-lightbox="assets/images/web/bosses/boss%202.webp"
                              data-lightbox-group="bosses"
                              data-title="Scarecrow — Mid-Boss &amp; Soul Pact Companion"
                              data-desc="Wields a bloodstained harvester's scythe surrounded by crows. Purify him to unlock his Soul Pact and switchable Scythe weapon.">
-                            <img src="assets/images/galery/bosses/boss%202.jfif" alt="Scarecrow">
+                            <img src="assets/images/web/bosses/boss%202.webp" alt="Scarecrow" width="1106" height="1440" loading="lazy" decoding="async">
                             <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> View Full Art</span></div>
                         </div>
                     </div>
@@ -915,19 +922,19 @@
 
                         <div class="boss-mini-strip">
                             <div class="media-thumb" style="border-radius: 6px; border: 1px solid var(--border-subtle);"
-                                 data-lightbox="assets/images/galery/spoilers%20extras/54.png"
+                                 data-lightbox="assets/images/web/spoilers%20extras/54.webp"
                                  data-lightbox-group="bosses"
                                  data-title="Mid-Boss Room — Scarecrow Phase II"
                                  data-desc="Phase II introduces collapsing floor hazards and sweeping dark-ink scythe patterns.">
-                                <img src="assets/images/galery/spoilers%20extras/54.png" alt="Scarecrow Phase II">
+                                <img src="assets/images/web/spoilers%20extras/54.webp" alt="Scarecrow Phase II" width="1280" height="720" loading="lazy" decoding="async">
                                 <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Phase II</span></div>
                             </div>
                             <div class="media-thumb" style="border-radius: 6px; border: 1px solid var(--border-subtle);"
-                                 data-lightbox="assets/images/galery/spoilers%20extras/23.png"
+                                 data-lightbox="assets/images/web/spoilers%20extras/23.webp"
                                  data-lightbox-group="bosses"
                                  data-title="Soul Pact EX Skill — Spatial Cleave"
                                  data-desc="Summon Scarecrow with [A] when the Pact gauge is full to break Super Armor and extend combos.">
-                                <img src="assets/images/galery/spoilers%20extras/23.png" alt="Scarecrow Soul Pact EX">
+                                <img src="assets/images/web/spoilers%20extras/23.webp" alt="Scarecrow Soul Pact EX" width="1024" height="576" loading="lazy" decoding="async">
                                 <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Soul Pact</span></div>
                             </div>
                         </div>
@@ -938,11 +945,11 @@
                 <div class="grimoire-panel boss-feature reveal" style="margin-bottom: 0;">
                     <div class="boss-art-col">
                         <div class="char-sheet-frame"
-                             data-lightbox="assets/images/galery/bosses/boss%203.jfif"
+                             data-lightbox="assets/images/web/bosses/boss%203.webp"
                              data-lightbox-group="bosses"
                              data-title="The Forgotten Chef — 'Dorothy, the Dish'"
                              data-desc="Act Boss concept art showing Yob sprinkling green seasoning over a cauldron holding Dorothy.">
-                            <img src="assets/images/galery/bosses/boss%203.jfif" alt="Forgotten Chef — Dorothy, the Dish">
+                            <img src="assets/images/web/bosses/boss%203.webp" alt="Forgotten Chef — Dorothy, the Dish" width="1440" height="1286" loading="lazy" decoding="async">
                             <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> View Full Art</span></div>
                         </div>
                     </div>
@@ -965,19 +972,19 @@
 
                         <div class="boss-mini-strip">
                             <div class="media-thumb" style="border-radius: 6px; border: 1px solid var(--border-subtle);"
-                                 data-lightbox="assets/images/galery/spoilers%20extras/25.png"
+                                 data-lightbox="assets/images/web/spoilers%20extras/25.webp"
                                  data-lightbox-group="bosses"
                                  data-title="Forgotten Chef 'Yob' — Phase I Spectral Fish Charge"
                                  data-desc="Yob swings his butcher's cleaver to launch spectral man-eating fish skeletons across the banquet table.">
-                                <img src="assets/images/galery/spoilers%20extras/25.png" alt="Forgotten Chef Phase I">
+                                <img src="assets/images/web/spoilers%20extras/25.webp" alt="Forgotten Chef Phase I" width="1024" height="576" loading="lazy" decoding="async">
                                 <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Phase I</span></div>
                             </div>
                             <div class="media-thumb" style="border-radius: 6px; border: 1px solid var(--border-subtle);"
-                                 data-lightbox="assets/images/galery/spoilers%20extras/26.png"
+                                 data-lightbox="assets/images/web/spoilers%20extras/26.webp"
                                  data-lightbox-group="bosses"
                                  data-title="Back to the Ashes — Defeat Sequence"
                                  data-desc="Falling in the Boss Room shatters Dorothy back into ashes—triggering the Die of Fate revival rite.">
-                                <img src="assets/images/galery/spoilers%20extras/26.png" alt="Back to the Ashes">
+                                <img src="assets/images/web/spoilers%20extras/26.webp" alt="Back to the Ashes" width="1024" height="576" loading="lazy" decoding="async">
                                 <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Back to Ashes</span></div>
                             </div>
                         </div>
@@ -988,7 +995,7 @@
 
         <!-- ==================== ASHKIN BESTIARY († GALE'S NOTES †) ==================== -->
         <section id="bestiary" class="themed-section">
-            <div class="section-bg" style="background-image: url('assets/images/galery/spoilers%20extras/19.png');"></div>
+            <div class="section-bg" data-bg="assets/images/web/spoilers%20extras/19.webp"></div>
             <div class="section-vignette"></div>
 
             <div class="container">
@@ -1005,11 +1012,11 @@
                     <!-- 1: Munchkin Shreddier -->
                     <article class="bestiary-card">
                         <div class="bestiary-card-art"
-                             data-lightbox="assets/images/galery/monstros/1.jfif"
+                             data-lightbox="assets/images/web/monstros/1.webp"
                              data-lightbox-group="bestiary"
                              data-title="Munchkin Shreddier — † Gale’s Notes †"
                              data-desc="Former Murkvale soldiers whose fractured memories leave them slashing endlessly in sorrow and confusion.">
-                            <img src="assets/images/galery/monstros/1.jfif" alt="Munchkin Shreddier">
+                            <img src="assets/images/web/monstros/1.webp" alt="Munchkin Shreddier" width="1440" height="941" loading="lazy" decoding="async">
                             <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Read Original Card</span></div>
                         </div>
                         <div class="bestiary-card-body">
@@ -1027,11 +1034,11 @@
                     <!-- 2: Munchkin Gazer -->
                     <article class="bestiary-card">
                         <div class="bestiary-card-art"
-                             data-lightbox="assets/images/galery/monstros/2.png"
+                             data-lightbox="assets/images/web/monstros/2.webp"
                              data-lightbox-group="bestiary"
                              data-title="Munchkin Gazer — † Gale’s Notes †"
                              data-desc="A twisted ranged watcher whose vanished memories collapsed into a single pale, glowing eye.">
-                            <img src="assets/images/galery/monstros/2.png" alt="Munchkin Gazer">
+                            <img src="assets/images/web/monstros/2.webp" alt="Munchkin Gazer" width="1024" height="670" loading="lazy" decoding="async">
                             <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Read Original Card</span></div>
                         </div>
                         <div class="bestiary-card-body">
@@ -1049,11 +1056,11 @@
                     <!-- 3: Munchkin Assaulter -->
                     <article class="bestiary-card">
                         <div class="bestiary-card-art"
-                             data-lightbox="assets/images/galery/monstros/3.jfif"
+                             data-lightbox="assets/images/web/monstros/3.webp"
                              data-lightbox-group="bestiary"
                              data-title="Munchkin Assaulter — † Gale’s Notes †"
                              data-desc="Once devoted village shields, now hulking Super Armor chargers driven by twisted loyalty.">
-                            <img src="assets/images/galery/monstros/3.jfif" alt="Munchkin Assaulter">
+                            <img src="assets/images/web/monstros/3.webp" alt="Munchkin Assaulter" width="1440" height="941" loading="lazy" decoding="async">
                             <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Read Original Card</span></div>
                         </div>
                         <div class="bestiary-card-body">
@@ -1071,11 +1078,11 @@
                     <!-- 4: Munchkin Watcher -->
                     <article class="bestiary-card">
                         <div class="bestiary-card-art"
-                             data-lightbox="assets/images/galery/monstros/4.jfif"
+                             data-lightbox="assets/images/web/monstros/4.webp"
                              data-lightbox-group="bestiary"
                              data-title="Munchkin Watcher — † Gale’s Notes †"
                              data-desc="Hollow-faced sentinels consumed by an obsession with watching every movement in Munchkin Country.">
-                            <img src="assets/images/galery/monstros/4.jfif" alt="Munchkin Watcher">
+                            <img src="assets/images/web/monstros/4.webp" alt="Munchkin Watcher" width="1440" height="941" loading="lazy" decoding="async">
                             <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Read Original Card</span></div>
                         </div>
                         <div class="bestiary-card-body">
@@ -1093,11 +1100,11 @@
                     <!-- 5: Phantasm Fetus -->
                     <article class="bestiary-card">
                         <div class="bestiary-card-art"
-                             data-lightbox="assets/images/galery/monstros/5.jfif"
+                             data-lightbox="assets/images/web/monstros/5.webp"
                              data-lightbox-group="bestiary"
                              data-title="Phantasm Fetus — † Gale’s Notes †"
                              data-desc="An unfinished emotion born from fractured memories that feeds on the fear and loss of others.">
-                            <img src="assets/images/galery/monstros/5.jfif" alt="Phantasm Fetus">
+                            <img src="assets/images/web/monstros/5.webp" alt="Phantasm Fetus" width="1440" height="941" loading="lazy" decoding="async">
                             <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Read Original Card</span></div>
                         </div>
                         <div class="bestiary-card-body">
@@ -1115,11 +1122,11 @@
                     <!-- 6: Gloomwing Moth -->
                     <article class="bestiary-card">
                         <div class="bestiary-card-art"
-                             data-lightbox="assets/images/galery/monstros/6.png"
+                             data-lightbox="assets/images/web/monstros/6.webp"
                              data-lightbox-group="bestiary"
                              data-title="Gloomwing Moth — † Gale’s Notes †"
                              data-desc="Scatters shimmering euphoric dust that traps minds inside false visions of their happiest memories.">
-                            <img src="assets/images/galery/monstros/6.png" alt="Gloomwing Moth">
+                            <img src="assets/images/web/monstros/6.webp" alt="Gloomwing Moth" width="1024" height="670" loading="lazy" decoding="async">
                             <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Read Original Card</span></div>
                         </div>
                         <div class="bestiary-card-body">
@@ -1138,11 +1145,11 @@
                     <article class="bestiary-card" style="grid-column: 1 / -1;">
                         <div class="dossier-split" style="gap: 0; align-items: stretch;">
                             <div class="bestiary-card-art" style="border-bottom: none; border-right: 1px solid var(--border-subtle);"
-                                 data-lightbox="assets/images/galery/monstros/7.png"
+                                 data-lightbox="assets/images/web/monstros/7.webp"
                                  data-lightbox-group="bestiary"
                                  data-title="Crimson Stalker — † Gale’s Notes †"
                                  data-desc="Born beneath the Blood Lake from congealed blood and unbled emotions. When its eye opens, blood has already been spilled.">
-                                <img src="assets/images/galery/monstros/7.png" alt="Crimson Stalker" style="height: 100%; min-height: 290px;">
+                                <img src="assets/images/web/monstros/7.webp" alt="Crimson Stalker" style="height: 100%; min-height: 290px;" width="1024" height="670" loading="lazy" decoding="async">
                                 <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Read Original Card</span></div>
                             </div>
                             <div class="bestiary-card-body" style="justify-content: center;">
@@ -1239,7 +1246,7 @@
 
     <!-- Footer -->
     <footer class="site-footer">
-        <div class="footer-banner">
+        <div class="footer-banner" data-bg="assets/images/web/footee.webp">
             <div class="footer-banner-cta">
                 <p class="footer-banner-quote">“One beat too slow, you’re devoured. One beat too fast, you tear them apart.”</p>
                 <div style="display: flex; gap: 0.85rem; flex-wrap: wrap; justify-content: center;">
@@ -1251,7 +1258,7 @@
 
         <div class="footer-body">
             <div class="footer-col">
-                <img src="assets/images/galery/logo.webp" alt="Ashbone Games" class="footer-logo-img">
+                <img src="assets/images/web/logo.webp" alt="Ashbone Games" class="footer-logo-img" width="720" height="249" loading="lazy" decoding="async">
                 <p class="text-ash" style="font-size: 0.96rem; margin: 0;">
                     All character profiles, combat schematics, and <em>† Gale’s Notes †</em> entries curated directly from official <strong>The Ashen OZ</strong> assets.
                 </p>
@@ -1263,7 +1270,7 @@
             </div>
 
             <div class="footer-col">
-                <h4>On This Page</h4>
+                <h3>On This Page</h3>
                 <ul>
                     <li><a href="#dorothy">Dorothy Ashborne &amp; Toto</a></li>
                     <li><a href="#combat">Combat &amp; Chained System</a></li>
@@ -1274,7 +1281,7 @@
             </div>
 
             <div class="footer-col">
-                <h4>Site Directory</h4>
+                <h3>Site Directory</h3>
                 <ul>
                     <li><a href="index.html">Home &amp; Story</a></li>
                     <li><a href="galery.html">Art &amp; Media Gallery</a></li>
@@ -1290,7 +1297,7 @@
         </div>
     </footer>
 
-    <script src="assets/js/ashen-core.js"></script>
-    <script src="assets/js/ashen-i18n.js"></script>
+    <script src="assets/js/ashen-core.min.js" defer></script>
+    <script src="assets/js/ashen-i18n.min.js" defer></script>
 </body>
 </html>

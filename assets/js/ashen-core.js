@@ -265,12 +265,46 @@
         });
     }
 
+    /* ---------- 3b. Lazy-Load Section & Footer Backgrounds ---------- */
+    function initLazyBackgrounds() {
+        const bgEls = document.querySelectorAll('[data-bg]');
+        if (!bgEls.length) return;
+
+        const applyBg = (el) => {
+            const url = el.getAttribute('data-bg');
+            if (url) {
+                el.style.backgroundImage = `url('${url}')`;
+                el.removeAttribute('data-bg');
+            }
+        };
+
+        if (!('IntersectionObserver' in window)) {
+            bgEls.forEach(applyBg);
+            return;
+        }
+
+        const io = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        applyBg(entry.target);
+                        io.unobserve(entry.target);
+                    }
+                });
+            },
+            { rootMargin: '350px 0px' }
+        );
+
+        bgEls.forEach((el) => io.observe(el));
+    }
+
     window.AshenLightbox = Lightbox;
 
     document.addEventListener('DOMContentLoaded', () => {
         initAshCanvas();
         initNavigation();
         initReveal();
+        initLazyBackgrounds();
         bindStaticLightboxTriggers();
     });
 })();
