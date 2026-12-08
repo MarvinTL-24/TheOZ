@@ -298,13 +298,39 @@
         bgEls.forEach((el) => io.observe(el));
     }
 
+    /* ---------- 3c. Default Video Volume (5%) ---------- */
+    function initVideoVolume() {
+        const videos = document.querySelectorAll('video');
+        videos.forEach((v) => {
+            const setLow = () => {
+                if (v.dataset.volSet === '1') return;
+                try { v.volume = 0.05; } catch (_) {}
+            };
+            setLow();
+            v.addEventListener('loadedmetadata', setLow);
+            v.addEventListener('play', () => {
+                if (v.dataset.volSet !== '1') {
+                    try { v.volume = 0.05; } catch (_) {}
+                    v.dataset.volSet = '1';
+                }
+            }, { once: true });
+        });
+    }
+
     window.AshenLightbox = Lightbox;
 
-    document.addEventListener('DOMContentLoaded', () => {
+    function bootCore() {
         initAshCanvas();
         initNavigation();
         initReveal();
         initLazyBackgrounds();
+        initVideoVolume();
         bindStaticLightboxTriggers();
-    });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootCore);
+    } else {
+        bootCore();
+    }
 })();
