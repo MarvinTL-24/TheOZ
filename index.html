@@ -549,7 +549,14 @@
             .dossier-grid,
             .story-chapter,
             .community-split {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .hero-grid > *,
+            .key-visual-feature > *,
+            .dossier-grid > *,
+            .story-chapter > *,
+            .community-split > * {
+                min-width: 0;
             }
             .story-chapter.reverse .story-art {
                 order: 0;

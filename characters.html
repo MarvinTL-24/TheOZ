@@ -366,7 +366,13 @@
             .combat-grid-2,
             .facet-grid,
             .bestiary-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .dossier-split > *,
+            .boss-feature > *,
+            .sheets-pair > *,
+            .grimoire-panel {
+                min-width: 0;
             }
             .dorothy-visual-col {
                 position: static;
