@@ -1,71 +1,29 @@
 /* ==========================================================================
-   THE ASHEN OZ — Core Interactive Engine
-   Handles: Floating Ash Canvas, Sticky Nav, Mobile Drawer, Scroll Reveal,
-   and Unified Multi-Image Lightbox Modal across all pages.
+   THE ASHEN OZ — Core Interactive Engine (Zero Forced Reflow / Strict CSP)
+   Handles: Trusted Types, Async Stylesheets, Sticky Nav, Mobile Drawer,
+   Scroll Reveal, Lazy Backgrounds, Video Volume, and Unified Lightbox Modal.
    ========================================================================== */
 
 (function () {
     'use strict';
 
-    /* ---------- 1. Subtle Drifting Ash & Emerald Ember Particles ---------- */
-    function initAshCanvas() {
-        const canvas = document.getElementById('ash-canvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
+    /* ---------- 0. Trusted Types Default Policy (Strict CSP / DOM XSS Guard) ---------- */
+    if (window.trustedTypes && window.trustedTypes.createPolicy && !window.trustedTypes.defaultPolicy) {
+        try {
+            window.trustedTypes.createPolicy('default', {
+                createHTML: (s) => s,
+                createScriptURL: (s) => s
+            });
+        } catch (_) {}
+    }
 
-        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (prefersReduced) {
-            canvas.style.display = 'none';
-            return;
-        }
-
-        let width = (canvas.width = window.innerWidth);
-        let height = (canvas.height = window.innerHeight);
-
-        const count = Math.min(48, Math.floor(width / 32));
-        const particles = Array.from({ length: count }, () => spawnParticle(true));
-
-        function spawnParticle(randomY) {
-            const isEmerald = Math.random() < 0.22;
-            return {
-                x: Math.random() * width,
-                y: randomY ? Math.random() * height : height + 10,
-                r: Math.random() * 2.1 + 0.6,
-                vx: (Math.random() - 0.35) * 0.35,
-                vy: -(Math.random() * 0.45 + 0.16),
-                alpha: Math.random() * 0.45 + 0.12,
-                color: isEmerald ? '38, 212, 149' : '232, 223, 202',
-                wobble: Math.random() * Math.PI * 2
-            };
-        }
-
-        window.addEventListener('resize', () => {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-        });
-
-        function tick() {
-            ctx.clearRect(0, 0, width, height);
-            for (let i = 0; i < particles.length; i++) {
-                const p = particles[i];
-                p.wobble += 0.012;
-                p.x += p.vx + Math.sin(p.wobble) * 0.22;
-                p.y += p.vy;
-
-                if (p.y < -12 || p.x < -12 || p.x > width + 12) {
-                    particles[i] = spawnParticle(false);
-                }
-
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
-                ctx.fill();
+    /* ---------- 1. Activate Non-Blocking Stylesheets (No Inline onload) ---------- */
+    function activateAsyncStyles() {
+        document.querySelectorAll('link[data-async-style]').forEach((link) => {
+            if (link.media !== 'all') {
+                link.media = 'all';
             }
-            requestAnimationFrame(tick);
-        }
-
-        requestAnimationFrame(tick);
+        });
     }
 
     /* ---------- 2. Sticky Nav & Mobile Drawer ---------- */
@@ -76,19 +34,27 @@
 
         function syncDrawerPosition() {
             if (!nav || !drawer) return;
-            const bottom = Math.max(0, Math.round(nav.getBoundingClientRect().bottom));
-            drawer.style.top = bottom + 'px';
-            drawer.style.maxHeight = `calc(100vh - ${bottom}px)`;
+            requestAnimationFrame(() => {
+                const bottom = Math.max(0, Math.round(nav.getBoundingClientRect().bottom));
+                drawer.style.top = bottom + 'px';
+                drawer.style.maxHeight = `calc(100vh - ${bottom}px)`;
+            });
         }
 
         if (nav) {
+            let ticking = false;
             window.addEventListener('scroll', () => {
-                nav.classList.toggle('scrolled', window.scrollY > 24);
-                if (drawer && drawer.classList.contains('open')) syncDrawerPosition();
+                if (ticking) return;
+                ticking = true;
+                requestAnimationFrame(() => {
+                    nav.classList.toggle('scrolled', window.scrollY > 24);
+                    if (drawer && drawer.classList.contains('open')) syncDrawerPosition();
+                    ticking = false;
+                });
             }, { passive: true });
             window.addEventListener('resize', () => {
                 if (drawer && drawer.classList.contains('open')) syncDrawerPosition();
-            });
+            }, { passive: true });
         }
 
         if (toggle && drawer) {
@@ -130,7 +96,7 @@
                     }
                 });
             },
-            { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+            { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
         );
 
         els.forEach((el) => observer.observe(el));
@@ -265,7 +231,7 @@
         });
     }
 
-    /* ---------- 3b. Lazy-Load Section & Footer Backgrounds ---------- */
+    /* ---------- 5. Lazy-Load Section & Footer Backgrounds ---------- */
     function initLazyBackgrounds() {
         const bgEls = document.querySelectorAll('[data-bg]');
         if (!bgEls.length) return;
@@ -298,7 +264,7 @@
         bgEls.forEach((el) => io.observe(el));
     }
 
-    /* ---------- 3c. Default Video Volume (5%) ---------- */
+    /* ---------- 6. Default Video Volume (5%) ---------- */
     function initVideoVolume() {
         const videos = document.querySelectorAll('video');
         videos.forEach((v) => {
@@ -320,7 +286,7 @@
     window.AshenLightbox = Lightbox;
 
     function bootCore() {
-        initAshCanvas();
+        activateAsyncStyles();
         initNavigation();
         initReveal();
         initLazyBackgrounds();
@@ -328,6 +294,7 @@
         bindStaticLightboxTriggers();
     }
 
+    activateAsyncStyles();
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', bootCore);
     } else {

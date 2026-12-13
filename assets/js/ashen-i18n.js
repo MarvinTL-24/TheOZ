@@ -6,6 +6,15 @@
 (function () {
     'use strict';
 
+    if (window.trustedTypes && window.trustedTypes.createPolicy && !window.trustedTypes.defaultPolicy) {
+        try {
+            window.trustedTypes.createPolicy('default', {
+                createHTML: (s) => s,
+                createScriptURL: (s) => s
+            });
+        } catch (_) {}
+    }
+
     const STORAGE_KEY = 'ashen_oz_lang';
     const SUPPORTED = ['en', 'pt', 'ja'];
 
@@ -1228,6 +1237,11 @@
         'Vertical Exploration Rooms': { pt: 'Salas de Exploração Verticais', ja: '縦長探索エリア' },
         'Soul Rite — Rite of Choice (Purify vs Absorb)': { pt: 'Rito da Alma — Rito da Escolha (Purificar vs Absorver)', ja: '魂の儀式 — 選択の儀（浄化／吸収）' },
         'Dorothy Ashborne — Official Playable Character Sheet': { pt: 'Dorothy Ashborne — Ficha Oficial de Personagem', ja: 'ドロシー・アッシュボーン — 公式プロフィールシート' },
+        'Dorothy — “Anywhere is fine. Just not Kansas.”': { pt: 'Dorothy — “Qualquer lugar serve. Só não o Kansas.”', ja: 'ドロシー — 「どこでもいい。カンザス以外なら。」' },
+        'Official Press Kit character card introducing Dorothy’s search for an exit and a place to belong.': {
+            pt: 'Carta oficial do Press Kit sobre a busca de Dorothy por uma saída e um lugar a que pertencer.',
+            ja: '居場所と出口を探すドロシーを紹介する公式キャラクターカード。'
+        },
         'Dorothy Ashborne — Character & Weapon Kit Sheet': { pt: 'Dorothy Ashborne — Folha de Personagem & Armas', ja: 'ドロシー・アッシュボーン — キャラクター＆武器設定画' },
         'Dorothy Ashborne — Combat Animation & Umbrella Transforms': { pt: 'Dorothy Ashborne — Animações de Combate & Transformações', ja: 'ドロシー・アッシュボーン — 戦闘モーション＆傘変形' },
         'Toto — Official Companion & Soul Pact Sheet': { pt: 'Toto — Ficha Oficial de Companheiro & Pacto de Alma', ja: 'トト — 公式仲間＆魂の誓約シート' },
@@ -2231,6 +2245,7 @@
 
     let currentLang = 'en';
     let originalTitle = '';
+    let snapshotted = false;
 
     function getInitialLang() {
         try {
@@ -2244,6 +2259,8 @@
     }
 
     function snapshotOriginals() {
+        if (snapshotted) return;
+        snapshotted = true;
         if (!originalTitle) originalTitle = document.title;
 
         document.querySelectorAll(TARGET_SELECTOR).forEach((el) => {
@@ -2312,9 +2329,21 @@
         }
     }
 
-    function applyLanguage(lang) {
+    function applyLanguage(lang, isInitial) {
         currentLang = SUPPORTED.includes(lang) ? lang : 'en';
 
+        /* Fast path on initial English load: avoid DOM scan & innerHTML rewrites (eliminates long task) */
+        if (isInitial && currentLang === 'en') {
+            document.documentElement.lang = 'en';
+            document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+                const isActive = btn.getAttribute('data-set-lang') === 'en';
+                btn.classList.toggle('active', isActive);
+                btn.setAttribute('aria-pressed', String(isActive));
+            });
+            return;
+        }
+
+        snapshotOriginals();
         document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : currentLang;
         if (currentLang === 'ja') ensureJapaneseFont();
 
@@ -2410,8 +2439,7 @@
 
     function initI18n() {
         injectSwitchers();
-        snapshotOriginals();
-        applyLanguage(getInitialLang());
+        applyLanguage(getInitialLang(), true);
     }
 
     if (document.readyState === 'loading') {

@@ -36,6 +36,47 @@
             align-items: start;
         }
 
+        .dossier-split.toto-split {
+            align-items: center;
+        }
+
+        .dorothy-visual-col {
+            display: flex;
+            flex-direction: column;
+            gap: 1.4rem;
+            position: sticky;
+            top: calc(var(--nav-height) + 1.5rem);
+        }
+
+        .dorothy-sheet-thumb {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            background: radial-gradient(circle at center, #111b17 0%, #070a09 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.65rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .dorothy-sheet-thumb img {
+            width: 100%;
+            height: auto;
+            max-height: 520px;
+            object-fit: contain;
+            border-radius: 3px;
+            transition: transform 0.55s ease;
+        }
+
+        .media-card:hover .dorothy-sheet-thumb img {
+            transform: scale(1.02);
+        }
+
+        .dorothy-sheet-thumb:hover .media-thumb-overlay {
+            opacity: 1;
+        }
+
         .char-sheet-frame {
             border-radius: var(--radius-md);
             overflow: hidden;
@@ -73,18 +114,19 @@
         .profile-list th {
             text-align: left;
             font-family: var(--font-heading);
-            font-size: 0.78rem;
-            letter-spacing: 0.14em;
+            font-size: 0.76rem;
+            letter-spacing: 0.13em;
             color: var(--emerald);
-            padding: 0.75rem 1rem 0.75rem 0;
-            width: 32%;
+            padding: 0.65rem 1rem 0.65rem 0;
+            width: 31%;
             vertical-align: top;
         }
 
         .profile-list td {
-            padding: 0.75rem 0;
+            padding: 0.65rem 0;
             color: var(--parchment-soft);
-            font-size: 1.02rem;
+            font-size: 1rem;
+            line-height: 1.55;
         }
 
         .sheets-pair {
@@ -92,6 +134,7 @@
             grid-template-columns: repeat(2, 1fr);
             gap: 1.65rem;
             margin-top: 2rem;
+            align-items: start;
         }
 
         .combat-grid {
@@ -308,8 +351,39 @@
             .bestiary-grid {
                 grid-template-columns: 1fr;
             }
+            .dorothy-visual-col {
+                position: static;
+            }
             .boss-feature.reverse .boss-art-col {
                 order: 0;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .profile-list,
+            .profile-list tbody {
+                display: block;
+                width: 100%;
+            }
+            .profile-list tr {
+                display: block;
+                padding: 0.65rem 0;
+            }
+            .profile-list th {
+                display: block;
+                width: 100%;
+                padding: 0 0 0.2rem;
+                font-size: 0.72rem;
+            }
+            .profile-list td {
+                display: block;
+                width: 100%;
+                padding: 0;
+                font-size: 0.98rem;
+                line-height: 1.5;
+            }
+            .dorothy-sheet-thumb img {
+                max-height: none;
             }
         }
     </style>
@@ -394,13 +468,24 @@
 
                 <!-- Dorothy Official Sheet + Structured Dossier -->
                 <div class="dossier-split reveal">
-                    <div class="char-sheet-frame"
-                         data-lightbox="assets/images/web/dorothy/sobre.webp"
-                         data-lightbox-group="dorothy"
-                         data-title="Dorothy Ashborne — Official Playable Character Sheet"
-                         data-desc="1917 Kansas orphanage survivor cast into Oz by the Ashen Die. Wields the Witch's Umbrella and Bloody Shoes.">
-                        <img src="assets/images/web/dorothy/sobre.webp" alt="Dorothy Ashborne Official Character Sheet" width="1440" height="841" decoding="async">
-                        <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> View Official Sheet</span></div>
+                    <div class="dorothy-visual-col">
+                        <div class="char-sheet-frame"
+                             data-lightbox="assets/images/web/dorothy/sobre.webp"
+                             data-lightbox-group="dorothy"
+                             data-title="Dorothy Ashborne — Official Playable Character Sheet"
+                             data-desc="1917 Kansas orphanage survivor cast into Oz by the Ashen Die. Wields the Witch's Umbrella and Bloody Shoes.">
+                            <img src="assets/images/web/dorothy/sobre.webp" alt="Dorothy Ashborne Official Character Sheet" width="1440" height="841" decoding="async" fetchpriority="high">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> View Official Sheet</span></div>
+                        </div>
+
+                        <div class="char-sheet-frame"
+                             data-lightbox="assets/images/web/presskit/dorothy-lore.jpg"
+                             data-lightbox-group="dorothy"
+                             data-title="Dorothy — “Anywhere is fine. Just not Kansas.”"
+                             data-desc="Official Press Kit character card introducing Dorothy’s search for an exit and a place to belong.">
+                            <img src="assets/images/web/presskit/dorothy-lore.jpg" alt="Dorothy Official Press Kit Lore Card" width="1280" height="720" loading="lazy" decoding="async">
+                            <div class="media-thumb-overlay"><span class="expand-pill"><i class="fas fa-expand"></i> Read Full Card</span></div>
+                        </div>
                     </div>
 
                     <div class="grimoire-panel">
@@ -456,7 +541,7 @@
                 <!-- Dorothy Design & Animation Sheets -->
                 <div class="sheets-pair reveal">
                     <article class="media-card">
-                        <div class="media-thumb contain sheet"
+                        <div class="dorothy-sheet-thumb"
                              data-lightbox="assets/images/web/dorothy/animacione%201.webp"
                              data-lightbox-group="dorothy"
                              data-title="Dorothy Ashborne — Character &amp; Weapon Kit Sheet"
@@ -471,7 +556,7 @@
                     </article>
 
                     <article class="media-card">
-                        <div class="media-thumb contain sheet"
+                        <div class="dorothy-sheet-thumb"
                              data-lightbox="assets/images/web/dorothy/animaciones%202.webp"
                              data-lightbox-group="dorothy"
                              data-title="Dorothy Ashborne — Combat Animation &amp; Umbrella Transforms"
@@ -489,7 +574,7 @@
                 <div class="ashen-divider"><span>❖</span></div>
 
                 <!-- Companion Spotlight: Toto -->
-                <div class="dossier-split reveal">
+                <div class="dossier-split toto-split reveal">
                     <div class="grimoire-panel">
                         <span class="room-tag">Soul Pact Companion</span>
                         <h2 class="font-display" style="font-size: 1.8rem; margin: 1rem 0 0.65rem;">Toto — Dorothy’s Only Sanctuary</h2>
