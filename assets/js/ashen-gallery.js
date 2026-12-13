@@ -48,7 +48,7 @@
                     id: 'screenshots',
                     label: 'Official Screenshots',
                     icon: 'fa-camera',
-                    desc: 'In-game screenshots from the official Press Kit covering bosses, NPCs, combat arenas, and environments.'
+                    desc: 'Official in-game screenshots covering bosses, NPCs, combat arenas, and environments.'
                 },
                 {
                     id: 'spoilers',
@@ -118,63 +118,63 @@
                 {
                     cat: 'oficial',
                     title: 'The Ashen OZ — Official Game Logo (BI)',
-                    src: 'assets/images/web/presskit/logo-game-ivory.png',
-                    desc: 'Official ivory brand identity logo from the Press Kit.',
-                    tags: ['Logo', 'Press Kit'],
+                    src: 'assets/images/web/official/logo-game-ivory.png',
+                    desc: 'Official ivory brand identity logo of The Ashen OZ.',
+                    tags: ['Logo', 'Official'],
                     contain: true
                 },
                 {
                     cat: 'oficial',
                     title: 'Ashbone Games — Official Studio Emblem (CI)',
-                    src: 'assets/images/web/presskit/logo-studio-white.png',
+                    src: 'assets/images/web/official/logo-studio-white.png',
                     desc: 'Official white corporate identity mark of Ashbone Games.',
-                    tags: ['Logo', 'Press Kit'],
+                    tags: ['Logo', 'Official'],
                     contain: true
                 },
                 {
                     cat: 'oficial',
-                    title: 'Press Kit Key Art — Main Poster',
-                    src: 'assets/images/web/presskit/keyart-main.jpg',
-                    desc: 'Official Press Kit key art contrasting Dorothy’s emerald umbrella against gray OZ.',
-                    tags: ['Key Visual', 'Press Kit']
+                    title: 'Official Key Art — Main Poster',
+                    src: 'assets/images/web/official/keyart-main.jpg',
+                    desc: 'Official key art contrasting Dorothy’s emerald umbrella against gray OZ.',
+                    tags: ['Key Visual', 'Official']
                 },
                 {
                     cat: 'oficial',
                     title: 'Steam Header Capsule',
-                    src: 'assets/images/web/presskit/capsule-header.jpg',
+                    src: 'assets/images/web/official/capsule-header.jpg',
                     desc: 'Official 920×430 horizontal storefront banner.',
-                    tags: ['Key Visual', 'Press Kit']
+                    tags: ['Key Visual', 'Official']
                 },
                 {
                     cat: 'oficial',
                     title: 'Steam Vertical Capsule',
-                    src: 'assets/images/web/presskit/capsule-vertical.jpg',
+                    src: 'assets/images/web/official/capsule-vertical.jpg',
                     desc: 'Official vertical storefront poster of Dorothy under the umbrella.',
-                    tags: ['Key Visual', 'Press Kit'],
+                    tags: ['Key Visual', 'Official'],
                     contain: true
                 },
                 {
                     cat: 'oficial',
                     title: 'Main Cast Lineup — Ozians',
-                    src: 'assets/images/web/presskit/cast-lineup.jpg',
+                    src: 'assets/images/web/official/cast-lineup.jpg',
                     desc: 'Group portrait featuring Dorothy, Toto, Scarecrow, Jack Pumpkinhead, China Maiden, and companions.',
-                    tags: ['Cast', 'Press Kit']
+                    tags: ['Cast', 'Official']
                 },
 
                 // === DOROTHY ===
                 {
                     cat: 'dorothy',
                     title: 'Dorothy — “Anywhere is fine. Just not Kansas.”',
-                    src: 'assets/images/web/presskit/dorothy-lore.jpg',
-                    desc: 'Official Press Kit character card introducing Dorothy’s search for an exit and a place to belong.',
-                    tags: ['Protagonist', 'Press Kit']
+                    src: 'assets/images/web/official/dorothy-lore.jpg',
+                    desc: 'Official character card introducing Dorothy’s search for an exit and a place to belong.',
+                    tags: ['Protagonist', 'Official']
                 },
                 {
                     cat: 'dorothy',
                     title: 'Toto — “Even in darkness, you’re never alone.”',
-                    src: 'assets/images/web/presskit/toto-lore.jpg',
-                    desc: 'Official Press Kit lore card for Dorothy’s faithful black dog with a silver name tag.',
-                    tags: ['Companion', 'Press Kit']
+                    src: 'assets/images/web/official/toto-lore.jpg',
+                    desc: 'Official lore card for Dorothy’s faithful black dog with a silver name tag.',
+                    tags: ['Companion', 'Official']
                 },
                 {
                     cat: 'dorothy',
@@ -253,15 +253,15 @@
                 {
                     cat: 'bosses',
                     title: 'Forgotten Chef Yoop — Character Sheet',
-                    src: 'assets/images/web/presskit/boss-yoop.jpg',
-                    desc: 'Official Press Kit illustration of Yoop wielding his cleaver in chef attire.',
+                    src: 'assets/images/web/official/boss-yoop.jpg',
+                    desc: 'Official illustration of Yoop wielding his cleaver in chef attire.',
                     tags: ['Act Boss', 'Yoop'],
                     contain: true
                 },
                 {
                     cat: 'bosses',
                     title: 'The Witch of the East — Animation & Skill Sheet',
-                    src: 'assets/images/web/presskit/eastern-witch-sheet.jpg',
+                    src: 'assets/images/web/official/eastern-witch-sheet.jpg',
                     desc: 'Official combat poses including Flying Claw and Hand Vomit attack patterns.',
                     tags: ['Boss Art', 'Witch'],
                     contain: true
@@ -269,17 +269,17 @@
                 {
                     cat: 'bosses',
                     title: 'Glinda (Fake Glinda) — Intro Reveal',
-                    src: 'assets/images/web/presskit/boss-fake-glinda.jpg',
-                    desc: 'Gilded golden-haloed boss concept unveiled in the official Press Kit.',
-                    tags: ['Boss Art', 'Press Kit'],
+                    src: 'assets/images/web/official/boss-fake-glinda.jpg',
+                    desc: 'Gilded golden-haloed boss concept of Fake Glinda.',
+                    tags: ['Boss Art', 'Official'],
                     contain: true
                 },
                 {
                     cat: 'bosses',
                     title: 'Glinda’s Handmaidens — Concept Art',
-                    src: 'assets/images/web/presskit/glinda-handmaidens.jpg',
+                    src: 'assets/images/web/official/glinda-handmaidens.jpg',
                     desc: 'Hooded attendants serving Glinda’s gilded court.',
-                    tags: ['Boss Art', 'Press Kit'],
+                    tags: ['Boss Art', 'Official'],
                     contain: true
                 },
 
@@ -343,49 +343,49 @@
                 {
                     cat: 'monstros',
                     title: 'Ashpit Worm — Baby Type',
-                    src: 'assets/images/web/presskit/monster-ashpit-worm-baby.jpg',
+                    src: 'assets/images/web/official/monster-ashpit-worm-baby.jpg',
                     desc: 'Coiled shadow burrower carrying a rusted iron cage upon its shell.',
-                    tags: ['Bestiary', 'Press Kit'],
+                    tags: ['Bestiary', 'Official'],
                     contain: true
                 },
                 {
                     cat: 'monstros',
                     title: 'Ashpit Worm — Giant Type',
-                    src: 'assets/images/web/presskit/monster-ashpit-worm-giant.jpg',
+                    src: 'assets/images/web/official/monster-ashpit-worm-giant.jpg',
                     desc: 'Massive ash-dwelling worm hauling crumbling towers across the abyss.',
-                    tags: ['Bestiary', 'Press Kit'],
+                    tags: ['Bestiary', 'Official'],
                     contain: true
                 },
                 {
                     cat: 'monstros',
                     title: 'The Mangaboo — Dragonfruit Man',
-                    src: 'assets/images/web/presskit/monster-mangaboo-dragonfruit.jpg',
+                    src: 'assets/images/web/official/monster-mangaboo-dragonfruit.jpg',
                     desc: 'Botanical monster reimagining Baum’s subterranean Mangaboos.',
-                    tags: ['Bestiary', 'Press Kit'],
+                    tags: ['Bestiary', 'Official'],
                     contain: true
                 },
                 {
                     cat: 'monstros',
                     title: 'The Mangaboo — Grape Man',
-                    src: 'assets/images/web/presskit/monster-mangaboo-grapeman.jpg',
+                    src: 'assets/images/web/official/monster-mangaboo-grapeman.jpg',
                     desc: 'Cluster-headed orchard brute lurking beneath OZ.',
-                    tags: ['Bestiary', 'Press Kit'],
+                    tags: ['Bestiary', 'Official'],
                     contain: true
                 },
                 {
                     cat: 'monstros',
                     title: 'Preservefolk — Ozians Concept',
-                    src: 'assets/images/web/presskit/monster-preservefolk.jpg',
+                    src: 'assets/images/web/official/monster-preservefolk.jpg',
                     desc: 'Ambush creature sealed inside an amber brine jar.',
-                    tags: ['Bestiary', 'Press Kit'],
+                    tags: ['Bestiary', 'Official'],
                     contain: true
                 },
                 {
                     cat: 'monstros',
                     title: 'Vengeful Wraith — Ashen Dice: Revenant',
-                    src: 'assets/images/web/presskit/monster-vengeful-wraith.jpg',
+                    src: 'assets/images/web/official/monster-vengeful-wraith.jpg',
                     desc: 'Grinning spectral summon linked to the Revenant facet.',
-                    tags: ['Bestiary', 'Press Kit'],
+                    tags: ['Bestiary', 'Official'],
                     contain: true
                 },
 
@@ -435,63 +435,63 @@
                 {
                     cat: 'cenas',
                     title: 'The Orphanage — Concept Architecture',
-                    src: 'assets/images/web/presskit/gales-orphanage.jpg',
+                    src: 'assets/images/web/official/gales-orphanage.jpg',
                     desc: 'Official concept art of Dorothy’s twisted Kansas orphanage hub in OZ.',
-                    tags: ['Orphanage', 'Press Kit'],
+                    tags: ['Orphanage', 'Official'],
                     contain: true
                 },
                 {
                     cat: 'cenas',
                     title: 'The Fountain of Oblivion',
-                    src: 'assets/images/web/presskit/fountain-of-oblivion.jpg',
+                    src: 'assets/images/web/official/fountain-of-oblivion.jpg',
                     desc: 'Haunting anatomical fountain monument from OZ’s forgotten depths.',
-                    tags: ['Landmark', 'Press Kit']
+                    tags: ['Landmark', 'Official']
                 },
                 {
                     cat: 'cenas',
                     title: 'Dream Whale — Colossal Sky Leviathan',
-                    src: 'assets/images/web/presskit/dream-whale.jpg',
+                    src: 'assets/images/web/official/dream-whale.jpg',
                     desc: 'A monumental pale whale drifting silently through the skies of Munchkin Undercity.',
-                    tags: ['Landmark', 'Press Kit']
+                    tags: ['Landmark', 'Official']
                 },
                 {
                     cat: 'cenas',
                     title: 'Tip — Enigmatic Boy NPC Sheet',
-                    src: 'assets/images/web/presskit/npc-tip.jpg',
+                    src: 'assets/images/web/official/npc-tip.jpg',
                     desc: 'Character turnaround and facial expressions for Tip.',
-                    tags: ['NPC', 'Press Kit'],
+                    tags: ['NPC', 'Official'],
                     contain: true
                 },
                 {
                     cat: 'cenas',
                     title: 'Jack Pumpkinhead — Good & Rotten Head',
-                    src: 'assets/images/web/presskit/npc-jack-pumpkinhead.jpg',
+                    src: 'assets/images/web/official/npc-jack-pumpkinhead.jpg',
                     desc: 'Dual personality sheet of OZ’s iconic pumpkin-headed wanderer.',
-                    tags: ['NPC', 'Press Kit'],
+                    tags: ['NPC', 'Official'],
                     contain: true
                 },
                 {
                     cat: 'cenas',
                     title: 'Johnny Dooit — Artisan Portrait',
-                    src: 'assets/images/web/presskit/npc-johnny-dooit.jpg',
+                    src: 'assets/images/web/official/npc-johnny-dooit.jpg',
                     desc: 'Multi-armed craftsman carrying a wooden toolbox across OZ.',
-                    tags: ['NPC', 'Press Kit'],
+                    tags: ['NPC', 'Official'],
                     contain: true
                 },
                 {
                     cat: 'cenas',
                     title: 'Mouse Queen — Royal Sheet',
-                    src: 'assets/images/web/presskit/npc-mouse-queen.jpg',
+                    src: 'assets/images/web/official/npc-mouse-queen.jpg',
                     desc: 'Crowned sovereign of the field mice with expression studies.',
-                    tags: ['NPC', 'Press Kit'],
+                    tags: ['NPC', 'Official'],
                     contain: true
                 },
                 {
                     cat: 'cenas',
                     title: 'Shaggy Man — Nomad Concept',
-                    src: 'assets/images/web/presskit/npc-shaggy-man.jpg',
+                    src: 'assets/images/web/official/npc-shaggy-man.jpg',
                     desc: 'Hooded stranger associated with the Love Magnet.',
-                    tags: ['NPC', 'Press Kit'],
+                    tags: ['NPC', 'Official'],
                     contain: true
                 },
 
@@ -578,9 +578,9 @@
                 {
                     cat: 'variedades',
                     title: 'Three Facets in Action — Revenant, Ashfire & Thunderbolt',
-                    src: 'assets/images/web/presskit/three-facets.jpg',
+                    src: 'assets/images/web/official/three-facets.jpg',
                     desc: 'Official comparison of facet icons, signature colors, and combat effects.',
-                    tags: ['Ashen Dice', 'Press Kit'],
+                    tags: ['Ashen Dice', 'Official'],
                     contain: true
                 },
                 {
@@ -627,151 +627,151 @@
                     tags: ['Dice Kit', 'UI']
                 },
 
-                // === OFFICIAL SCREENSHOTS (PRESS KIT) ===
+                // === OFFICIAL SCREENSHOTS ===
                 {
                     cat: 'screenshots',
                     title: 'Title Screen — The Ashen OZ',
-                    src: 'assets/images/web/presskit/ss-title.jpg',
+                    src: 'assets/images/web/official/ss-title.jpg',
                     desc: 'Official main menu featuring Dorothy beneath her emerald umbrella.',
                     tags: ['Screenshot', 'UI']
                 },
                 {
                     cat: 'screenshots',
                     title: 'Prologue — Yellow Brick Road',
-                    src: 'assets/images/web/presskit/ss-yellow-brick-road.jpg',
+                    src: 'assets/images/web/official/ss-yellow-brick-road.jpg',
                     desc: 'Dorothy stepping onto the ruined Yellow Brick Road in the prologue.',
                     tags: ['Screenshot', 'Prologue']
                 },
                 {
                     cat: 'screenshots',
                     title: 'Roselawn Orphanage Hub',
-                    src: 'assets/images/web/presskit/ss-roselawn-orphanage.jpg',
+                    src: 'assets/images/web/official/ss-roselawn-orphanage.jpg',
                     desc: 'The shattered Kansas orphanage resting inside OZ as Dorothy’s sanctuary.',
                     tags: ['Screenshot', 'Orphanage']
                 },
                 {
                     cat: 'screenshots',
                     title: 'Murkyveil — Atmospheric Exploration',
-                    src: 'assets/images/web/presskit/ss-murkyveil.jpg',
+                    src: 'assets/images/web/official/ss-murkyveil.jpg',
                     desc: 'Navigating rain-slicked ruins and ghostly whispers in Murkyveil.',
                     tags: ['Screenshot', 'Scene']
                 },
                 {
                     cat: 'screenshots',
                     title: 'Claiming the Witch’s Umbrella',
-                    src: 'assets/images/web/presskit/ss-umbrella.jpg',
+                    src: 'assets/images/web/official/ss-umbrella.jpg',
                     desc: 'Emerald mist awakening as Dorothy lifts her primary weapon.',
                     tags: ['Screenshot', 'Awakening']
                 },
                 {
                     cat: 'screenshots',
                     title: 'Boss Fight — Wicked Witch of the East',
-                    src: 'assets/images/web/presskit/ss-boss-witch-east.jpg',
+                    src: 'assets/images/web/official/ss-boss-witch-east.jpg',
                     desc: 'Confronting the Wicked Witch of the East in crimson-lit combat.',
                     tags: ['Screenshot', 'Boss Fight']
                 },
                 {
                     cat: 'screenshots',
                     title: 'Boss Fight — Witch of the East Claw Barrage',
-                    src: 'assets/images/web/presskit/ss-boss-witch-attack.jpg',
+                    src: 'assets/images/web/official/ss-boss-witch-attack.jpg',
                     desc: 'Evading the Eastern Witch’s relentless claw sweep attack.',
                     tags: ['Screenshot', 'Boss Fight']
                 },
                 {
                     cat: 'screenshots',
                     title: 'Boss Fight — Scarecrow Flame Arena',
-                    src: 'assets/images/web/presskit/ss-boss-scarecrow.jpg',
+                    src: 'assets/images/web/official/ss-boss-scarecrow.jpg',
                     desc: 'Intense aerial battle amidst towering pillars of fire against Scarecrow.',
                     tags: ['Screenshot', 'Boss Fight']
                 },
                 {
                     cat: 'screenshots',
                     title: 'Boss Fight — Forgotten Chef Yoop',
-                    src: 'assets/images/web/presskit/ss-boss-yoop.jpg',
+                    src: 'assets/images/web/official/ss-boss-yoop.jpg',
                     desc: 'Facing Yoop and his giant cleaver across the banquet hall.',
                     tags: ['Screenshot', 'Yoop']
                 },
                 {
                     cat: 'screenshots',
                     title: 'Ashen Dice — Facet Selection UI',
-                    src: 'assets/images/web/presskit/ss-dice-select.jpg',
+                    src: 'assets/images/web/official/ss-dice-select.jpg',
                     desc: 'Choosing one of three Revenant facet enhancements mid-run.',
                     tags: ['Screenshot', 'Ashen Dice']
                 },
                 {
                     cat: 'screenshots',
                     title: 'Ashen Dice — Revenant Build Choices',
-                    src: 'assets/images/web/presskit/ss-revenant-select.jpg',
+                    src: 'assets/images/web/official/ss-revenant-select.jpg',
                     desc: 'Selecting Chained Phantom, Splintered Phantom, or Soul Corrosion.',
                     tags: ['Screenshot', 'Ashen Dice']
                 },
                 {
                     cat: 'screenshots',
                     title: 'Encounter — China Maiden',
-                    src: 'assets/images/web/presskit/ss-china-maiden.jpg',
+                    src: 'assets/images/web/official/ss-china-maiden.jpg',
                     desc: 'Meeting the porcelain China Maiden inside a quiet OZ hall.',
                     tags: ['Screenshot', 'NPC']
                 },
                 {
                     cat: 'screenshots',
                     title: 'Orphanage Gathering — Jack, Tip & China Maiden',
-                    src: 'assets/images/web/presskit/ss-npc-trio.jpg',
+                    src: 'assets/images/web/official/ss-npc-trio.jpg',
                     desc: 'Companions and wanderers gathered together inside the sanctuary.',
                     tags: ['Screenshot', 'NPC']
                 },
                 {
                     cat: 'screenshots',
                     title: 'Encounter — Shaggy Man & The Love Magnet',
-                    src: 'assets/images/web/presskit/ss-meet-shaggyman.jpg',
+                    src: 'assets/images/web/official/ss-meet-shaggyman.jpg',
                     desc: 'Shaggy Man explaining the power of the Love Magnet.',
                     tags: ['Screenshot', 'NPC']
                 },
                 {
                     cat: 'screenshots',
                     title: 'Encounter — Jack Pumpkinhead',
-                    src: 'assets/images/web/presskit/ss-jack.jpg',
+                    src: 'assets/images/web/official/ss-jack.jpg',
                     desc: 'Conversing with Jack Pumpkinhead inside the dimly lit hub.',
                     tags: ['Screenshot', 'NPC']
                 },
                 {
                     cat: 'screenshots',
                     title: 'Encounter — Mouse Queen’s Chamber',
-                    src: 'assets/images/web/presskit/ss-mouse-queen.jpg',
+                    src: 'assets/images/web/official/ss-mouse-queen.jpg',
                     desc: 'An audience with the Mouse Queen and her guards.',
                     tags: ['Screenshot', 'NPC']
                 },
                 {
                     cat: 'screenshots',
                     title: 'Encounter — Johnny Dooit’s Workshop',
-                    src: 'assets/images/web/presskit/ss-johnny-dooit.jpg',
+                    src: 'assets/images/web/official/ss-johnny-dooit.jpg',
                     desc: 'Visiting Johnny Dooit amid gears and warm workshop lanterns.',
                     tags: ['Screenshot', 'NPC']
                 },
                 {
                     cat: 'screenshots',
                     title: 'Ruins — Fallen Glinda Statue',
-                    src: 'assets/images/web/presskit/ss-glinda-head.jpg',
+                    src: 'assets/images/web/official/ss-glinda-head.jpg',
                     desc: 'Inspecting the inscription beneath a shattered statue of Glinda.',
                     tags: ['Screenshot', 'Scene']
                 },
                 {
                     cat: 'screenshots',
                     title: 'Golden Fields — Scarecrow Silhouette',
-                    src: 'assets/images/web/presskit/ss-scarecrow-field.jpg',
+                    src: 'assets/images/web/official/ss-scarecrow-field.jpg',
                     desc: 'Dorothy walking beneath a suspended Scarecrow against amber fields.',
                     tags: ['Screenshot', 'Scene']
                 },
                 {
                     cat: 'screenshots',
                     title: 'Orphanage Jukebox — Original Soundtrack',
-                    src: 'assets/images/web/presskit/ss-music.jpg',
+                    src: 'assets/images/web/official/ss-music.jpg',
                     desc: 'In-game music box listing tracks from Ashen OZ’s melancholic score.',
                     tags: ['Screenshot', 'UI']
                 },
                 {
                     cat: 'screenshots',
                     title: 'Moonlit Forest — Nunkie Encounter',
-                    src: 'assets/images/web/presskit/ss-nunkie.jpg',
+                    src: 'assets/images/web/official/ss-nunkie.jpg',
                     desc: 'A quiet emerald-lit clearing deep within the woods of OZ.',
                     tags: ['Screenshot', 'Scene']
                 },
