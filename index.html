@@ -5,22 +5,88 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Ashen OZ — Dark Fantasy Action Roguelite | Ashbone Games</title>
     <meta name="description" content="The OZ you knew is gone. The Ashen OZ is a dark fantasy action roguelite by Ashbone Games, reimagining The Wizard of Oz with fast chained combat, precise boss fights, and Dorothy's search for her lost memories.">
-    <link rel="icon" type="image/png" __FAV_KEEP__="assets/images/web/dorothy/icon.webp">
+    <link rel="icon" type="image/webp" href="assets/images/web/dorothy/icon.webp">
 
-    <!-- Fonts matching the official artwork & grimoire aesthetic -->
+    <!-- Fonts & Styles (Non-blocking, Strict CSP compliant, Zero Font Awesome CDN) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="image" href="assets/images/web/blackground%20oficial.webp" fetchpriority="high">
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap">
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
+    <link rel="preload" as="image" imagesrcset="assets/images/web/hero-bg-mobile.jpg 640w, assets/images/web/blackground%20oficial.webp 1280w" imagesizes="100vw" fetchpriority="high">
+    <link rel="preload" as="style" href="assets/css/ashen-theme.min.css">
+    <link rel="stylesheet" href="assets/css/ashen-theme.min.css" media="print" data-async-style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@1,400;1,600&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" media="print" data-async-style>
     <noscript>
-        <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+        <link rel="stylesheet" href="assets/css/ashen-theme.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@1,400;1,600&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     </noscript>
-    <link rel="stylesheet" href="assets/css/ashen-theme.min.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "The Ashen OZ",
+      "alternateName": ["灰色のオズ", "잿빛의 오즈"],
+      "description": "The Ashen OZ is a dark fantasy action roguelite that reimagines The Wizard of Oz through a dark and emotional lens, combining fast chained combat, precise boss fights, and Dorothy's search for her lost memories.",
+      "genre": ["Dark Fantasy", "Action Roguelite"],
+      "gamePlatform": ["PC (Steam)", "Consoles (Planned)"],
+      "applicationCategory": "Game",
+      "url": "https://theashenoz.vercel.app/",
+      "image": "https://theashenoz.vercel.app/assets/images/web/blackground%20oficial.webp",
+      "trailer": {
+        "@type": "VideoObject",
+        "name": "The Ashen OZ — Official Trailer",
+        "url": "https://www.youtube.com/watch?v=wJ_zPot8Ol0"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Ashbone Games",
+        "email": "ash@ashbonegames.com",
+        "sameAs": [
+          "https://x.com/OzAshborne",
+          "https://discord.com/invite/5bvgyKB48U",
+          "https://store.steampowered.com/app/4375420/The_Ashen_OZ/"
+        ]
+      }
+    }
+    </script>
 
     <style>
+        /* ===== CRITICAL ABOVE-THE-FOLD CSS (Zero Render-Blocking / Zero CLS) ===== */
+        @font-face{font-family:'Cinzel Decorative Fallback';src:local('Georgia'),local('Times New Roman');size-adjust:106%;ascent-override:95%;descent-override:25%;line-gap-override:0%}
+        @font-face{font-family:'Cinzel Fallback';src:local('Georgia'),local('Times New Roman');size-adjust:102%;ascent-override:95%;descent-override:25%;line-gap-override:0%}
+        @font-face{font-family:'Cormorant Garamond Fallback';src:local('Georgia'),local('Times New Roman');size-adjust:88%;ascent-override:96%;descent-override:26%;line-gap-override:0%}
+        @font-face{font-family:'Crimson Pro Fallback';src:local('Georgia'),local('Times New Roman');size-adjust:92%;ascent-override:96%;descent-override:24%;line-gap-override:0%}
+        :root{--bg-void:#060908;--parchment:#ece4cf;--parchment-soft:#d5ccb6;--ash-text:#c2bcae;--ash-muted:#8a8579;--emerald:#26d495;--gold:#c9a760;--border-subtle:rgba(236,228,207,.12);--border-ornate:rgba(201,167,96,.34);--border-emerald:rgba(38,212,149,.45);--shadow-deep:0 24px 60px rgba(0,0,0,.78);--font-display:'Cinzel Decorative','Cinzel Decorative Fallback','Cinzel',Georgia,serif;--font-heading:'Cinzel','Cinzel Fallback',Georgia,serif;--font-quote:'Cormorant Garamond','Cormorant Garamond Fallback',Georgia,serif;--font-body:'Crimson Pro','Crimson Pro Fallback',Georgia,serif;--nav-height:76px;--container-max:1240px;--radius-sm:4px;--radius-md:10px;--transition:.32s cubic-bezier(.22,1,.36,1)}
+        *,*::before,*::after{box-sizing:border-box}
+        html{background-color:var(--bg-void);scroll-behavior:smooth}
+        body{margin:0;background-color:var(--bg-void);color:var(--parchment);font-family:var(--font-body);font-size:1.125rem;line-height:1.72;overflow-x:hidden}
+        img,video{max-width:100%;height:auto;display:block}
+        a{color:var(--emerald);text-decoration:none}
+        .dispatch-ribbon{position:relative;z-index:1001;background:linear-gradient(90deg,#091411 0%,#122820 50%,#1a0c0e 100%);border-bottom:1px solid rgba(38,212,149,.28);padding:.5rem 1.25rem;font-size:.92rem;text-align:center;color:var(--parchment-soft);display:flex;align-items:center;justify-content:center;gap:.75rem;flex-wrap:wrap}
+        .dispatch-ribbon .ribbon-badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(38,212,149,.14);border:1px solid var(--border-emerald);color:var(--emerald);font-family:var(--font-heading);font-size:.72rem;letter-spacing:.12em;padding:.15rem .6rem;border-radius:999px}
+        .site-nav{position:sticky;top:0;height:var(--nav-height);background:rgba(6,10,9,.9);border-bottom:1px solid var(--border-ornate);z-index:1000}
+        .nav-inner{max-width:1360px;height:100%;margin:0 auto;padding:0 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+        .nav-brand{display:inline-flex;align-items:center;gap:.75rem;color:var(--parchment);flex-shrink:0}
+        .nav-brand-icon{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gold);object-fit:cover}
+        .nav-brand-text{display:flex;flex-direction:column;line-height:1;white-space:nowrap}
+        .nav-brand-title{font-family:var(--font-display);font-size:1.25rem;letter-spacing:.08em;color:var(--parchment)}
+        .nav-brand-sub{font-family:var(--font-heading);font-size:.62rem;letter-spacing:.22em;color:var(--emerald);margin-top:3px}
+        .nav-links{display:flex;align-items:center;gap:1.05rem;flex-wrap:nowrap}
+        .nav-links a{font-family:var(--font-heading);font-size:.73rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--parchment-soft);white-space:nowrap}
+        .nav-actions{display:flex;align-items:center;gap:.65rem;flex-shrink:0}
+        .nav-toggle{display:none;background:transparent;border:1px solid var(--border-ornate);color:var(--parchment);width:42px;height:42px;border-radius:var(--radius-sm);align-items:center;justify-content:center}
+        .mobile-drawer{display:none}
+        .themed-section{position:relative;padding:5.5rem 1.5rem;overflow:hidden}
+        .section-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;opacity:.58;transform:scale(1.03);pointer-events:none}
+        .section-vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(6,9,8,.92) 0%,rgba(6,9,8,.58) 46%,rgba(6,9,8,.35) 100%),linear-gradient(180deg,rgba(6,9,8,.4) 0%,rgba(6,9,8,.18) 55%,var(--bg-void) 100%)}
+        .container{max-width:var(--container-max);margin:0 auto;position:relative;z-index:3}
+        .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;font-family:var(--font-heading);font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.78rem 1.45rem;border-radius:var(--radius-sm);border:1px solid transparent;cursor:pointer}
+        .btn-primary{background:linear-gradient(135deg,#124034 0%,#1d6b54 100%);border-color:var(--emerald);color:var(--parchment)}
+        .btn-crimson{background:linear-gradient(135deg,#6b1118 0%,#9e1b24 100%);border-color:#d64550;color:var(--parchment)}
+        .btn-ghost{background:rgba(12,18,16,.72);border-color:var(--border-ornate);color:var(--parchment)}
+        .btn-sm{padding:.52rem .95rem;font-size:.72rem}
+        @media (max-width:1160px){.nav-links,.nav-actions .btn-steam-nav{display:none}.nav-toggle{display:inline-flex}}
+        @media (max-width:640px){.nav-inner{padding:0 .9rem;gap:.6rem}.nav-brand-title{font-size:1.05rem}.themed-section{padding:4rem 1.1rem}.dispatch-ribbon{font-size:.82rem}}
+
         /* ===== INDEX-SPECIFIC LAYOUTS ===== */
         .hero-section {
             min-height: calc(100vh - var(--nav-height));
@@ -506,7 +572,7 @@
     </style>
 </head>
 <body>
-    <canvas id="ash-canvas" aria-hidden="true"></canvas>
+    <div id="ash-canvas" aria-hidden="true"></div>
 
     <!-- Official X / Playtest Announcement Ribbon -->
     <div class="dispatch-ribbon">
@@ -567,7 +633,16 @@
     <main>
         <!-- ==================== HERO SECTION ==================== -->
         <section id="home" class="themed-section hero-section">
-            <div class="section-bg bg-hero" style="background-image: url('assets/images/web/blackground%20oficial.webp');"></div>
+            <img class="section-bg bg-hero"
+                 src="assets/images/web/blackground%20oficial.webp"
+                 srcset="assets/images/web/hero-bg-mobile.jpg 640w, assets/images/web/blackground%20oficial.webp 1280w"
+                 sizes="100vw"
+                 alt=""
+                 aria-hidden="true"
+                 width="1280"
+                 height="720"
+                 fetchpriority="high"
+                 decoding="async">
             <div class="section-vignette vignette-hero"></div>
 
             <div class="container">
@@ -596,7 +671,7 @@
                         </div>
 
                         <div class="hero-studio-mark">
-                            <img src="assets/images/web/logo.webp" alt="Ashbone Games Logo" width="1031" height="356" decoding="async">
+                            <img src="assets/images/web/logo-sm.png" alt="Ashbone Games Logo" width="260" height="110" decoding="async">
                             <span>Ashbone Games &bull; Unity 6 &bull; Steam (PC) &amp; Consoles Planned &bull; 2028</span>
                         </div>
                     </div>
@@ -609,8 +684,9 @@
                         </div>
 
                         <div class="hero-video-wrap">
-                            <video controls playsinline preload="none" poster="assets/images/web/blackground%20oficial.webp">
+                            <video controls playsinline preload="none" poster="assets/images/web/hero-video-poster.jpg">
                                 <source src="assets/images/galery/apresenta%C3%A7%C3%A3o.mp4" type="video/mp4">
+                                <track kind="captions" srclang="en" label="English" src="assets/captions/presentation.vtt">
                                 Your browser does not support HTML5 video.
                             </video>
                         </div>
@@ -737,8 +813,9 @@
                 <!-- Community Spotlight: Video Showcase + Discord QR + Thank You Ozians -->
                 <div class="community-split reveal">
                     <div class="video-showcase-card">
-                        <video controls playsinline preload="none" poster="assets/images/web/agradecimento.webp">
+                        <video controls playsinline preload="none" poster="assets/images/web/agradecimento-poster.jpg">
                             <source src="assets/images/galery/conquista.mp4" type="video/mp4">
+                            <track kind="captions" srclang="en" label="English" src="assets/captions/milestone.vtt">
                             Your browser does not support HTML5 video.
                         </video>
                         <div class="media-body">
@@ -1259,7 +1336,7 @@
 
         <div class="footer-body">
             <div class="footer-col">
-                <img src="assets/images/web/logo.webp" alt="Ashbone Games" class="footer-logo-img" width="1031" height="356" loading="lazy" decoding="async">
+                <img src="assets/images/web/logo-sm.png" alt="Ashbone Games" class="footer-logo-img" width="260" height="110" loading="lazy" decoding="async">
                 <p class="text-ash" style="font-size: 0.96rem; margin: 0;">
                     <em>The Ashen OZ</em> is a dark fantasy action roguelite crafted by Ashbone Games. Follow development updates, playtest invitations, and official media across our channels.
                 </p>
@@ -1300,6 +1377,6 @@
 
     <script src="assets/js/ashen-core.min.js" defer></script>
     <script src="assets/js/ashen-i18n.min.js" defer></script>
-    <script type="module" src="assets/js/firebase-init.js"></script>
+    <script src="assets/js/firebase-init.js" defer></script>
 </body>
 </html>

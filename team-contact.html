@@ -5,21 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Team &amp; Contact — Ashbone Games | The Ashen OZ</title>
     <meta name="description" content="Meet Ashbone Games, the indie studio behind The Ashen OZ. Read the founding story from @OzAshborne, our development timeline, and connect via Steam, Discord, X, or email.">
-    <link rel="icon" type="image/png" __FAV_KEEP__="assets/images/web/dorothy/icon.webp">
+    <link rel="icon" type="image/webp" href="assets/images/web/dorothy/icon.webp">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="image" href="assets/images/web/logo.webp" fetchpriority="high">
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap">
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
+    <link rel="preload" as="style" href="assets/css/ashen-theme.min.css">
+    <link rel="stylesheet" href="assets/css/ashen-theme.min.css" media="print" data-async-style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@1,400;1,600&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" media="print" data-async-style>
     <noscript>
-        <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+        <link rel="stylesheet" href="assets/css/ashen-theme.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@1,400;1,600&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     </noscript>
-    <link rel="stylesheet" href="assets/css/ashen-theme.min.css">
 
     <style>
+        @font-face{font-family:'Cinzel Decorative Fallback';src:local('Georgia'),local('Times New Roman');size-adjust:106%;ascent-override:95%;descent-override:25%;line-gap-override:0%}
+        @font-face{font-family:'Cinzel Fallback';src:local('Georgia'),local('Times New Roman');size-adjust:102%;ascent-override:95%;descent-override:25%;line-gap-override:0%}
+        @font-face{font-family:'Cormorant Garamond Fallback';src:local('Georgia'),local('Times New Roman');size-adjust:88%;ascent-override:96%;descent-override:26%;line-gap-override:0%}
+        @font-face{font-family:'Crimson Pro Fallback';src:local('Georgia'),local('Times New Roman');size-adjust:92%;ascent-override:96%;descent-override:24%;line-gap-override:0%}
+        :root{--bg-void:#060908;--parchment:#ece4cf;--parchment-soft:#d5ccb6;--emerald:#26d495;--gold:#c9a760;--border-ornate:rgba(201,167,96,.34);--font-display:'Cinzel Decorative','Cinzel Decorative Fallback','Cinzel',Georgia,serif;--font-heading:'Cinzel','Cinzel Fallback',Georgia,serif;--font-quote:'Cormorant Garamond','Cormorant Garamond Fallback',Georgia,serif;--font-body:'Crimson Pro','Crimson Pro Fallback',Georgia,serif;--nav-height:76px;--radius-sm:4px;--radius-md:10px;--transition:.32s cubic-bezier(.22,1,.36,1)}
+        *,*::before,*::after{box-sizing:border-box}
+        html,body{margin:0;background-color:var(--bg-void);color:var(--parchment);font-family:var(--font-body);overflow-x:hidden}
+        .site-nav{position:sticky;top:0;height:var(--nav-height);background:rgba(6,10,9,.9);border-bottom:1px solid var(--border-ornate);z-index:1000}
+        .nav-toggle,.mobile-drawer{display:none}
+        @media (max-width:1160px){.nav-links,.nav-actions .btn-steam-nav{display:none}.nav-toggle{display:inline-flex}}
         .studio-hero-box {
             text-align: center;
             max-width: 880px;
@@ -379,7 +388,7 @@
     </style>
 </head>
 <body>
-    <canvas id="ash-canvas" aria-hidden="true"></canvas>
+    <div id="ash-canvas" aria-hidden="true"></div>
 
     <!-- Announcement Ribbon -->
     <div class="dispatch-ribbon">
@@ -777,7 +786,7 @@
 
         <div class="footer-body">
             <div class="footer-col">
-                <img src="assets/images/web/logo.webp" alt="Ashbone Games" class="footer-logo-img" width="1031" height="356" loading="lazy" decoding="async">
+                <img src="assets/images/web/logo-sm.png" alt="Ashbone Games" class="footer-logo-img" width="260" height="110" loading="lazy" decoding="async">
                 <p class="text-ash" style="font-size: 0.96rem; margin: 0;">
                     Ashbone Games — South Korea-based indie studio crafting <em>The Ashen OZ</em> with passion, precision, and gratitude to our global community of Ozians.
                 </p>
@@ -817,62 +826,7 @@
 
     <script src="assets/js/ashen-core.min.js" defer></script>
     <script src="assets/js/ashen-i18n.min.js" defer></script>
-    <script type="module" src="assets/js/firebase-init.js"></script>
-    <script>
-        (function () {
-            'use strict';
-            const form = document.getElementById('contactForm');
-            const notice = document.getElementById('formNotice');
-            const copyBtn = document.getElementById('copyEmailBtn');
-
-            let lastNoticeKey = null;
-
-            function showNotice(key) {
-                lastNoticeKey = key;
-                const ui = window.AshenI18n ? window.AshenI18n.ui() : null;
-                if (key === 'copied') {
-                    notice.innerHTML = `<i class="fas fa-check text-emerald"></i> ${ui ? ui.copied : 'Copied <strong>ash@ashbonegames.com</strong> to clipboard.'}`;
-                } else if (key === 'emailFallback') {
-                    notice.innerHTML = ui ? ui.emailFallback : 'Official studio email: <strong>ash@ashbonegames.com</strong>';
-                } else if (key === 'draftReady') {
-                    notice.innerHTML = `<i class="fas fa-feather-pointed text-emerald"></i> ${ui ? ui.draftReady : 'Your email draft to <strong>ash@ashbonegames.com</strong> is ready in your mail app. Thank you for reaching out!'}`;
-                }
-                notice.classList.add('show');
-            }
-
-            window.addEventListener('ashen:langchange', () => {
-                if (lastNoticeKey && notice.classList.contains('show')) {
-                    showNotice(lastNoticeKey);
-                }
-            });
-
-            if (copyBtn) {
-                copyBtn.addEventListener('click', () => {
-                    navigator.clipboard.writeText('ash@ashbonegames.com').then(() => {
-                        showNotice('copied');
-                    }).catch(() => {
-                        showNotice('emailFallback');
-                    });
-                });
-            }
-
-            if (form) {
-                form.addEventListener('submit', (e) => {
-                    e.preventDefault();
-                    const name = document.getElementById('senderName').value.trim();
-                    const email = document.getElementById('senderEmail').value.trim();
-                    const cat = document.getElementById('inquiryType').value;
-                    const subj = document.getElementById('inquirySubject').value.trim();
-                    const msg = document.getElementById('inquiryMessage').value.trim();
-
-                    const mailSubject = encodeURIComponent(`[${cat}] ${subj} — from ${name}`);
-                    const mailBody = encodeURIComponent(`Name: ${name}\nReply Email: ${email}\nCategory: ${cat}\n\n${msg}`);
-                    window.location.href = `mailto:ash@ashbonegames.com?subject=${mailSubject}&body=${mailBody}`;
-
-                    showNotice('draftReady');
-                });
-            }
-        })();
-    </script>
+    <script src="assets/js/ashen-contact.min.js" defer></script>
+    <script src="assets/js/firebase-init.js" defer></script>
 </body>
 </html>
