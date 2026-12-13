@@ -188,7 +188,7 @@
 
         .video-archive-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 1.75rem;
             margin-bottom: 3.5rem;
         }
@@ -198,13 +198,53 @@
             border: 1px solid var(--border-ornate);
             border-radius: var(--radius-md);
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
         }
 
-        .video-archive-card video {
+        .video-archive-card video,
+        .video-archive-card .trailer-poster-link img {
             width: 100%;
             aspect-ratio: 16 / 9;
             background: #000;
             object-fit: cover;
+            display: block;
+        }
+
+        .trailer-poster-link {
+            position: relative;
+            display: block;
+            overflow: hidden;
+        }
+
+        .trailer-play-badge {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(5, 9, 8, 0.35);
+            transition: background var(--transition);
+        }
+
+        .trailer-poster-link:hover .trailer-play-badge {
+            background: rgba(5, 9, 8, 0.18);
+        }
+
+        .trailer-play-badge span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.65rem 1.2rem;
+            border-radius: 999px;
+            background: rgba(158, 27, 36, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #fff;
+            font-family: var(--font-heading);
+            font-size: 0.78rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
         }
 
         .empty-state {
@@ -252,7 +292,7 @@
             </div>
 
             <div class="nav-actions">
-                <a href="https://store.steampowered.com/app/4375420/" target="_blank" rel="noopener" class="btn btn-primary btn-sm btn-steam-nav">
+                <a href="https://store.steampowered.com/app/4375420/The_Ashen_OZ/" target="_blank" rel="noopener" class="btn btn-primary btn-sm btn-steam-nav">
                     <i class="fab fa-steam"></i> Wishlist
                 </a>
                 <button id="navToggle" class="nav-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false">
@@ -294,6 +334,20 @@
                     </div>
 
                     <div class="video-archive-grid">
+                        <article class="video-archive-card">
+                            <a class="trailer-poster-link" href="https://www.youtube.com/watch?v=wJ_zPot8Ol0" target="_blank" rel="noopener">
+                                <img src="assets/images/web/presskit/keyart-main.jpg" alt="The Ashen OZ Official Trailer" width="1280" height="720" loading="lazy" decoding="async">
+                                <div class="trailer-play-badge">
+                                    <span><i class="fab fa-youtube"></i> Watch on YouTube</span>
+                                </div>
+                            </a>
+                            <div class="media-body">
+                                <span class="ashen-tag crimson" style="align-self: flex-start; margin-bottom: 0.5rem;">Official Trailer</span>
+                                <h3>The Ashen OZ — Official Trailer (YouTube)</h3>
+                                <p>Official Press Kit reveal trailer showcasing chained combat, boss encounters, and the six powers of the Ashen Dice.</p>
+                            </div>
+                        </article>
+
                         <article class="video-archive-card">
                             <video controls playsinline preload="none" poster="assets/images/web/blackground%20oficial.webp">
                                 <source src="assets/images/galery/apresenta%C3%A7%C3%A3o.mp4" type="video/mp4">
@@ -359,8 +413,9 @@
                 </p>
                 <div class="footer-socials">
                     <a class="social-pill" href="https://x.com/OzAshborne" target="_blank" rel="noopener"><i class="fab fa-x-twitter"></i> @OzAshborne</a>
-                    <a class="social-pill" href="https://discord.gg/5bvgyKB48U" target="_blank" rel="noopener"><i class="fab fa-discord"></i> Discord</a>
-                    <a class="social-pill" href="https://store.steampowered.com/app/4375420/" target="_blank" rel="noopener"><i class="fab fa-steam"></i> Steam</a>
+                    <a class="social-pill" href="https://discord.com/invite/5bvgyKB48U" target="_blank" rel="noopener"><i class="fab fa-discord"></i> Discord</a>
+                    <a class="social-pill" href="https://store.steampowered.com/app/4375420/The_Ashen_OZ/" target="_blank" rel="noopener"><i class="fab fa-steam"></i> Steam</a>
+                    <a class="social-pill" href="https://www.youtube.com/watch?v=wJ_zPot8Ol0" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> YouTube</a>
                 </div>
             </div>
 
@@ -379,6 +434,7 @@
                 <ul>
                     <li><a href="#sec-cenas" onclick="window.selectGalleryCategory('cenas')">World &amp; Scenes</a></li>
                     <li><a href="#sec-jogabilidade" onclick="window.selectGalleryCategory('jogabilidade')">Combat &amp; Gameplay</a></li>
+                    <li><a href="#sec-screenshots" onclick="window.selectGalleryCategory('screenshots')">Official Screenshots</a></li>
                     <li><a href="#sec-variedades" onclick="window.selectGalleryCategory('variedades')">Dice, UI &amp; Endings</a></li>
                     <li><a href="#sec-spoilers" onclick="window.selectGalleryCategory('spoilers')">Spoilers &amp; Extras</a></li>
                 </ul>
@@ -442,11 +498,17 @@
                     desc: 'The 6 Facets of the Ashen Dice, Phantom evolution, Assembly Kit UI screens, and the Purify vs. Absorb Soul Rite.'
                 },
                 {
+                    id: 'screenshots',
+                    label: 'Official Screenshots',
+                    icon: 'fa-camera',
+                    desc: 'In-game screenshots from the official Press Kit covering bosses, NPCs, combat arenas, and environments.'
+                },
+                {
                     id: 'spoilers',
                     label: 'Spoilers & Extras',
                     icon: 'fa-eye-slash',
                     isSpoiler: true,
-                    desc: 'In-game story moments, tutorial boss reveal, Blood Shoes acquisition, Scarecrow Phase II, and Yob’s boss room phases.'
+                    desc: 'In-game story moments, tutorial boss reveal, Bloody Shoes acquisition, Scarecrow Phase II, and Yoop’s boss room phases.'
                 }
             ];
 
@@ -506,8 +568,67 @@
                     tags: ['Logo', 'Studio'],
                     contain: true
                 },
+                {
+                    cat: 'oficial',
+                    title: 'The Ashen OZ — Official Game Logo (BI)',
+                    src: 'assets/images/web/presskit/logo-game-ivory.png',
+                    desc: 'Official ivory brand identity logo from the Press Kit.',
+                    tags: ['Logo', 'Press Kit'],
+                    contain: true
+                },
+                {
+                    cat: 'oficial',
+                    title: 'Ashbone Games — Official Studio Emblem (CI)',
+                    src: 'assets/images/web/presskit/logo-studio-white.png',
+                    desc: 'Official white corporate identity mark of Ashbone Games.',
+                    tags: ['Logo', 'Press Kit'],
+                    contain: true
+                },
+                {
+                    cat: 'oficial',
+                    title: 'Press Kit Key Art — Main Poster',
+                    src: 'assets/images/web/presskit/keyart-main.jpg',
+                    desc: 'Official Press Kit key art contrasting Dorothy’s emerald umbrella against gray OZ.',
+                    tags: ['Key Visual', 'Press Kit']
+                },
+                {
+                    cat: 'oficial',
+                    title: 'Steam Header Capsule',
+                    src: 'assets/images/web/presskit/capsule-header.jpg',
+                    desc: 'Official 920×430 horizontal storefront banner.',
+                    tags: ['Key Visual', 'Press Kit']
+                },
+                {
+                    cat: 'oficial',
+                    title: 'Steam Vertical Capsule',
+                    src: 'assets/images/web/presskit/capsule-vertical.jpg',
+                    desc: 'Official vertical storefront poster of Dorothy under the umbrella.',
+                    tags: ['Key Visual', 'Press Kit'],
+                    contain: true
+                },
+                {
+                    cat: 'oficial',
+                    title: 'Main Cast Lineup — Ozians',
+                    src: 'assets/images/web/presskit/cast-lineup.jpg',
+                    desc: 'Group portrait featuring Dorothy, Toto, Scarecrow, Jack Pumpkinhead, China Maiden, and companions.',
+                    tags: ['Cast', 'Press Kit']
+                },
 
                 // === DOROTHY ===
+                {
+                    cat: 'dorothy',
+                    title: 'Dorothy — “Anywhere is fine. Just not Kansas.”',
+                    src: 'assets/images/web/presskit/dorothy-lore.jpg',
+                    desc: 'Official Press Kit character card introducing Dorothy’s search for an exit and a place to belong.',
+                    tags: ['Protagonist', 'Press Kit']
+                },
+                {
+                    cat: 'dorothy',
+                    title: 'Toto — “Even in darkness, you’re never alone.”',
+                    src: 'assets/images/web/presskit/toto-lore.jpg',
+                    desc: 'Official Press Kit lore card for Dorothy’s faithful black dog with a silver name tag.',
+                    tags: ['Companion', 'Press Kit']
+                },
                 {
                     cat: 'dorothy',
                     title: 'Dorothy Ashborne — Playable Character Sheet',
@@ -578,8 +699,40 @@
                     cat: 'bosses',
                     title: 'Forgotten Chef — “Dorothy, the Dish”',
                     src: 'assets/images/web/bosses/boss%203.webp',
-                    desc: 'Yob, the grotesque Act I boss sprinkling green seasoning over Dorothy inside his iron cauldron.',
-                    tags: ['Act Boss', 'Yob'],
+                    desc: 'Yoop, the grotesque Act I boss sprinkling green seasoning over Dorothy inside his iron cauldron.',
+                    tags: ['Act Boss', 'Yoop'],
+                    contain: true
+                },
+                {
+                    cat: 'bosses',
+                    title: 'Forgotten Chef Yoop — Character Sheet',
+                    src: 'assets/images/web/presskit/boss-yoop.jpg',
+                    desc: 'Official Press Kit illustration of Yoop wielding his cleaver in chef attire.',
+                    tags: ['Act Boss', 'Yoop'],
+                    contain: true
+                },
+                {
+                    cat: 'bosses',
+                    title: 'The Witch of the East — Animation & Skill Sheet',
+                    src: 'assets/images/web/presskit/eastern-witch-sheet.jpg',
+                    desc: 'Official combat poses including Flying Claw and Hand Vomit attack patterns.',
+                    tags: ['Boss Art', 'Witch'],
+                    contain: true
+                },
+                {
+                    cat: 'bosses',
+                    title: 'Glinda (Fake Glinda) — Intro Reveal',
+                    src: 'assets/images/web/presskit/boss-fake-glinda.jpg',
+                    desc: 'Gilded golden-haloed boss concept unveiled in the official Press Kit.',
+                    tags: ['Boss Art', 'Press Kit'],
+                    contain: true
+                },
+                {
+                    cat: 'bosses',
+                    title: 'Glinda’s Handmaidens — Concept Art',
+                    src: 'assets/images/web/presskit/glinda-handmaidens.jpg',
+                    desc: 'Hooded attendants serving Glinda’s gilded court.',
+                    tags: ['Boss Art', 'Press Kit'],
                     contain: true
                 },
 
@@ -640,6 +793,54 @@
                     tags: ['Bestiary', 'Blood Lake'],
                     contain: true
                 },
+                {
+                    cat: 'monstros',
+                    title: 'Ashpit Worm — Baby Type',
+                    src: 'assets/images/web/presskit/monster-ashpit-worm-baby.jpg',
+                    desc: 'Coiled shadow burrower carrying a rusted iron cage upon its shell.',
+                    tags: ['Bestiary', 'Press Kit'],
+                    contain: true
+                },
+                {
+                    cat: 'monstros',
+                    title: 'Ashpit Worm — Giant Type',
+                    src: 'assets/images/web/presskit/monster-ashpit-worm-giant.jpg',
+                    desc: 'Massive ash-dwelling worm hauling crumbling towers across the abyss.',
+                    tags: ['Bestiary', 'Press Kit'],
+                    contain: true
+                },
+                {
+                    cat: 'monstros',
+                    title: 'The Mangaboo — Dragonfruit Man',
+                    src: 'assets/images/web/presskit/monster-mangaboo-dragonfruit.jpg',
+                    desc: 'Botanical monster reimagining Baum’s subterranean Mangaboos.',
+                    tags: ['Bestiary', 'Press Kit'],
+                    contain: true
+                },
+                {
+                    cat: 'monstros',
+                    title: 'The Mangaboo — Grape Man',
+                    src: 'assets/images/web/presskit/monster-mangaboo-grapeman.jpg',
+                    desc: 'Cluster-headed orchard brute lurking beneath OZ.',
+                    tags: ['Bestiary', 'Press Kit'],
+                    contain: true
+                },
+                {
+                    cat: 'monstros',
+                    title: 'Preservefolk — Ozians Concept',
+                    src: 'assets/images/web/presskit/monster-preservefolk.jpg',
+                    desc: 'Ambush creature sealed inside an amber brine jar.',
+                    tags: ['Bestiary', 'Press Kit'],
+                    contain: true
+                },
+                {
+                    cat: 'monstros',
+                    title: 'Vengeful Wraith — Ashen Dice: Revenant',
+                    src: 'assets/images/web/presskit/monster-vengeful-wraith.jpg',
+                    desc: 'Grinning spectral summon linked to the Revenant facet.',
+                    tags: ['Bestiary', 'Press Kit'],
+                    contain: true
+                },
 
                 // === CENAS ===
                 {
@@ -683,6 +884,68 @@
                     src: 'assets/images/web/cenas/5.webp',
                     desc: 'Floating ruined houses and eerie inhabitants offering side quests, buffs, and high-stakes gambles.',
                     tags: ['Event Room', 'Story']
+                },
+                {
+                    cat: 'cenas',
+                    title: 'The Orphanage — Concept Architecture',
+                    src: 'assets/images/web/presskit/gales-orphanage.jpg',
+                    desc: 'Official concept art of Dorothy’s twisted Kansas orphanage hub in OZ.',
+                    tags: ['Orphanage', 'Press Kit'],
+                    contain: true
+                },
+                {
+                    cat: 'cenas',
+                    title: 'The Fountain of Oblivion',
+                    src: 'assets/images/web/presskit/fountain-of-oblivion.jpg',
+                    desc: 'Haunting anatomical fountain monument from OZ’s forgotten depths.',
+                    tags: ['Landmark', 'Press Kit']
+                },
+                {
+                    cat: 'cenas',
+                    title: 'Dream Whale — Colossal Sky Leviathan',
+                    src: 'assets/images/web/presskit/dream-whale.jpg',
+                    desc: 'A monumental pale whale drifting silently through the skies of Munchkin Undercity.',
+                    tags: ['Landmark', 'Press Kit']
+                },
+                {
+                    cat: 'cenas',
+                    title: 'Tip — Enigmatic Boy NPC Sheet',
+                    src: 'assets/images/web/presskit/npc-tip.jpg',
+                    desc: 'Character turnaround and facial expressions for Tip.',
+                    tags: ['NPC', 'Press Kit'],
+                    contain: true
+                },
+                {
+                    cat: 'cenas',
+                    title: 'Jack Pumpkinhead — Good & Rotten Head',
+                    src: 'assets/images/web/presskit/npc-jack-pumpkinhead.jpg',
+                    desc: 'Dual personality sheet of OZ’s iconic pumpkin-headed wanderer.',
+                    tags: ['NPC', 'Press Kit'],
+                    contain: true
+                },
+                {
+                    cat: 'cenas',
+                    title: 'Johnny Dooit — Artisan Portrait',
+                    src: 'assets/images/web/presskit/npc-johnny-dooit.jpg',
+                    desc: 'Multi-armed craftsman carrying a wooden toolbox across OZ.',
+                    tags: ['NPC', 'Press Kit'],
+                    contain: true
+                },
+                {
+                    cat: 'cenas',
+                    title: 'Mouse Queen — Royal Sheet',
+                    src: 'assets/images/web/presskit/npc-mouse-queen.jpg',
+                    desc: 'Crowned sovereign of the field mice with expression studies.',
+                    tags: ['NPC', 'Press Kit'],
+                    contain: true
+                },
+                {
+                    cat: 'cenas',
+                    title: 'Shaggy Man — Nomad Concept',
+                    src: 'assets/images/web/presskit/npc-shaggy-man.jpg',
+                    desc: 'Hooded stranger associated with the Love Magnet.',
+                    tags: ['NPC', 'Press Kit'],
+                    contain: true
                 },
 
                 // === JOGABILIDADE ===
@@ -762,8 +1025,16 @@
                     cat: 'variedades',
                     title: 'The Ashen Dice’s 6 Facets & 7 Dice Kits',
                     src: 'assets/images/web/variedades/faces.webp',
-                    desc: 'Hurricane, Ashfire, Frostveil, Null, Revenant, and Thunder—powered by 7 unique Dice Kits.',
+                    desc: 'Hurricane, Ashfire, Frostveil, Null, Revenant, and Thunderbolt—powered by 7 unique Dice Kits.',
                     tags: ['Ashen Dice', '6 Facets']
+                },
+                {
+                    cat: 'variedades',
+                    title: 'Three Facets in Action — Revenant, Ashfire & Thunderbolt',
+                    src: 'assets/images/web/presskit/three-facets.jpg',
+                    desc: 'Official comparison of facet icons, signature colors, and combat effects.',
+                    tags: ['Ashen Dice', 'Press Kit'],
+                    contain: true
                 },
                 {
                     cat: 'variedades',
@@ -809,6 +1080,155 @@
                     tags: ['Dice Kit', 'UI']
                 },
 
+                // === OFFICIAL SCREENSHOTS (PRESS KIT) ===
+                {
+                    cat: 'screenshots',
+                    title: 'Title Screen — The Ashen OZ',
+                    src: 'assets/images/web/presskit/ss-title.jpg',
+                    desc: 'Official main menu featuring Dorothy beneath her emerald umbrella.',
+                    tags: ['Screenshot', 'UI']
+                },
+                {
+                    cat: 'screenshots',
+                    title: 'Prologue — Yellow Brick Road',
+                    src: 'assets/images/web/presskit/ss-yellow-brick-road.jpg',
+                    desc: 'Dorothy stepping onto the ruined Yellow Brick Road in the prologue.',
+                    tags: ['Screenshot', 'Prologue']
+                },
+                {
+                    cat: 'screenshots',
+                    title: 'Roselawn Orphanage Hub',
+                    src: 'assets/images/web/presskit/ss-roselawn-orphanage.jpg',
+                    desc: 'The shattered Kansas orphanage resting inside OZ as Dorothy’s sanctuary.',
+                    tags: ['Screenshot', 'Orphanage']
+                },
+                {
+                    cat: 'screenshots',
+                    title: 'Murkyveil — Atmospheric Exploration',
+                    src: 'assets/images/web/presskit/ss-murkyveil.jpg',
+                    desc: 'Navigating rain-slicked ruins and ghostly whispers in Murkyveil.',
+                    tags: ['Screenshot', 'Scene']
+                },
+                {
+                    cat: 'screenshots',
+                    title: 'Claiming the Witch’s Umbrella',
+                    src: 'assets/images/web/presskit/ss-umbrella.jpg',
+                    desc: 'Emerald mist awakening as Dorothy lifts her primary weapon.',
+                    tags: ['Screenshot', 'Awakening']
+                },
+                {
+                    cat: 'screenshots',
+                    title: 'Boss Fight — Wicked Witch of the East',
+                    src: 'assets/images/web/presskit/ss-boss-witch-east.jpg',
+                    desc: 'Confronting the Wicked Witch of the East in crimson-lit combat.',
+                    tags: ['Screenshot', 'Boss Fight']
+                },
+                {
+                    cat: 'screenshots',
+                    title: 'Boss Fight — Witch of the East Claw Barrage',
+                    src: 'assets/images/web/presskit/ss-boss-witch-attack.jpg',
+                    desc: 'Evading the Eastern Witch’s relentless claw sweep attack.',
+                    tags: ['Screenshot', 'Boss Fight']
+                },
+                {
+                    cat: 'screenshots',
+                    title: 'Boss Fight — Scarecrow Flame Arena',
+                    src: 'assets/images/web/presskit/ss-boss-scarecrow.jpg',
+                    desc: 'Intense aerial battle amidst towering pillars of fire against Scarecrow.',
+                    tags: ['Screenshot', 'Boss Fight']
+                },
+                {
+                    cat: 'screenshots',
+                    title: 'Boss Fight — Forgotten Chef Yoop',
+                    src: 'assets/images/web/presskit/ss-boss-yoop.jpg',
+                    desc: 'Facing Yoop and his giant cleaver across the banquet hall.',
+                    tags: ['Screenshot', 'Yoop']
+                },
+                {
+                    cat: 'screenshots',
+                    title: 'Ashen Dice — Facet Selection UI',
+                    src: 'assets/images/web/presskit/ss-dice-select.jpg',
+                    desc: 'Choosing one of three Revenant facet enhancements mid-run.',
+                    tags: ['Screenshot', 'Ashen Dice']
+                },
+                {
+                    cat: 'screenshots',
+                    title: 'Ashen Dice — Revenant Build Choices',
+                    src: 'assets/images/web/presskit/ss-revenant-select.jpg',
+                    desc: 'Selecting Chained Phantom, Splintered Phantom, or Soul Corrosion.',
+                    tags: ['Screenshot', 'Ashen Dice']
+                },
+                {
+                    cat: 'screenshots',
+                    title: 'Encounter — China Maiden',
+                    src: 'assets/images/web/presskit/ss-china-maiden.jpg',
+                    desc: 'Meeting the porcelain China Maiden inside a quiet OZ hall.',
+                    tags: ['Screenshot', 'NPC']
+                },
+                {
+                    cat: 'screenshots',
+                    title: 'Orphanage Gathering — Jack, Tip & China Maiden',
+                    src: 'assets/images/web/presskit/ss-npc-trio.jpg',
+                    desc: 'Companions and wanderers gathered together inside the sanctuary.',
+                    tags: ['Screenshot', 'NPC']
+                },
+                {
+                    cat: 'screenshots',
+                    title: 'Encounter — Shaggy Man & The Love Magnet',
+                    src: 'assets/images/web/presskit/ss-meet-shaggyman.jpg',
+                    desc: 'Shaggy Man explaining the power of the Love Magnet.',
+                    tags: ['Screenshot', 'NPC']
+                },
+                {
+                    cat: 'screenshots',
+                    title: 'Encounter — Jack Pumpkinhead',
+                    src: 'assets/images/web/presskit/ss-jack.jpg',
+                    desc: 'Conversing with Jack Pumpkinhead inside the dimly lit hub.',
+                    tags: ['Screenshot', 'NPC']
+                },
+                {
+                    cat: 'screenshots',
+                    title: 'Encounter — Mouse Queen’s Chamber',
+                    src: 'assets/images/web/presskit/ss-mouse-queen.jpg',
+                    desc: 'An audience with the Mouse Queen and her guards.',
+                    tags: ['Screenshot', 'NPC']
+                },
+                {
+                    cat: 'screenshots',
+                    title: 'Encounter — Johnny Dooit’s Workshop',
+                    src: 'assets/images/web/presskit/ss-johnny-dooit.jpg',
+                    desc: 'Visiting Johnny Dooit amid gears and warm workshop lanterns.',
+                    tags: ['Screenshot', 'NPC']
+                },
+                {
+                    cat: 'screenshots',
+                    title: 'Ruins — Fallen Glinda Statue',
+                    src: 'assets/images/web/presskit/ss-glinda-head.jpg',
+                    desc: 'Inspecting the inscription beneath a shattered statue of Glinda.',
+                    tags: ['Screenshot', 'Scene']
+                },
+                {
+                    cat: 'screenshots',
+                    title: 'Golden Fields — Scarecrow Silhouette',
+                    src: 'assets/images/web/presskit/ss-scarecrow-field.jpg',
+                    desc: 'Dorothy walking beneath a suspended Scarecrow against amber fields.',
+                    tags: ['Screenshot', 'Scene']
+                },
+                {
+                    cat: 'screenshots',
+                    title: 'Orphanage Jukebox — Original Soundtrack',
+                    src: 'assets/images/web/presskit/ss-music.jpg',
+                    desc: 'In-game music box listing tracks from Ashen OZ’s melancholic score.',
+                    tags: ['Screenshot', 'UI']
+                },
+                {
+                    cat: 'screenshots',
+                    title: 'Moonlit Forest — Nunkie Encounter',
+                    src: 'assets/images/web/presskit/ss-nunkie.jpg',
+                    desc: 'A quiet emerald-lit clearing deep within the woods of OZ.',
+                    tags: ['Screenshot', 'Scene']
+                },
+
                 // === SPOILERS EXTRAS ===
                 {
                     cat: 'spoilers',
@@ -847,9 +1267,9 @@
                 },
                 {
                     cat: 'spoilers',
-                    title: 'Blood Shoes Acquired',
+                    title: 'Bloody Shoes Acquired',
                     src: 'assets/images/web/spoilers%20extras/50.webp',
-                    desc: 'Defeating the Witch’s Wraith awards the Blood Shoes—upgradable for double jump, wall cling, and mid-air dash.',
+                    desc: 'Defeating the Witch’s Wraith awards the Bloody Shoes—upgradable for double jump, wall cling, and mid-air dash.',
                     tags: ['Relic Drop', 'Mobility']
                 },
                 {
@@ -889,16 +1309,16 @@
                 },
                 {
                     cat: 'spoilers',
-                    title: 'Act Boss Room — The Forgotten Chef, “Yob”',
+                    title: 'Act Boss Room — The Forgotten Chef, “Yoop”',
                     src: 'assets/images/web/spoilers%20extras/24.webp',
                     desc: '“Soft flesh, bones for the broth! Time to awaken your appetite!” Three shifting boss phases.',
-                    tags: ['Act Boss', 'Yob']
+                    tags: ['Act Boss', 'Yoop']
                 },
                 {
                     cat: 'spoilers',
-                    title: 'Yob Phase I — Spectral Man-Eating Fish',
+                    title: 'Yoop Phase I — Spectral Man-Eating Fish',
                     src: 'assets/images/web/spoilers%20extras/25.webp',
-                    desc: 'Yob cleaves the banquet floor to unleash charging ghostly fish skeletons across the room.',
+                    desc: 'Yoop cleaves the banquet floor to unleash charging ghostly fish skeletons across the room.',
                     tags: ['Phase I', 'Attack Pattern']
                 },
                 {
